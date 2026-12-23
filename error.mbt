@@ -20,7 +20,7 @@ pub impl Show for CronError with fn output(self, logger) {
     EmptyExpression => logger.write_string("cron expression cannot be empty")
     InvalidFieldCount(n) =>
       logger.write_string(
-        "invalid field count: expected 5 or 6 fields, got \{n}",
+        "invalid field count: expected 5, 6, or 7 fields, got \{n}",
       )
     InvalidFieldValue(field, token) =>
       logger.write_string("invalid value '\{token}' in \{field} field")

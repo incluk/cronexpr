@@ -1,6 +1,9 @@
 ///|
-/// A parsed Cron expression supporting standard 5-field (`min hour dom month dow`)
-/// and extended 6-field (`sec min hour dom month dow`) formats as well as `@` macros.
+/// A parsed Cron expression supporting:
+/// - Standard 5-field (`min hour dom month dow`)
+/// - Extended 6-field (`sec min hour dom month dow`)
+/// - Quartz 7-field (`sec min hour dom month dow year`)
+/// - Standard and extended `@` macros.
 #derive(Eq, Debug)
 pub struct CronExpr {
   raw : String
@@ -11,23 +14,32 @@ pub struct CronExpr {
   day_of_month : CronField
   month : CronField
   day_of_week : CronField
+  year : CronField?
 }
 
 ///|
-/// Expands standard Cron macros (`@yearly`, `@annually`, `@monthly`, `@weekly`, `@daily`, `@midnight`, `@hourly`).
+/// Expands standard and extended Cron `@` macros.
 fn expand_macro(trimmed : String) -> String {
   match to_ascii_upper(trimmed) {
     "@YEARLY" | "@ANNUALLY" => "0 0 1 1 *"
+    "@SEMIANNUALLY" => "0 0 1 1,7 *"
+    "@QUARTERLY" => "0 0 1 1,4,7,10 *"
     "@MONTHLY" => "0 0 1 * *"
     "@WEEKLY" => "0 0 * * 0"
     "@DAILY" | "@MIDNIGHT" => "0 0 * * *"
     "@HOURLY" => "0 * * * *"
+    "@EVERY_MINUTE" => "* * * * *"
+    "@EVERY_SECOND" => "* * * * * *"
+    "@WEEKDAYS" => "0 0 * * 1-5"
+    "@WEEKENDS" => "0 0 * * 0,6"
+    "@BUSINESS_HOURS" => "0 9-17 * * 1-5"
+    "@END_OF_MONTH" => "0 0 L * *"
     _ => trimmed
   }
 }
 
 ///|
-/// Parses a 5-field or 6-field Cron expression (or a `@` macro).
+/// Parses a 5-field, 6-field, or 7-field Quartz Cron expression (or a `@` macro).
 pub fn parse(expr : String) -> Result[CronExpr, CronError] {
   let tokens = split_whitespace(expr)
   if tokens.length() == 0 {
@@ -39,9 +51,10 @@ pub fn parse(expr : String) -> Result[CronExpr, CronError] {
   } else {
     tokens
   }
-  let has_seconds = match normalized.length() {
-    5 => false
-    6 => true
+  let (has_seconds, has_year) = match normalized.length() {
+    5 => (false, false)
+    6 => (true, false)
+    7 => (true, true)
     n => return Err(InvalidFieldCount(n))
   }
   let offset = if has_seconds { 1 } else { 0 }
@@ -86,6 +99,14 @@ pub fn parse(expr : String) -> Result[CronExpr, CronError] {
     Ok(f) => f
     Err(e) => return Err(e)
   }
+  let year : CronField? = if has_year {
+    match parse_field("year", normalized[6], 1970, 2999, false, false, false) {
+      Ok(f) => Some(f)
+      Err(e) => return Err(e)
+    }
+  } else {
+    None
+  }
   Ok({
     raw: expr,
     has_seconds,
@@ -95,6 +116,7 @@ pub fn parse(expr : String) -> Result[CronExpr, CronError] {
     day_of_month,
     month,
     day_of_week,
+    year,
   })
 }
 
@@ -120,10 +142,64 @@ pub fn CronExpr::has_seconds(self : CronExpr) -> Bool {
 }
 
 ///|
+/// Returns true if the expression has an explicit 7th year field.
+pub fn CronExpr::has_year(self : CronExpr) -> Bool {
+  self.year is Some(_)
+}
+
+///|
+/// Returns the parsed `second` field.
+pub fn CronExpr::second_field(self : CronExpr) -> CronField {
+  self.second
+}
+
+///|
+/// Returns the parsed `minute` field.
+pub fn CronExpr::minute_field(self : CronExpr) -> CronField {
+  self.minute
+}
+
+///|
+/// Returns the parsed `hour` field.
+pub fn CronExpr::hour_field(self : CronExpr) -> CronField {
+  self.hour
+}
+
+///|
+/// Returns the parsed `day_of_month` field.
+pub fn CronExpr::day_of_month_field(self : CronExpr) -> CronField {
+  self.day_of_month
+}
+
+///|
+/// Returns the parsed `month` field.
+pub fn CronExpr::month_field(self : CronExpr) -> CronField {
+  self.month
+}
+
+///|
+/// Returns the parsed `day_of_week` field.
+pub fn CronExpr::day_of_week_field(self : CronExpr) -> CronField {
+  self.day_of_week
+}
+
+///|
+/// Returns the optional parsed `year` field (present in 7-field Quartz expressions).
+pub fn CronExpr::year_field(self : CronExpr) -> CronField? {
+  self.year
+}
+
+///|
+fn CronExpr::year_matches(self : CronExpr, y : Int32) -> Bool {
+  match self.year {
+    None => true
+    Some(yf) => yf.contains(y)
+  }
+}
+
+///|
 /// Returns true if the given date (year/month/day) satisfies the day-of-month
 /// and day-of-week constraints.
-/// Follows standard Vixie cron semantics: when both day-of-month and day-of-week
-/// are restricted (non-wildcard), a date matches if EITHER matches.
 fn CronExpr::day_matches(self : CronExpr, dt : DateTime) -> Bool {
   let dom_match = self.day_of_month.matches_dom(dt.year, dt.month, dt.day)
   let dow_match = self.day_of_week.matches_dow(dt)
@@ -137,6 +213,7 @@ fn CronExpr::day_matches(self : CronExpr, dt : DateTime) -> Bool {
 ///|
 /// Returns true if `dt` matches this Cron expression.
 pub fn CronExpr::matches(self : CronExpr, dt : DateTime) -> Bool {
+  self.year_matches(dt.year) &&
   self.month.contains(dt.month) &&
   self.day_matches(dt) &&
   self.hour.contains(dt.hour) &&
@@ -146,14 +223,48 @@ pub fn CronExpr::matches(self : CronExpr, dt : DateTime) -> Bool {
 
 ///|
 /// Computes the next trigger `DateTime` strictly after `after`.
-/// Returns `None` if no valid trigger exists before the year 3000 (e.g. Feb 30).
+/// Returns `None` if no valid trigger exists within the search horizon.
 pub fn CronExpr::next(self : CronExpr, after : DateTime) -> DateTime? {
   let mut cur = match after.add_second() {
     Some(dt) => dt
     None => return None
   }
-  let max_year = if after.year + 100 < 2999 { after.year + 100 } else { 2999 }
+  let max_year = match self.year {
+    Some(yf) => {
+      let last_y = yf.last()
+      if last_y < 2999 {
+        last_y
+      } else {
+        2999
+      }
+    }
+    None => if after.year + 100 < 2999 { after.year + 100 } else { 2999 }
+  }
   while cur.year <= max_year {
+    // 0. Match optional year field
+    match self.year {
+      Some(yf) =>
+        if !yf.contains(cur.year) {
+          match yf.next_ge(cur.year) {
+            Some(ny) => {
+              if ny > max_year {
+                return None
+              }
+              cur = {
+                year: ny,
+                month: self.month.first(),
+                day: 1,
+                hour: 0,
+                minute: 0,
+                second: 0,
+              }
+              continue
+            }
+            None => return None
+          }
+        }
+      None => ()
+    }
     // 1. Match month
     if !self.month.contains(cur.month) {
       match self.month.next_ge(cur.month) {
@@ -323,8 +434,44 @@ pub fn CronExpr::prev(self : CronExpr, before : DateTime) -> DateTime? {
     Some(dt) => dt
     None => return None
   }
-  let min_year = if before.year - 100 > 1970 { before.year - 100 } else { 1970 }
+  let min_year = match self.year {
+    Some(yf) => {
+      let first_y = yf.first()
+      if first_y > 1970 {
+        first_y
+      } else {
+        1970
+      }
+    }
+    None => if before.year - 100 > 1970 { before.year - 100 } else { 1970 }
+  }
   while cur.year >= min_year {
+    // 0. Match optional year field
+    match self.year {
+      Some(yf) =>
+        if !yf.contains(cur.year) {
+          match yf.prev_le(cur.year) {
+            Some(py) => {
+              if py < min_year {
+                return None
+              }
+              let m = self.month.last()
+              let dim = days_in_month(py, m)
+              cur = {
+                year: py,
+                month: m,
+                day: dim,
+                hour: 23,
+                minute: 59,
+                second: 59,
+              }
+              continue
+            }
+            None => return None
+          }
+        }
+      None => ()
+    }
     // 1. Match month
     if !self.month.contains(cur.month) {
       match self.month.prev_le(cur.month) {
