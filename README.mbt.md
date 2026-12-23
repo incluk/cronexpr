@@ -1,75 +1,58 @@
-# cronexpr
+# incluk/cronexpr
 
-一个纯 MoonBit 编写、零外部依赖的生产级 **Cron 表达式解析、校验、跨时区调度、多任务冲突检测与中英文可读描述引擎**，适用于后端任务调度、CI/CD 触发器、运维巡检、配置校验、账单/配额估算以及 Wasm/JS 前端排期预览等场景。
+一个纯 MoonBit 编写、零外部依赖的生产级 **Cron 表达式解析、静态检查、跨时区调度、节假日顺延、多任务冲突检测、负载分析与自然语言互转引擎**，可编译至 Wasm / JS / Native 目标。
 
-## 核心特性
+## 核心能力矩阵
 
-### 1. 完整标准 + Quartz 企业级扩展语法
-- 标准 **5 字段**（`分 时 日 月 周`）与扩展 **6 字段**（`秒 分 时 日 月 周`）
-- 通配符 `*` / `?`、列表 `,`、范围 `-`、步长 `/`（如 `*/5`、`1-30/2`、`5/10`）
-- 英文缩写：月份 `JAN`–`DEC`、星期 `SUN`–`SAT`（大小写不敏感，周日兼容 `0` 与 `7`）
-- 常用宏：`@yearly`、`@annually`、`@monthly`、`@weekly`、`@daily`、`@midnight`、`@hourly`
-- **Quartz 扩展语法**：
-  - `L` / `L-n`：每月最后一天 / 倒数第 `n+1` 天（如 `0 23 L * *`）
-  - `LW`：每月最后一个工作日（周一至周五）
-  - `nW`：最接近每月 `n` 日的工作日（自动不跨月，如 `0 10 15W * *`）
-  - `dL`：每月最后一个星期 `d`（如 `0 17 ? * FRIL`）
-  - `d#n`：每月第 `n` 个星期 `d`（如 `0 10 ? * MON#2`）
-- 遵循标准 Vixie Cron 的 DOM/DOW 联合匹配语义
-
-### 2. 公历时间与时区引擎 (`DateTime` / `TimeZone` / `ZonedDateTime`)
-- 基于 Howard Hinnant 算法的 $O(1)$ 公历与 Unix 时间戳互转（`to_unix_seconds` / `from_unix_seconds`），精准处理闰年与 2 月 29 日
-- 支持解析固定偏移及常见时区名（`Z`、`UTC`、`+08:00`、`UTC+5:30`、`CST`、`JST`、`EST`、`PST` 等）
-- 支持跨时区调度与时刻换算（`next_in_tz` / `next_n_in_tz` / `prev_in_tz` / `with_tz`）
-
-### 3. 范围查询、多任务调度器与冲突检测 (`Scheduler`)
-- 双向触发预测：`matches`、`next` / `next_n`、`prev` / `prev_n`
-- 区间与 SLA 估算：`between(start, end)`、`count_between`、`time_until_next`、`avg_interval_seconds`
-- 多任务调度模拟：`Scheduler` 支持注册/启停/移除多任务、`next_due` 查询、`timeline` 合并时间线、以及 **`detect_conflicts` 同秒并发冲突检测**（帮助运维提前发现“惊群效应”与锁竞争）
-
-### 4. 流式类型安全构建器 (`CronBuilder`)
-- 链式 API 构造 Cron 表达式，避免手写字符串出错：
-  `CronBuilder::new().at_time(23, 55).on_last_weekday_of_month().build()`
-
-### 5. 中英文自然语言可读描述 (`describe_zh` / `describe_en`)
-- 完整支持标准语法与 Quartz 扩展语法的中/英文自然语言翻译，便于管理后台与审计日志展示
-
-### 6. 结构化错误诊断 (`CronError`)
-- 精准区分 `EmptyExpression`、`InvalidFieldCount`、`InvalidFieldValue`、`OutOfRange`、`InvalidStep`、`InvalidRange`、`InvalidDateTime`、`InvalidTimeZone`、`DuplicateJob`
-
-## 目录结构
-
-```text
-cronexpr/
-├── moon.mod            # 模块元数据
-├── moon.pkg            # 核心库包配置
-├── error.mbt           # 结构化错误类型定义与格式化
-├── datetime.mbt        # 公历 DateTime、闰年与星期计算
-├── timezone.mbt        # Unix 时间戳、TimeZone 与 ZonedDateTime 跨时区调度
-├── field.mbt           # 单字段解析、Quartz 特殊规则 (L/W/#) 与边界计算
-├── cronexpr.mbt        # CronExpr 解析、匹配、next/prev 预测
-├── schedule.mbt        # 区间查询、频率估算、多任务 Scheduler 与冲突检测
-├── builder.mbt         # 流式 CronBuilder 构建器
-├── describe.mbt        # 中英文人类可读描述生成器
-├── cronexpr_test.mbt   # 黑盒单元测试
-├── cronexpr_wbtest.mbt # 白盒单元测试
-└── cmd/main/           # 7 大实用场景可运行演示程序
-    ├── moon.pkg
-    └── main.mbt
-```
+| 模块 | 文件 | 核心功能 |
+| --- | --- | --- |
+| **核心解析与预测** | `cronexpr.mbt` / `field.mbt` | 5/6 字段及 **7 字段 Quartz（含年份）**、`@daily`/`@business_hours`/`@end_of_month` 等 13 种宏、Quartz 扩展语法（`L`/`L-n`/`LW`/`nW`/`dL`/`d#n`）、Vixie DOM/DOW 联合语义、`matches`/`next`/`next_n`/`prev`/`prev_n` |
+| **规范化与等价比较** | `format.mbt` | `to_canonical_string`（区间与步长压缩）、5/6 字段互转、`equivalent` 语义等价判断 |
+| **静态 Linter** | `lint.mbt` | 检测 6 类生产隐患（`E001` 不可能日期、`W001` 亚分钟高频、`W002` DOM+DOW 并集陷阱、`W003` 闰日仅 4 年触发、`I001` 宏简化、`I002` 规范化）与 0–100 `health_score` |
+| **公历与跨时区引擎** | `datetime.mbt` / `timezone.mbt` / `iso8601.mbt` | Howard Hinnant $O(1)$ Unix 时间戳互转、ISO-8601 解析、`TimeZone` / `ZonedDateTime` 跨时区调度与无损换算 |
+| **节假日与工作日历** | `calendar.mbt` | `HolidayCalendar`（内置中国/美国固定法定节假日及自定义日期）、`Skip` / `NextBusinessDay` / `PrevBusinessDay` 三种顺延策略 |
+| **维护冻结窗口** | `window.mbt` | `TimeWindow` 维护黑窗/发版冻结期过滤（`next_outside_blackouts` / `next_n_outside_blackouts`） |
+| **多任务调度与冲突检测** | `schedule.mbt` / `jitter.mbt` | `between`/`count_between`/`time_until_next`、多任务 `Scheduler`、`detect_conflicts` 同秒惊群检测、基于 FNV-1a 的确定性 `Jitter` 打散时间线 |
+| **负载统计与直方图** | `analytics.mbt` | `analyze_window`（最小/最大/平均间隔与 24 小时分布）、月/年执行次数估算、CLI ASCII 直方图 |
+| **配置差异审计** | `diff.mbt` | `CronDiff` 字段级语义对比、`summary_zh`/`summary_en`、`trigger_delta` 新增/移除触发点计算 |
+| **Crontab 文件解析** | `crontab.mbt` | 解析完整 Unix `crontab -l`（环境变量、注释、逐行容错诊断）、一键转 `Scheduler` 与格式化回写 |
+| **自然语言与双语描述** | `natural.mbt` / `describe.mbt` / `duration.mbt` | 中英文自然语言转 Cron（`from_natural`）、中英文人类可读描述（`describe_zh`/`describe_en`）、中英文倒计时（`countdown_zh`/`countdown_en`） |
+| **构建器、预设与 JSON** | `builder.mbt` / `presets.mbt` / `export.mbt` | 流式类型安全 `CronBuilder`、常用运维预设函数、零依赖 JSON 导出（便于 Wasm/JS/API 集成） |
 
 ## 快速开始
 
-### 运行测试
+### 1. 运行全部单元测试
 
 ```bash
 moon test
 ```
 
-### 运行 7 大场景演示程序
+### 2. 运行 12 大场景演示程序
 
 ```bash
 moon run cmd/main
+```
+
+### 3. 代码示例
+
+```moonbit nocheck
+// 解析 Quartz 扩展语法并输出中英文说明
+let expr = @cronexpr.parse("0 10 ? * MON#2").unwrap()
+println(expr.describe_zh()) // 每月第 2 个周一 10:00 执行
+println(expr.describe_en()) // At 10:00, on the 2nd Monday of the month
+
+// 静态检查与健康评分
+let risky = @cronexpr.parse("0 9 15 * 1").unwrap()
+println(risky.health_score()) // 触发 W002 DOM+DOW 并集陷阱提醒
+
+// 节假日顺延调度
+let cal = @cronexpr.HolidayCalendar::cn_fixed()
+let base = @cronexpr.DateTime::parse_iso8601("2026-12-25T00:00:00").unwrap()
+let next_run = @cronexpr.parse("0 9 1 * *").unwrap()
+  .next_with_calendar(base, cal, @cronexpr.NextBusinessDay)
+
+// 中英文自然语言直接生成 Cron
+let cron = @cronexpr.from_natural("每工作日 09:00").unwrap()
 ```
 
 ## 开源协议
