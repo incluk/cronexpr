@@ -139,6 +139,14 @@ fn describe_special_en(rule : SpecialRule) -> String {
 /// including Quartz-style `L`, `W`, and `#` modifiers.
 pub fn CronExpr::describe_zh(self : CronExpr) -> String {
   let parts : Array[String] = []
+  // Optional year
+  match self.year {
+    Some(yf) =>
+      if !yf.is_wildcard {
+        parts.push("\{yf.to_canonical_string()} 年")
+      }
+    None => ()
+  }
   // Month
   if !self.month.is_wildcard {
     let vals = self.month.values
@@ -341,6 +349,14 @@ pub fn CronExpr::describe_en(self : CronExpr) -> String {
       let names = vals.map(month_name_en)
       parts.push("in " + join_strings(names, ", "))
     }
+  }
+  // Optional year
+  match self.year {
+    Some(yf) =>
+      if !yf.is_wildcard {
+        parts.push("in year \{yf.to_canonical_string()}")
+      }
+    None => ()
   }
   join_strings(parts, ", ")
 }
