@@ -1,0 +1,5 @@
+import {
+  "incluk/cronexpr",
+}
+
+pkgtype(kind: "executable")

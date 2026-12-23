@@ -1,0 +1,200 @@
+// Generated file, DON'T EDIT IT
+package "incluk/cronexpr"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn days_in_month(Int32, Int32) -> Int32
+
+pub fn is_leap_year(Int32) -> Bool
+
+pub fn is_valid(String) -> Bool
+
+pub fn parse(String) -> Result[CronExpr, CronError]
+
+// Errors
+
+// Types and methods
+pub struct CronBuilder {
+  mut use_seconds : Bool
+  mut second : String
+  mut minute : String
+  mut hour : String
+  mut day_of_month : String
+  mut month : String
+  mut day_of_week : String
+}
+pub fn CronBuilder::at_hour(Self, Int32) -> Self
+pub fn CronBuilder::at_minute(Self, Int32) -> Self
+pub fn CronBuilder::at_second(Self, Int32) -> Self
+pub fn CronBuilder::at_time(Self, Int32, Int32) -> Self
+pub fn CronBuilder::build(Self) -> Result[CronExpr, CronError]
+pub fn CronBuilder::every_n_hours(Self, Int32) -> Self
+pub fn CronBuilder::every_n_minutes(Self, Int32) -> Self
+pub fn CronBuilder::every_n_seconds(Self, Int32) -> Self
+pub fn CronBuilder::new() -> Self
+pub fn CronBuilder::on_days_of_month(Self, Array[Int32]) -> Self
+pub fn CronBuilder::on_days_of_week(Self, Array[Int32]) -> Self
+pub fn CronBuilder::on_last_day_of_month(Self) -> Self
+pub fn CronBuilder::on_last_weekday(Self, Int32) -> Self
+pub fn CronBuilder::on_last_weekday_of_month(Self) -> Self
+pub fn CronBuilder::on_months(Self, Array[Int32]) -> Self
+pub fn CronBuilder::on_nearest_weekday(Self, Int32) -> Self
+pub fn CronBuilder::on_nth_weekday(Self, Int32, Int32) -> Self
+pub fn CronBuilder::to_cron_string(Self) -> String
+pub fn CronBuilder::weekdays(Self) -> Self
+pub fn CronBuilder::weekends(Self) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CronError {
+  EmptyExpression
+  InvalidFieldCount(Int32)
+  InvalidFieldValue(String, String)
+  OutOfRange(String, Int32, Int32, Int32)
+  InvalidStep(String, Int32)
+  InvalidRange(String, Int32, Int32)
+  InvalidDateTime(String)
+  InvalidTimeZone(String)
+  DuplicateJob(String)
+}
+pub impl Show for CronError
+
+#derive(Eq, @debug.Debug)
+pub struct CronExpr {
+  raw : String
+  has_seconds : Bool
+  second : CronField
+  minute : CronField
+  hour : CronField
+  day_of_month : CronField
+  month : CronField
+  day_of_week : CronField
+}
+pub fn CronExpr::avg_interval_seconds(Self, DateTime, samples? : Int32) -> Int64?
+pub fn CronExpr::between(Self, DateTime, DateTime, limit? : Int32) -> Array[DateTime]
+pub fn CronExpr::count_between(Self, DateTime, DateTime, limit? : Int32) -> Int32
+pub fn CronExpr::describe_en(Self) -> String
+pub fn CronExpr::describe_zh(Self) -> String
+pub fn CronExpr::has_seconds(Self) -> Bool
+pub fn CronExpr::matches(Self, DateTime) -> Bool
+pub fn CronExpr::next(Self, DateTime) -> DateTime?
+pub fn CronExpr::next_in_tz(Self, ZonedDateTime) -> ZonedDateTime?
+pub fn CronExpr::next_n(Self, DateTime, Int32) -> Array[DateTime]
+pub fn CronExpr::next_n_in_tz(Self, ZonedDateTime, Int32) -> Array[ZonedDateTime]
+pub fn CronExpr::prev(Self, DateTime) -> DateTime?
+pub fn CronExpr::prev_in_tz(Self, ZonedDateTime) -> ZonedDateTime?
+pub fn CronExpr::prev_n(Self, DateTime, Int32) -> Array[DateTime]
+pub fn CronExpr::raw(Self) -> String
+pub fn CronExpr::time_until_next(Self, DateTime) -> Int64?
+
+#derive(Eq, @debug.Debug)
+pub struct CronField {
+  raw : String
+  min : Int32
+  max : Int32
+  is_wildcard : Bool
+  values : Array[Int32]
+  specials : Array[SpecialRule]
+}
+pub fn CronField::contains(Self, Int32) -> Bool
+pub fn CronField::is_wildcard(Self) -> Bool
+pub fn CronField::next_ge(Self, Int32) -> Int32?
+pub fn CronField::prev_le(Self, Int32) -> Int32?
+pub fn CronField::raw(Self) -> String
+pub fn CronField::specials(Self) -> Array[SpecialRule]
+pub fn CronField::values(Self) -> Array[Int32]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DateTime {
+  year : Int32
+  month : Int32
+  day : Int32
+  hour : Int32
+  minute : Int32
+  second : Int32
+}
+pub fn DateTime::add_second(Self) -> Self?
+pub fn DateTime::add_seconds(Self, Int64) -> Result[Self, CronError]
+pub fn DateTime::day_of_week(Self) -> Int32
+pub fn DateTime::diff_seconds(Self, Self) -> Int64
+pub fn DateTime::format(Self) -> String
+pub fn DateTime::from_unix_seconds(Int64) -> Result[Self, CronError]
+pub fn DateTime::new(Int32, Int32, Int32, Int32, Int32, second? : Int32) -> Result[Self, CronError]
+pub fn DateTime::sub_second(Self) -> Self?
+pub fn DateTime::to_unix_seconds(Self) -> Int64
+pub impl Compare for DateTime
+pub impl Show for DateTime
+
+#derive(Eq, @debug.Debug)
+pub struct ScheduleConflict {
+  at : DateTime
+  jobs : Array[String]
+}
+pub impl Show for ScheduleConflict
+
+#derive(Eq, @debug.Debug)
+pub struct ScheduledEvent {
+  at : DateTime
+  job_name : String
+}
+pub impl Show for ScheduledEvent
+
+#derive(Eq, @debug.Debug)
+pub struct ScheduledJob {
+  name : String
+  expr : CronExpr
+  mut enabled : Bool
+}
+
+pub struct Scheduler {
+  jobs : Array[ScheduledJob]
+}
+pub fn Scheduler::add_job(Self, String, String, enabled? : Bool) -> Result[Unit, CronError]
+pub fn Scheduler::detect_conflicts(Self, DateTime, DateTime, limit? : Int32) -> Array[ScheduleConflict]
+pub fn Scheduler::job_count(Self) -> Int32
+pub fn Scheduler::new() -> Self
+pub fn Scheduler::next_due(Self, DateTime) -> Array[ScheduledEvent]
+pub fn Scheduler::remove_job(Self, String) -> Bool
+pub fn Scheduler::set_enabled(Self, String, Bool) -> Bool
+pub fn Scheduler::timeline(Self, DateTime, DateTime, limit? : Int32) -> Array[ScheduledEvent]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SpecialRule {
+  LastDayOfMonth
+  LastDayOffset(Int32)
+  LastWeekdayOfMonth
+  NearestWeekday(Int32)
+  LastDowOfMonth(Int32)
+  NthDowOfMonth(Int32, Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub struct TimeZone {
+  offset_minutes : Int32
+}
+pub fn TimeZone::format(Self) -> String
+pub fn TimeZone::from_offset(Int32, minutes? : Int32) -> Result[Self, CronError]
+pub fn TimeZone::offset_minutes(Self) -> Int32
+pub fn TimeZone::parse(String) -> Result[Self, CronError]
+pub fn TimeZone::utc() -> Self
+pub impl Show for TimeZone
+
+#derive(Eq, @debug.Debug)
+pub struct ZonedDateTime {
+  local_time : DateTime
+  tz : TimeZone
+}
+pub fn ZonedDateTime::format(Self) -> String
+pub fn ZonedDateTime::local_time(Self) -> DateTime
+pub fn ZonedDateTime::new(DateTime, TimeZone) -> Self
+pub fn ZonedDateTime::to_unix_seconds(Self) -> Int64
+pub fn ZonedDateTime::to_utc(Self) -> Result[DateTime, CronError]
+pub fn ZonedDateTime::tz(Self) -> TimeZone
+pub fn ZonedDateTime::with_tz(Self, TimeZone) -> Result[Self, CronError]
+pub impl Show for ZonedDateTime
+
+// Type aliases
+
+// Traits
