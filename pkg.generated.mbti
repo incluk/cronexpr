@@ -6,13 +6,41 @@ import {
 }
 
 // Values
+pub fn business_hours_every(Int32) -> Result[CronExpr, CronError]
+
+pub fn daily_at(Int32, Int32) -> Result[CronExpr, CronError]
+
 pub fn days_in_month(Int32, Int32) -> Int32
+
+pub fn every_n_hours(Int32) -> Result[CronExpr, CronError]
+
+pub fn every_n_minutes(Int32) -> Result[CronExpr, CronError]
+
+pub fn format_duration_en(Int64) -> String
+
+pub fn format_duration_zh(Int64) -> String
+
+pub fn from_natural(String) -> Result[CronExpr, CronError]
+
+pub fn is_in_blackout(DateTime, Array[TimeWindow]) -> Bool
 
 pub fn is_leap_year(Int32) -> Bool
 
 pub fn is_valid(String) -> Bool
 
+pub fn month_end_at(Int32, Int32) -> Result[CronExpr, CronError]
+
+pub fn monthly_on(Int32, Int32, Int32) -> Result[CronExpr, CronError]
+
 pub fn parse(String) -> Result[CronExpr, CronError]
+
+pub fn parse_crontab(String) -> CrontabFile
+
+pub fn quarterly_start_at(Int32, Int32) -> Result[CronExpr, CronError]
+
+pub fn weekdays_at(Int32, Int32) -> Result[CronExpr, CronError]
+
+pub fn weekly_on(Int32, Int32, Int32) -> Result[CronExpr, CronError]
 
 // Errors
 
@@ -48,6 +76,16 @@ pub fn CronBuilder::weekdays(Self) -> Self
 pub fn CronBuilder::weekends(Self) -> Self
 
 #derive(Eq, @debug.Debug)
+pub(all) struct CronDiff {
+  is_equivalent : Bool
+  before_canonical : String
+  after_canonical : String
+  changed_fields : Array[FieldDiff]
+}
+pub fn CronDiff::summary_en(Self) -> String
+pub fn CronDiff::summary_zh(Self) -> String
+
+#derive(Eq, @debug.Debug)
 pub(all) enum CronError {
   EmptyExpression
   InvalidFieldCount(Int32)
@@ -71,23 +109,54 @@ pub struct CronExpr {
   day_of_month : CronField
   month : CronField
   day_of_week : CronField
+  year : CronField?
 }
+pub fn CronExpr::analyze_window(Self, DateTime, DateTime, limit? : Int32) -> LoadStats
 pub fn CronExpr::avg_interval_seconds(Self, DateTime, samples? : Int32) -> Int64?
 pub fn CronExpr::between(Self, DateTime, DateTime, limit? : Int32) -> Array[DateTime]
 pub fn CronExpr::count_between(Self, DateTime, DateTime, limit? : Int32) -> Int32
+pub fn CronExpr::countdown_en(Self, DateTime) -> String?
+pub fn CronExpr::countdown_zh(Self, DateTime) -> String?
+pub fn CronExpr::day_of_month_field(Self) -> CronField
+pub fn CronExpr::day_of_week_field(Self) -> CronField
 pub fn CronExpr::describe_en(Self) -> String
 pub fn CronExpr::describe_zh(Self) -> String
+pub fn CronExpr::diff(Self, Self) -> CronDiff
+pub fn CronExpr::equivalent(Self, Self) -> Bool
+pub fn CronExpr::estimate_monthly_runs(Self, Int32, Int32, limit? : Int32) -> Int32
+pub fn CronExpr::estimate_yearly_runs(Self, Int32, limit? : Int32) -> Int32
 pub fn CronExpr::has_seconds(Self) -> Bool
+pub fn CronExpr::has_warnings(Self) -> Bool
+pub fn CronExpr::has_year(Self) -> Bool
+pub fn CronExpr::health_score(Self) -> Int32
+pub fn CronExpr::hour_field(Self) -> CronField
+pub fn CronExpr::lint(Self) -> Array[LintDiagnostic]
 pub fn CronExpr::matches(Self, DateTime) -> Bool
+pub fn CronExpr::minute_field(Self) -> CronField
+pub fn CronExpr::month_field(Self) -> CronField
 pub fn CronExpr::next(Self, DateTime) -> DateTime?
 pub fn CronExpr::next_in_tz(Self, ZonedDateTime) -> ZonedDateTime?
 pub fn CronExpr::next_n(Self, DateTime, Int32) -> Array[DateTime]
 pub fn CronExpr::next_n_in_tz(Self, ZonedDateTime, Int32) -> Array[ZonedDateTime]
+pub fn CronExpr::next_n_outside_blackouts(Self, DateTime, Int32, Array[TimeWindow]) -> Array[DateTime]
+pub fn CronExpr::next_n_with_calendar(Self, DateTime, Int32, HolidayCalendar, HolidayPolicy) -> Array[DateTime]
+pub fn CronExpr::next_n_with_jitter(Self, DateTime, Int32, Int32, String) -> Array[DateTime]
+pub fn CronExpr::next_outside_blackouts(Self, DateTime, Array[TimeWindow]) -> DateTime?
+pub fn CronExpr::next_with_calendar(Self, DateTime, HolidayCalendar, HolidayPolicy) -> DateTime?
+pub fn CronExpr::next_with_jitter(Self, DateTime, Int32, String) -> DateTime?
 pub fn CronExpr::prev(Self, DateTime) -> DateTime?
 pub fn CronExpr::prev_in_tz(Self, ZonedDateTime) -> ZonedDateTime?
 pub fn CronExpr::prev_n(Self, DateTime, Int32) -> Array[DateTime]
 pub fn CronExpr::raw(Self) -> String
+pub fn CronExpr::second_field(Self) -> CronField
+pub fn CronExpr::suggest_macro(Self) -> String?
 pub fn CronExpr::time_until_next(Self, DateTime) -> Int64?
+pub fn CronExpr::to_canonical_string(Self) -> String
+pub fn CronExpr::to_five_field_string(Self) -> String?
+pub fn CronExpr::to_json(Self) -> String
+pub fn CronExpr::to_six_field_string(Self) -> String
+pub fn CronExpr::trigger_delta(Self, Self, DateTime, DateTime, limit? : Int32) -> (Array[DateTime], Array[DateTime])
+pub fn CronExpr::year_field(Self) -> CronField?
 
 #derive(Eq, @debug.Debug)
 pub struct CronField {
@@ -104,7 +173,48 @@ pub fn CronField::next_ge(Self, Int32) -> Int32?
 pub fn CronField::prev_le(Self, Int32) -> Int32?
 pub fn CronField::raw(Self) -> String
 pub fn CronField::specials(Self) -> Array[SpecialRule]
+pub fn CronField::to_canonical_string(Self) -> String
 pub fn CronField::values(Self) -> Array[Int32]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CrontabEntry {
+  line_number : Int32
+  schedule : CronExpr
+  command : String
+  comment : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CrontabFile {
+  env_vars : Array[(String, String)]
+  entries : Array[CrontabEntry]
+  errors : Array[CrontabParseError]
+}
+pub fn CrontabFile::format(Self) -> String
+pub fn CrontabFile::to_scheduler(Self) -> Scheduler
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CrontabParseError {
+  line_number : Int32
+  raw_line : String
+  reason : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Date {
+  year : Int32
+  month : Int32
+  day : Int32
+}
+pub fn Date::add_days(Self, Int32) -> Result[Self, CronError]
+pub fn Date::day_of_week(Self) -> Int32
+pub fn Date::format(Self) -> String
+pub fn Date::from_datetime(DateTime) -> Self
+pub fn Date::is_weekday(Self) -> Bool
+pub fn Date::is_weekend(Self) -> Bool
+pub fn Date::new(Int32, Int32, Int32) -> Result[Self, CronError]
+pub impl Compare for Date
+pub impl Show for Date
 
 #derive(Eq, @debug.Debug)
 pub(all) struct DateTime {
@@ -122,10 +232,75 @@ pub fn DateTime::diff_seconds(Self, Self) -> Int64
 pub fn DateTime::format(Self) -> String
 pub fn DateTime::from_unix_seconds(Int64) -> Result[Self, CronError]
 pub fn DateTime::new(Int32, Int32, Int32, Int32, Int32, second? : Int32) -> Result[Self, CronError]
+pub fn DateTime::parse_iso8601(String) -> Result[Self, CronError]
 pub fn DateTime::sub_second(Self) -> Self?
 pub fn DateTime::to_unix_seconds(Self) -> Int64
 pub impl Compare for DateTime
 pub impl Show for DateTime
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FieldDiff {
+  field_name : String
+  before : String
+  after : String
+}
+pub impl Show for FieldDiff
+
+pub struct HolidayCalendar {
+  name : String
+  skip_weekends : Bool
+  fixed_dates : Array[(Int32, Int32)]
+  specific_dates : Array[Date]
+}
+pub fn HolidayCalendar::add_date(Self, Date) -> Self
+pub fn HolidayCalendar::add_fixed_holiday(Self, Int32, Int32) -> Self
+pub fn HolidayCalendar::cn_fixed() -> Self
+pub fn HolidayCalendar::is_business_day(Self, Date) -> Bool
+pub fn HolidayCalendar::is_holiday(Self, Date) -> Bool
+pub fn HolidayCalendar::name(Self) -> String
+pub fn HolidayCalendar::new(String, skip_weekends? : Bool) -> Self
+pub fn HolidayCalendar::next_business_day(Self, Date) -> Date?
+pub fn HolidayCalendar::prev_business_day(Self, Date) -> Date?
+pub fn HolidayCalendar::us_fixed() -> Self
+pub fn HolidayCalendar::weekends_only() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum HolidayPolicy {
+  Skip
+  NextBusinessDay
+  PrevBusinessDay
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LintDiagnostic {
+  code : String
+  severity : LintSeverity
+  message : String
+  suggestion : String
+}
+pub fn LintDiagnostic::to_json(Self) -> String
+pub impl Show for LintDiagnostic
+
+#derive(Eq, @debug.Debug)
+pub(all) enum LintSeverity {
+  Info
+  Warning
+  Error
+}
+pub impl Show for LintSeverity
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LoadStats {
+  total_runs : Int32
+  min_gap_seconds : Int64
+  max_gap_seconds : Int64
+  avg_gap_seconds : Int64
+  busiest_hour : Int32
+  busiest_hour_runs : Int32
+  hourly_distribution : Array[Int32]
+}
+pub fn LoadStats::render_hourly_chart(Self) -> String
+pub fn LoadStats::to_json(Self) -> String
 
 #derive(Eq, @debug.Debug)
 pub struct ScheduleConflict {
@@ -153,6 +328,7 @@ pub struct Scheduler {
 }
 pub fn Scheduler::add_job(Self, String, String, enabled? : Bool) -> Result[Unit, CronError]
 pub fn Scheduler::detect_conflicts(Self, DateTime, DateTime, limit? : Int32) -> Array[ScheduleConflict]
+pub fn Scheduler::jittered_timeline(Self, DateTime, DateTime, Int32, limit? : Int32) -> Array[ScheduledEvent]
 pub fn Scheduler::job_count(Self) -> Int32
 pub fn Scheduler::new() -> Self
 pub fn Scheduler::next_due(Self, DateTime) -> Array[ScheduledEvent]
@@ -169,6 +345,15 @@ pub(all) enum SpecialRule {
   LastDowOfMonth(Int32)
   NthDowOfMonth(Int32, Int32)
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TimeWindow {
+  label : String
+  start : DateTime
+  end : DateTime
+}
+pub fn TimeWindow::contains(Self, DateTime) -> Bool
+pub fn TimeWindow::new(String, DateTime, DateTime) -> Result[Self, CronError]
 
 #derive(Eq, @debug.Debug)
 pub struct TimeZone {
@@ -189,6 +374,7 @@ pub struct ZonedDateTime {
 pub fn ZonedDateTime::format(Self) -> String
 pub fn ZonedDateTime::local_time(Self) -> DateTime
 pub fn ZonedDateTime::new(DateTime, TimeZone) -> Self
+pub fn ZonedDateTime::parse_iso8601(String) -> Result[Self, CronError]
 pub fn ZonedDateTime::to_unix_seconds(Self) -> Int64
 pub fn ZonedDateTime::to_utc(Self) -> Result[DateTime, CronError]
 pub fn ZonedDateTime::tz(Self) -> TimeZone
