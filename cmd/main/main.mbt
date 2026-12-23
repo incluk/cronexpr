@@ -1,86 +1,120 @@
 ///|
-/// Runnable showcase demonstrating 7 practical real-world scenarios of `cronexpr`.
+/// Comprehensive 12-scenario showcase demonstrating the full `incluk/cronexpr` toolkit.
 /// Run with: `moon run cmd/main`
 fn main {
-  let now = match @cronexpr.DateTime::new(2026, 12, 23, 21, 30, second=0) {
+  let now = match @cronexpr.DateTime::parse_iso8601("2026-12-23T21:30:00") {
     Ok(dt) => dt
     Err(e) => {
       println("Error: \{e}")
       return
     }
   }
-  println("==================================================================")
-  println("  cronexpr — Production-Grade MoonBit Cron Engine Showcase")
+  println(
+    "====================================================================",
+  )
+  println("  incluk/cronexpr — Full-Featured MoonBit Cron & Calendar Engine")
   println("  Base Time: \{now}")
   println(
-    "==================================================================\n",
+    "====================================================================\n",
   )
 
-  // Scenario 1: Standard & Quartz expressions with bilingual descriptions
-  println("[Scenario 1] Standard & Quartz Cron Expressions + Bilingual Docs")
-  let jobs = [
+  // 1. Standard, 7-Field Quartz & Bilingual Descriptions
+  println("[1] Standard & 7-Field Quartz Expressions + Bilingual Descriptions")
+  let samples = [
     ("Weekday Standup", "0 9 * * MON-FRI"),
     ("Month-End Settlement", "0 23 L * *"),
-    ("Payroll (Nearest Weekday to 15th)", "0 10 15W * *"),
-    ("Last Friday Release Cut", "0 17 ? * FRIL"),
-    ("2nd Monday Security Audit", "0 10 ? * MON#2"),
+    ("Payroll (Nearest Weekday)", "0 10 15W * *"),
+    ("Last Friday Release", "0 17 ? * FRIL"),
+    ("2nd Monday Audit", "0 10 ? * MON#2"),
+    ("7-Field Quartz (2028-2030)", "0 0 12 1 1 ? 2028-2030"),
   ]
-  for job in jobs {
-    let (name, raw) = job
+  for item in samples {
+    let (name, raw) = item
     match @cronexpr.parse(raw) {
       Ok(expr) => {
-        println("  * \{name}: `\{raw}`")
+        println(
+          "  * \{name}: `\{raw}` (canonical: `\{expr.to_canonical_string()}`)",
+        )
         println("    ZH: \{expr.describe_zh()}")
         println("    EN: \{expr.describe_en()}")
-        let upcoming = expr.next_n(now, 2)
-        for i = 0; i < upcoming.length(); i = i + 1 {
-          println("    Next #\{i + 1}: \{upcoming[i]}")
+        match expr.next(now) {
+          Some(dt) => println("    Next: \{dt}")
+          None => println("    Next: <none>")
         }
       }
-      Err(e) => println("  * \{name}: parse failed -> \{e}")
+      Err(e) => println("  * \{name}: error -> \{e}")
     }
   }
 
-  // Scenario 2: Multi-Timezone Global Team Scheduling
-  println("\n[Scenario 2] Cross-Timezone Scheduling (CST -> UTC / EST / JST)")
-  let cst = match @cronexpr.TimeZone::parse("+08:00") {
-    Ok(tz) => tz
-    Err(_) => @cronexpr.TimeZone::utc()
-  }
-  let est = match @cronexpr.TimeZone::parse("EST") {
-    Ok(tz) => tz
-    Err(_) => @cronexpr.TimeZone::utc()
-  }
-  let jst = match @cronexpr.TimeZone::parse("JST") {
-    Ok(tz) => tz
-    Err(_) => @cronexpr.TimeZone::utc()
-  }
-  let now_cst = @cronexpr.ZonedDateTime::new(now, cst)
-  match @cronexpr.parse("0 9 * * MON-FRI") {
-    Ok(expr) =>
-      match expr.next_in_tz(now_cst) {
-        Some(next_cst) => {
-          println("  Beijing (CST): \{next_cst}")
-          match next_cst.with_tz(@cronexpr.TimeZone::utc()) {
-            Ok(z) => println("  UTC          : \{z}")
-            Err(_) => ()
-          }
-          match next_cst.with_tz(est) {
-            Ok(z) => println("  New York(EST): \{z}")
-            Err(_) => ()
-          }
-          match next_cst.with_tz(jst) {
-            Ok(z) => println("  Tokyo   (JST): \{z}")
-            Err(_) => ()
-          }
+  // 2. Static Cron Linter & Health Score
+  println("\n[2] Static Cron Linter & Health Score")
+  let lint_targets = ["30 9 * * 1-5", "0 0 * * *", "0 9 15 * 1", "0 0 30 2 *"]
+  for raw in lint_targets {
+    match @cronexpr.parse(raw) {
+      Ok(expr) => {
+        println("  `\{raw}` -> health_score=\{expr.health_score()}/100")
+        for d in expr.lint() {
+          println("    \{d}")
         }
+      }
+      Err(_) => ()
+    }
+  }
+
+  // 3. Holiday Calendar & Business-Day Scheduling
+  println("\n[3] Holiday Calendar (CN Fixed) & Business-Day Policies")
+  let cn_cal = @cronexpr.HolidayCalendar::cn_fixed()
+  match @cronexpr.parse("0 9 1 * *") {
+    Ok(expr) => {
+      match expr.next_with_calendar(now, cn_cal, @cronexpr.Skip) {
+        Some(dt) => println("  Skip policy            : \{dt}")
         None => ()
+      }
+      match expr.next_with_calendar(now, cn_cal, @cronexpr.NextBusinessDay) {
+        Some(dt) => println("  NextBusinessDay policy : \{dt}")
+        None => ()
+      }
+      match expr.next_with_calendar(now, cn_cal, @cronexpr.PrevBusinessDay) {
+        Some(dt) => println("  PrevBusinessDay policy : \{dt}")
+        None => ()
+      }
+    }
+    Err(_) => ()
+  }
+
+  // 4. Cross-Timezone Scheduling (ISO-8601)
+  println("\n[4] Cross-Timezone Scheduling (CST -> UTC / EST / JST)")
+  match @cronexpr.ZonedDateTime::parse_iso8601("2026-12-23T21:30:00+08:00") {
+    Ok(now_cst) =>
+      match @cronexpr.parse("0 9 * * MON-FRI") {
+        Ok(expr) =>
+          match expr.next_in_tz(now_cst) {
+            Some(next_cst) => {
+              println("  Beijing (CST): \{next_cst}")
+              match next_cst.with_tz(@cronexpr.TimeZone::utc()) {
+                Ok(z) => println("  UTC          : \{z}")
+                Err(_) => ()
+              }
+              match @cronexpr.TimeZone::parse("EST") {
+                Ok(est) =>
+                  match next_cst.with_tz(est) {
+                    Ok(z) => println("  New York(EST): \{z}")
+                    Err(_) => ()
+                  }
+                Err(_) => ()
+              }
+            }
+            None => ()
+          }
+        Err(_) => ()
       }
     Err(_) => ()
   }
 
-  // Scenario 3: Multi-Job Scheduler & Thundering-Herd Conflict Detection
-  println("\n[Scenario 3] Multi-Job Scheduler & Conflict Detection")
+  // 5. Multi-Job Scheduler, Conflict Detection & Deterministic Jitter
+  println(
+    "\n[5] Multi-Job Scheduler, Conflict Detection & Jitter De-confliction",
+  )
   let sched = @cronexpr.Scheduler::new()
   let _ = sched.add_job("db-backup", "0 2 * * *")
   let _ = sched.add_job("log-rotate", "0 */2 * * *")
@@ -94,73 +128,115 @@ fn main {
     Err(_) => now
   }
   let conflicts = sched.detect_conflicts(win_start, win_end)
-  println(
-    "  Detected \{conflicts.length()} timestamp collisions in [00:00, 04:00]:",
-  )
+  println("  Detected \{conflicts.length()} collisions in [00:00, 04:00]:")
   for c in conflicts {
     println("    ! \{c}")
   }
-
-  // Scenario 4: Fluent Type-Safe CronBuilder
-  println("\n[Scenario 4] Fluent Type-Safe CronBuilder")
-  let built = @cronexpr.CronBuilder::new()
-    .at_time(23, 55)
-    .on_last_weekday_of_month()
-  let raw_str = built.to_cron_string()
-  match built.build() {
-    Ok(expr) =>
-      println(
-        "  Built: `\{raw_str}` -> \{expr.describe_zh()} (\{expr.describe_en()})",
-      )
-    Err(e) => println("  Build error: \{e}")
+  let spread = sched.jittered_timeline(win_start, win_end, 180, limit=5)
+  println("  First 5 jittered events (max 180s spread):")
+  for ev in spread {
+    println("    ~ \{ev}")
   }
 
-  // Scenario 5: SLA / Quota Window Counting & Interval Estimation
-  println("\n[Scenario 5] Execution Counting & Interval Estimation")
-  match @cronexpr.parse("*/15 9-17 * * MON-FRI") {
+  // 6. Load Analytics & 24h ASCII Distribution Chart
+  println("\n[6] Load Analytics & 24-Hour ASCII Distribution")
+  match @cronexpr.business_hours_every(20) {
     Ok(expr) => {
-      let day_start = match @cronexpr.DateTime::new(2026, 12, 24, 0, 0) {
-        Ok(d) => d
-        Err(_) => now
-      }
       let day_end = match
         @cronexpr.DateTime::new(2026, 12, 24, 23, 59, second=59) {
         Ok(d) => d
         Err(_) => now
       }
-      let count = expr.count_between(day_start, day_end)
-      println("  `*/15 9-17 * * MON-FRI` fires \{count} times on 2026-12-24")
-      match expr.time_until_next(now) {
-        Some(secs) =>
-          println("  Seconds until next trigger from \{now}: \{secs}s")
-        None => ()
-      }
+      let stats = expr.analyze_window(win_start, day_end)
+      println(
+        "  Runs on 2026-12-24: \{stats.total_runs}, avg gap: \{@cronexpr.format_duration_en(stats.avg_gap_seconds)}",
+      )
+      println(
+        "  Estimated yearly runs (2027): \{expr.estimate_yearly_runs(2027)}",
+      )
+      println(stats.render_hourly_chart())
     }
     Err(_) => ()
   }
 
-  // Scenario 6: 6-Field Second-Level Backfill (`prev_n`)
-  println("\n[Scenario 6] 6-Field Second-Level Monitoring & Backfill")
-  match @cronexpr.parse("0/20 * * * * *") {
+  // 7. CronDiff & Trigger Delta
+  println("\n[7] CronDiff & Trigger Delta (Config Migration Audit)")
+  match (@cronexpr.parse("0 9,12 * * *"), @cronexpr.parse("0 9,15 * * *")) {
+    (Ok(old_e), Ok(new_e)) => {
+      let diff = old_e.diff(new_e)
+      println("  ZH: \{diff.summary_zh()}")
+      println("  EN: \{diff.summary_en()}")
+    }
+    _ => ()
+  }
+
+  // 8. Unix Crontab File Parser & Auditor
+  println("\n[8] Unix Crontab File Parser & Auditor")
+  let crontab_text =
+    #|SHELL=/bin/bash
+    #|# Nightly backup
+    #|0 2 * * * /opt/scripts/backup.sh
+    #|# Weekly digest
+    #|@weekly /opt/scripts/digest.sh
+  let cf = @cronexpr.parse_crontab(crontab_text)
+  println(
+    "  Parsed \{cf.entries.length()} jobs, \{cf.env_vars.length()} env vars, \{cf.errors.length()} errors",
+  )
+
+  // 9. Bilingual Natural Language Parser
+  println("\n[9] Bilingual Natural Language -> Cron Parser")
+  for
+    phrase in [
+      "every weekday at 09:00", "每 15 分钟", "每月最后一天 23:00",
+    ] {
+    match @cronexpr.from_natural(phrase) {
+      Ok(expr) => println("  '\{phrase}' => `\{expr.to_canonical_string()}`")
+      Err(e) => println("  '\{phrase}' => error: \{e}")
+    }
+  }
+
+  // 10. Maintenance Blackout Window Filtering
+  println("\n[10] Maintenance Blackout Window Filtering")
+  match
+    (
+      @cronexpr.DateTime::new(2026, 12, 24, 2, 0),
+      @cronexpr.DateTime::new(2026, 12, 24, 4, 0),
+      @cronexpr.parse("0 * * * *"),
+    ) {
+    (Ok(fs), Ok(fe), Ok(hourly)) =>
+      match @cronexpr.TimeWindow::new("DB Upgrade Freeze", fs, fe) {
+        Ok(win) => {
+          let safe_runs = hourly.next_n_outside_blackouts(win_start, 4, [win])
+          println("  Hourly runs skipping [02:00..04:00] freeze:")
+          for dt in safe_runs {
+            println("    + \{dt}")
+          }
+        }
+        Err(_) => ()
+      }
+    _ => ()
+  }
+
+  // 11. Fluent CronBuilder & Countdown
+  println("\n[11] Fluent CronBuilder & Bilingual Countdown")
+  let built = @cronexpr.CronBuilder::new()
+    .at_time(23, 55)
+    .on_last_weekday_of_month()
+  match built.build() {
     Ok(expr) => {
-      let missed = expr.prev_n(now, 3)
-      println("  Last 3 triggers before \{now}:")
-      for dt in missed {
-        println("    - \{dt}")
+      println("  Built: `\{built.to_cron_string()}`")
+      match (expr.countdown_zh(now), expr.countdown_en(now)) {
+        (Some(zh), Some(en)) => println("  Countdown: \{zh} / \{en}")
+        _ => ()
       }
     }
     Err(_) => ()
   }
 
-  // Scenario 7: Config Validation & Structured Error Diagnostics
-  println("\n[Scenario 7] Structured Config Validation Diagnostics")
-  let candidates = [
-    "30 8 * * 1-5", "65 * * * *", "0 18-9 * * *", "*/0 * * * *", "0 10 * * 1#6",
-  ]
-  for raw in candidates {
-    match @cronexpr.parse(raw) {
-      Ok(_) => println("  [OK]   `\{raw}`")
-      Err(e) => println("  [FAIL] `\{raw}` -> \{e}")
-    }
+  // 12. Zero-Dependency JSON Export
+  println("\n[12] Zero-Dependency JSON Export (API / Wasm Interop)")
+  match @cronexpr.parse("0 9 * * 1-5") {
+    Ok(expr) => println("  \{expr.to_json()}")
+    Err(_) => ()
   }
 }
