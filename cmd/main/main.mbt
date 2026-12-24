@@ -285,4 +285,72 @@ fn main {
   println("\n[15] Built-in CLI Dispatcher (`run_cli`)")
   let (_, cli_out) = @cronexpr.run_cli(["dialect", "aws", "0 10 ? * MON#2"])
   println("  $ cronexpr dialect aws '0 10 ? * MON#2' => \{cli_out}")
+
+  // 16. RFC 5545 RRULE & .ics Export
+  println("\n[16] RFC 5545 RRULE & iCalendar (.ics) Export")
+  match @cronexpr.parse("0 9 * * 1-5") {
+    Ok(expr) =>
+      match expr.to_rrule() {
+        Ok(rr) => println("  RRULE: \{rr}")
+        Err(_) => ()
+      }
+    Err(_) => ()
+  }
+
+  // 17. Job Execution Overlap & Concurrency Guard
+  println("\n[17] Job Execution Overlap & Peak Concurrency Guard")
+  match @cronexpr.parse("*/5 * * * *") {
+    Ok(expr) => {
+      let rep = expr.check_execution_overlap(win_start, win_end, 720L)
+      println(
+        "  `*/5 * * * *` with 12m runtime: overlap=\{rep.will_overlap}, max_concurrency=\{rep.max_concurrency}, safe_max=\{rep.safe_max_duration_seconds}s",
+      )
+    }
+    Err(_) => ()
+  }
+
+  // 18. CompositeSchedule Set Algebra (Difference)
+  println("\n[18] CompositeSchedule Set Algebra (Work Hours EXCEPT Lunch)")
+  match (@cronexpr.parse("0 9-17 * * *"), @cronexpr.parse("0 12-13 * * *")) {
+    (Ok(work), Ok(lunch)) => {
+      let sched_diff = @cronexpr.CompositeSchedule::difference(
+        @cronexpr.CompositeSchedule::single(work),
+        @cronexpr.CompositeSchedule::single(lunch),
+      )
+      match @cronexpr.DateTime::new(2026, 12, 24, 11, 0) {
+        Ok(t11) =>
+          match sched_diff.next(t11) {
+            Some(dt) =>
+              println("  Next after 11:00 skipping 12:00-13:00: \{dt}")
+            None => ()
+          }
+        Err(_) => ()
+      }
+    }
+    _ => ()
+  }
+
+  // 19. Rate-Limit / Quota Budget Guardrail
+  println("\n[19] Rate-Limit / Quota Budget Guardrail")
+  let policy = @cronexpr.QuotaPolicy::new(
+    max_per_hour=Some(4),
+    max_per_day=Some(48),
+    min_interval_seconds=Some(600L),
+  )
+  match @cronexpr.parse("*/5 * * * *") {
+    Ok(expr) => {
+      let q = expr.check_quota(win_start, win_end, policy)
+      println(
+        "  `*/5 * * * *` allowed=\{q.allowed}, violations=\{q.violations.length()}",
+      )
+    }
+    Err(_) => ()
+  }
+
+  // 20. ASCII Monthly Calendar Visualizer
+  println("\n[20] ASCII Monthly Calendar Grid (`0 9 * * MON-FRI` in 2027-01)")
+  match @cronexpr.parse("0 9 * * MON-FRI") {
+    Ok(expr) => println(expr.render_month_calendar(2027, 1))
+    Err(_) => ()
+  }
 }
