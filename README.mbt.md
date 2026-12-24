@@ -21,19 +21,29 @@
 | **流式迭代器与宕机恢复** | `iter.mbt` / `recovery.mbt` | 有状态 `CronIter` / `CronRevIter` / `FilteredCronIter`；宕机漏跑恢复引擎 `recover_misfires`（`IgnoreMissed`/`FireOnceNow`/`FireAllMissed`） |
 | **多平台方言与运维导出** | `dialect.mbt` / `systemd.mbt` | 兼容检查与一键转换（POSIX / GitHub Actions / Spring / Quartz 6&7 / AWS EventBridge）、Linux `systemd.timer` `OnCalendar=` 与 Kubernetes `CronJob` YAML 生成 |
 | **可测试 CLI 引擎** | `cli.mbt` | 纯函数命令分发器 `run_cli`（支持 `parse`/`next`/`prev`/`lint`/`diff`/`natural`/`dialect`/`json`） |
+| **RFC 5545 日历导出** | `ical.mbt` | `to_rrule()` 标准 RRULE 转换与 `to_ics_calendar()` `.ics` 日历导出（可导入 Google/Apple/飞书日历） |
+| **重入并发与配额守卫** | `overlap.mbt` / `quota.mbt` | 任务耗时重入与峰值并发预测（`check_execution_overlap`）；每小时/每日/最小间隔防账单爆炸配额检查（`check_quota`） |
+| **集合代数与月历可视化** | `setops.mbt` / `grid.mbt` | `CompositeSchedule`（并集 `Union` / 交集 `Intersection` / 差集 `Difference`）；终端 ASCII 月历网格渲染（`render_month_calendar`） |
 
 ## 快速开始
 
-### 1. 运行全部单元测试（51 项测试）
+### 1. 运行全部单元测试（57 项测试）
 
 ```bash
 moon test
 ```
 
-### 2. 运行 15 大场景演示程序
+### 2. 运行 20 大场景演示程序
 
 ```bash
 moon run cmd/main
+```
+
+### 3. 多目标编译验证（Wasm / JS）
+
+```bash
+moon build --target wasm-gc
+moon build --target js
 ```
 
 ### 3. 代码示例
