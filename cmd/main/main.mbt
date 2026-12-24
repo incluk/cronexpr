@@ -239,4 +239,50 @@ fn main {
     Ok(expr) => println("  \{expr.to_json()}")
     Err(_) => ()
   }
+
+  // 13. Outage Misfire Recovery
+  println("\n[13] Outage Misfire Recovery (`FireOnceNow` vs `FireAllMissed`)")
+  match
+    (
+      @cronexpr.parse("0 * * * *"),
+      @cronexpr.DateTime::new(2026, 12, 24, 1, 0),
+      @cronexpr.DateTime::new(2026, 12, 24, 4, 15),
+    ) {
+    (Ok(hourly), Ok(last_run), Ok(recovered_at)) => {
+      let rep = hourly.recover_misfires(
+        last_run,
+        recovered_at,
+        @cronexpr.FireOnceNow,
+      )
+      println(
+        "  Downtime \{last_run} -> \{recovered_at}: missed=\{rep.missed_triggers.length()}, actions=\{rep.action_triggers.length()}, skipped=\{rep.skipped_count}",
+      )
+    }
+    _ => ()
+  }
+
+  // 14. Cross-Platform Dialect, Systemd OnCalendar & K8s CronJob YAML
+  println("\n[14] Cross-Platform Dialect, Systemd OnCalendar & K8s CronJob")
+  match @cronexpr.parse("30 9 * * MON-FRI") {
+    Ok(expr) => {
+      match expr.to_dialect(@cronexpr.AwsEventBridge) {
+        Ok(s) => println("  AWS EventBridge : \{s}")
+        Err(_) => ()
+      }
+      match expr.to_dialect(@cronexpr.Quartz7) {
+        Ok(s) => println("  Quartz 7-field  : \{s}")
+        Err(_) => ()
+      }
+      match expr.to_systemd_on_calendar() {
+        Ok(s) => println("  systemd timer   : OnCalendar=\{s}")
+        Err(_) => ()
+      }
+    }
+    Err(_) => ()
+  }
+
+  // 15. Built-in CLI Dispatcher
+  println("\n[15] Built-in CLI Dispatcher (`run_cli`)")
+  let (_, cli_out) = @cronexpr.run_cli(["dialect", "aws", "0 10 ? * MON#2"])
+  println("  $ cronexpr dialect aws '0 10 ? * MON#2' => \{cli_out}")
 }
