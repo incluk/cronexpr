@@ -47,6 +47,21 @@ pub fn weekly_on(Int32, Int32, Int32) -> Result[CronExpr, CronError]
 // Errors
 
 // Types and methods
+pub enum CompositeSchedule {
+  Single(CronExpr)
+  Union(Array[CompositeSchedule])
+  Intersection(CompositeSchedule, CompositeSchedule)
+  Difference(CompositeSchedule, CompositeSchedule)
+}
+pub fn CompositeSchedule::between(Self, DateTime, DateTime, limit? : Int32) -> Array[DateTime]
+pub fn CompositeSchedule::difference(Self, Self) -> Self
+pub fn CompositeSchedule::intersection(Self, Self) -> Self
+pub fn CompositeSchedule::matches(Self, DateTime) -> Bool
+pub fn CompositeSchedule::next(Self, DateTime) -> DateTime?
+pub fn CompositeSchedule::next_n(Self, DateTime, Int32) -> Array[DateTime]
+pub fn CompositeSchedule::single(CronExpr) -> Self
+pub fn CompositeSchedule::union_exprs(Array[CronExpr]) -> Self
+
 pub struct CronBuilder {
   mut use_seconds : Bool
   mut second : String
@@ -127,6 +142,8 @@ pub fn CronExpr::analyze_window(Self, DateTime, DateTime, limit? : Int32) -> Loa
 pub fn CronExpr::avg_interval_seconds(Self, DateTime, samples? : Int32) -> Int64?
 pub fn CronExpr::between(Self, DateTime, DateTime, limit? : Int32) -> Array[DateTime]
 pub fn CronExpr::check_dialect(Self, CronDialect) -> Array[String]
+pub fn CronExpr::check_execution_overlap(Self, DateTime, DateTime, Int64, limit? : Int32) -> OverlapReport
+pub fn CronExpr::check_quota(Self, DateTime, DateTime, QuotaPolicy, limit? : Int32) -> QuotaCheckResult
 pub fn CronExpr::count_between(Self, DateTime, DateTime, limit? : Int32) -> Int32
 pub fn CronExpr::countdown_en(Self, DateTime) -> String?
 pub fn CronExpr::countdown_zh(Self, DateTime) -> String?
@@ -164,6 +181,7 @@ pub fn CronExpr::prev_in_tz(Self, ZonedDateTime) -> ZonedDateTime?
 pub fn CronExpr::prev_n(Self, DateTime, Int32) -> Array[DateTime]
 pub fn CronExpr::raw(Self) -> String
 pub fn CronExpr::recover_misfires(Self, DateTime, DateTime, MisfirePolicy, max_catchup? : Int32) -> MisfireReport
+pub fn CronExpr::render_month_calendar(Self, Int32, Int32) -> String
 pub fn CronExpr::rev_iter_from(Self, DateTime) -> CronRevIter
 pub fn CronExpr::second_field(Self) -> CronField
 pub fn CronExpr::suggest_macro(Self) -> String?
@@ -171,8 +189,10 @@ pub fn CronExpr::time_until_next(Self, DateTime) -> Int64?
 pub fn CronExpr::to_canonical_string(Self) -> String
 pub fn CronExpr::to_dialect(Self, CronDialect) -> Result[String, CronError]
 pub fn CronExpr::to_five_field_string(Self) -> String?
+pub fn CronExpr::to_ics_calendar(Self, String, DateTime, Int32, duration_minutes? : Int32) -> String
 pub fn CronExpr::to_json(Self) -> String
 pub fn CronExpr::to_k8s_cronjob_yaml(Self, String, String, Array[String]) -> Result[String, CronError]
+pub fn CronExpr::to_rrule(Self) -> Result[String, CronError]
 pub fn CronExpr::to_six_field_string(Self) -> String
 pub fn CronExpr::to_systemd_on_calendar(Self) -> Result[String, CronError]
 pub fn CronExpr::trigger_delta(Self, Self, DateTime, DateTime, limit? : Int32) -> (Array[DateTime], Array[DateTime])
@@ -367,6 +387,34 @@ pub(all) struct MisfireReport {
   skipped_count : Int32
   next_regular_run : DateTime?
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct OverlapReport {
+  total_runs : Int32
+  job_duration_seconds : Int64
+  will_overlap : Bool
+  overlap_count : Int32
+  max_concurrency : Int32
+  first_overlap_at : DateTime?
+  safe_max_duration_seconds : Int64
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct QuotaCheckResult {
+  allowed : Bool
+  violations : Array[String]
+  peak_hourly_runs : Int32
+  peak_daily_runs : Int32
+  observed_min_gap_seconds : Int64?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct QuotaPolicy {
+  max_per_hour : Int32?
+  max_per_day : Int32?
+  min_interval_seconds : Int64?
+}
+pub fn QuotaPolicy::new(max_per_hour? : Int32?, max_per_day? : Int32?, min_interval_seconds? : Int64?) -> Self
 
 #derive(Eq, @debug.Debug)
 pub struct ScheduleConflict {
