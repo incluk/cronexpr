@@ -18,16 +18,19 @@
 | **Crontab 文件解析** | `crontab.mbt` | 解析完整 Unix `crontab -l`（环境变量、注释、逐行容错诊断）、一键转 `Scheduler` 与格式化回写 |
 | **自然语言与双语描述** | `natural.mbt` / `describe.mbt` / `duration.mbt` | 中英文自然语言转 Cron（`from_natural`）、中英文人类可读描述（`describe_zh`/`describe_en`）、中英文倒计时（`countdown_zh`/`countdown_en`） |
 | **构建器、预设与 JSON** | `builder.mbt` / `presets.mbt` / `export.mbt` | 流式类型安全 `CronBuilder`、常用运维预设函数、零依赖 JSON 导出（便于 Wasm/JS/API 集成） |
+| **流式迭代器与宕机恢复** | `iter.mbt` / `recovery.mbt` | 有状态 `CronIter` / `CronRevIter` / `FilteredCronIter`；宕机漏跑恢复引擎 `recover_misfires`（`IgnoreMissed`/`FireOnceNow`/`FireAllMissed`） |
+| **多平台方言与运维导出** | `dialect.mbt` / `systemd.mbt` | 兼容检查与一键转换（POSIX / GitHub Actions / Spring / Quartz 6&7 / AWS EventBridge）、Linux `systemd.timer` `OnCalendar=` 与 Kubernetes `CronJob` YAML 生成 |
+| **可测试 CLI 引擎** | `cli.mbt` | 纯函数命令分发器 `run_cli`（支持 `parse`/`next`/`prev`/`lint`/`diff`/`natural`/`dialect`/`json`） |
 
 ## 快速开始
 
-### 1. 运行全部单元测试
+### 1. 运行全部单元测试（51 项测试）
 
 ```bash
 moon test
 ```
 
-### 2. 运行 12 大场景演示程序
+### 2. 运行 15 大场景演示程序
 
 ```bash
 moon run cmd/main
