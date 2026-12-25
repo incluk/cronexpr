@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>incluk/cronexpr — MoonBit Cron Engine Playground</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --err: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { margin: 0 0 .25rem; font-size: 1.8rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; }
+    .badge {
+      display: inline-block;
+      padding: .15rem .55rem;
+      border-radius: 999px;
+      font-size: .78rem;
+      background: rgba(56, 189, 248, .15);
+      color: var(--accent);
+      margin-right: .4rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .input-row { display: flex; gap: .75rem; flex-wrap: wrap; }
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      background: #0b1220;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .7rem .9rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.05rem;
+    }
+    .presets { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; }
+    .presets button {
+      background: #0b1220;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: .35rem .65rem;
+      cursor: pointer;
+      font-family: ui-monospace, monospace;
+      font-size: .85rem;
+    }
+    .presets button:hover { border-color: var(--accent); }
+    pre {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .9rem;
+      overflow-x: auto;
+      font-size: .88rem;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .label { color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+    .val { font-size: 1rem; margin-top: .25rem; }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .err { color: var(--err); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>incluk/cronexpr</h1>
+    <div class="subtitle">
+      <span class="badge">MoonBit</span>
+      <span class="badge">Zero Dependencies</span>
+      <span class="badge">Wasm-GC / JS / Native</span>
+      <span class="badge">Apache-2.0</span>
+    </div>
+
+    <div class="card">
+      <div class="label">Interactive Cron Inspector</div>
+      <div class="input-row" style="margin-top:.5rem;">
+        <input id="cronInput" type="text" value="0 9 * * MON-FRI" placeholder="Enter 5/6/7-field Cron or @macro..." />
+      </div>
+      <div class="presets">
+        <button onclick="setExpr('0 9 * * MON-FRI')">0 9 * * MON-FRI</button>
+        <button onclick="setExpr('*/15 9-17 * * 1-5')">*/15 9-17 * * 1-5</button>
+        <button onclick="setExpr('0 23 L * *')">0 23 L * *</button>
+        <button onclick="setExpr('0 10 15W * *')">0 10 15W * *</button>
+        <button onclick="setExpr('0 10 ? * MON#2')">0 10 ? * MON#2</button>
+        <button onclick="setExpr('0 0 12 1 1 ? 2028-2030')">7-Field Quartz</button>
+        <button onclick="setExpr('@business_hours')">@business_hours</button>
+      </div>
+    </div>
+
+    <div class="card grid">
+      <div>
+        <div class="label">Format Detected</div>
+        <div id="fmtOut" class="val ok">—</div>
+      </div>
+      <div>
+        <div class="label">Quartz Modifiers</div>
+        <div id="modOut" class="val">—</div>
+      </div>
+      <div>
+        <div class="label">Lint Quick Check</div>
+        <div id="lintOut" class="val ok">—</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Build &amp; Run with MoonBit Toolchain</div>
+      <pre>git clone https://github.com/incluk/cronexpr.git
+cd cronexpr
+moon test                    # Run all unit &amp; property tests
+moon run cmd/main            # Run 33-scenario production showcase
+moon build --target wasm-gc  # Compile to WebAssembly GC
+moon build --target js       # Compile to JavaScript</pre>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById('cronInput');
+    const fmtOut = document.getElementById('fmtOut');
+    const modOut = document.getElementById('modOut');
+    const lintOut = document.getElementById('lintOut');
+
+    function setExpr(v) {
+      input.value = v;
+      inspect();
+    }
+
+    function inspect() {
+      const raw = input.value.trim();
+      if (!raw) {
+        fmtOut.textContent = 'Empty expression';
+        fmtOut.className = 'val err';
+        modOut.textContent = '—';
+        lintOut.textContent = 'Invalid';
+        lintOut.className = 'val err';
+        return;
+      }
+      if (raw.startsWith('@')) {
+        fmtOut.textContent = 'Macro (' + raw + ')';
+        fmtOut.className = 'val ok';
+        modOut.textContent = 'Expanded by MoonBit parser';
+        lintOut.textContent = 'Readable macro';
+        lintOut.className = 'val ok';
+        return;
+      }
+      const parts = raw.split(/\s+/);
+      if (parts.length < 5 || parts.length > 7) {
+        fmtOut.textContent = 'Invalid field count (' + parts.length + ')';
+        fmtOut.className = 'val err';
+        modOut.textContent = '—';
+        lintOut.textContent = 'Expected 5, 6, or 7 fields';
+        lintOut.className = 'val err';
+        return;
+      }
+      const labels = { 5: 'Standard 5-Field', 6: 'Extended 6-Field (Seconds)', 7: 'Quartz 7-Field (Year)' };
+      fmtOut.textContent = labels[parts.length];
+      fmtOut.className = 'val ok';
+
+      const mods = [];
+      if (/[LW]/i.test(raw)) mods.push('L / W');
+      if (/#/.test(raw)) mods.push('# (Nth DOW)');
+      if (/\?/.test(raw)) mods.push('? (No-specific)');
+      modOut.textContent = mods.length ? mods.join(', ') : 'Standard POSIX';
+
+      const domIdx = parts.length === 5 ? 2 : 3;
+      const dowIdx = parts.length === 5 ? 4 : 5;
+      if (parts[domIdx] !== '*' && parts[domIdx] !== '?' && parts[dowIdx] !== '*' && parts[dowIdx] !== '?') {
+        lintOut.textContent = 'W002: DOM + DOW both restricted (OR semantics)';
+        lintOut.className = 'val warn';
+      } else {
+        lintOut.textContent = 'Clean (no structural warnings)';
+        lintOut.className = 'val ok';
+      }
+    }
+
+    input.addEventListener('input', inspect);
+    inspect();
+  </script>
+</body>
+</html>
