@@ -414,4 +414,65 @@ fn main {
     Ok(expr) => println(expr.explain().render_table())
     Err(_) => ()
   }
+
+  // 25. FinOps Monthly/Yearly Cost Forecast
+  println("[25] FinOps Monthly & Yearly Budget Forecast")
+  let cost_model = @cronexpr.CostModel::new(
+    currency="USD",
+    cost_per_run_micros=1000L,
+    duration_seconds=10L,
+    cost_per_second_micros=500L,
+  )
+  match @cronexpr.parse("*/15 * * * *") {
+    Ok(expr) => {
+      let m_est = expr.estimate_monthly_cost(2027, 1, cost_model)
+      let y_est = expr.estimate_yearly_cost(2027, cost_model)
+      println("  Jan 2027: \{m_est.runs} runs => \{m_est.format_cost()}")
+      println("  FY  2027: \{y_est.runs} runs => \{y_est.format_cost()}")
+    }
+    Err(_) => ()
+  }
+
+  // 26. Fleet Auto-Staggering Solver
+  println(
+    "\n[26] Fleet Auto-Staggering Solver (4 Microservices, Zero Collisions)",
+  )
+  for sj in @cronexpr.stagger_hourly(["api", "auth", "billing", "search"]) {
+    println("  \{sj.name} => `\{sj.expr.to_canonical_string()}`")
+  }
+
+  // 27. 7x24 Weekly Execution Intensity Heatmap
+  println("\n[27] 7x24 Weekly Execution Intensity Heatmap")
+  match
+    (
+      @cronexpr.parse("*/15 9-11 * * MON-FRI"),
+      @cronexpr.Date::new(2026, 12, 21),
+    ) {
+    (Ok(expr), Ok(start_d)) => println(expr.render_weekly_heatmap(start_d))
+    _ => ()
+  }
+
+  // 28. Top Noisiest Jobs Ranking
+  println("[28] Scheduler Frequency Ranking (Hottest -> Coldest)")
+  match @cronexpr.DateTime::new(2026, 12, 24, 23, 59, second=59) {
+    Ok(day_end) =>
+      for r in sched.rank_by_frequency(win_start, day_end) {
+        println(
+          "  # \{r.name}: \{r.runs_in_window} runs/day (health=\{r.health_score}/100)",
+        )
+      }
+    Err(_) => ()
+  }
+
+  // 29. INI/TOML Multi-Job Config Loader
+  println("\n[29] INI/TOML Multi-Job Config Loader")
+  let cfg_doc =
+    #|[db-backup]
+    #|cron = "0 2 * * *"
+    #|timezone = "+08:00"
+    #|command = "/opt/backup.sh"
+  let parsed_cfg = @cronexpr.parse_job_config(cfg_doc)
+  println(
+    "  Loaded \{parsed_cfg.jobs.length()} job(s), \{parsed_cfg.errors.length()} error(s)",
+  )
 }
