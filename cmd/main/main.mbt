@@ -475,4 +475,55 @@ fn main {
   println(
     "  Loaded \{parsed_cfg.jobs.length()} job(s), \{parsed_cfg.errors.length()} error(s)",
   )
+
+  // 30. Audit Log Timeline Exporters (CSV / Markdown / NDJSON)
+  println("\n[30] Timeline Audit Exporters (Markdown Preview)")
+  let sample_events = sched.timeline(win_start, win_end, limit=3)
+  println(@cronexpr.export_timeline_markdown(sample_events))
+
+  // 31. Multi-Tenant Operational Risk Classifier
+  println("[31] Multi-Tenant Risk Assessment")
+  for raw in ["@daily", "0 * * * *", "*/5 * * * *", "*/10 * * * * *"] {
+    match @cronexpr.parse(raw) {
+      Ok(expr) => {
+        let ra = expr.assess_risk()
+        println(
+          "  `\{raw}` => tier=\{ra.tier}, yearly_runs=\{ra.estimated_yearly_runs}, health=\{ra.health_score}/100",
+        )
+      }
+      Err(_) => ()
+    }
+  }
+
+  // 32. Global Cross-Timezone Working-Hours Standup Finder
+  println("\n[32] Global Working-Hours Standup Finder (UTC + CET + CST)")
+  match
+    (@cronexpr.TimeZone::parse("+01:00"), @cronexpr.TimeZone::parse("+08:00")) {
+    (Ok(cet), Ok(cst)) =>
+      match
+        @cronexpr.suggest_global_standup_cron([
+          @cronexpr.TimeZone::utc(),
+          cet,
+          cst,
+        ]) {
+        Ok(standup) =>
+          println(
+            "  Suggested UTC standup Cron: `\{standup.to_canonical_string()}` (\{standup.describe_en()})",
+          )
+        Err(err) => println("  Error: \{err}")
+      }
+    _ => ()
+  }
+
+  // 33. Parameterized Cron Template Renderer
+  println("\n[33] Parameterized Cron Template Renderer")
+  match
+    @cronexpr.render_cron_template("{{min}} {{hr}} * * {{days}}", [
+      ("min", "30"),
+      ("hr", "9"),
+      ("days", "MON-FRI"),
+    ]) {
+    Ok(expr) => println("  Rendered => `\{expr.to_canonical_string()}`")
+    Err(err) => println("  Template error: \{err}")
+  }
 }
