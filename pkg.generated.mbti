@@ -38,11 +38,17 @@ pub fn is_leap_year(Int32) -> Bool
 
 pub fn is_valid(String) -> Bool
 
+pub fn migrate_crontab_to_k8s(String, String) -> (Array[String], Array[String])
+
 pub fn month_end_at(Int32, Int32) -> Result[CronExpr, CronError]
 
 pub fn monthly_on(Int32, Int32, Int32) -> Result[CronExpr, CronError]
 
 pub fn parse(String) -> Result[CronExpr, CronError]
+
+pub fn parse_auto(String, seed_key? : String) -> Result[(DetectedFormat, CronExpr), CronError]
+
+pub fn parse_aws_eventbridge(String) -> Result[CronExpr, CronError]
 
 pub fn parse_crontab(String) -> CrontabFile
 
@@ -367,6 +373,18 @@ pub(all) struct DependencyWarning {
 pub impl Show for DependencyWarning
 
 #derive(Eq, @debug.Debug)
+pub(all) enum DetectedFormat {
+  Macro
+  Standard5
+  Extended6
+  Quartz7
+  AwsEventBridge
+  JenkinsHashed
+  NaturalLanguage
+}
+pub impl Show for DetectedFormat
+
+#derive(Eq, @debug.Debug)
 pub(all) struct FieldDiff {
   field_name : String
   before : String
@@ -418,6 +436,14 @@ pub(all) enum HolidayPolicy {
   NextBusinessDay
   PrevBusinessDay
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IdleWindow {
+  start : DateTime
+  end : DateTime
+  duration_seconds : Int64
+}
+pub impl Show for IdleWindow
 
 #derive(Eq, @debug.Debug)
 pub(all) struct JobConfig {
@@ -580,8 +606,10 @@ pub struct Scheduler {
 }
 pub fn Scheduler::add_job(Self, String, String, enabled? : Bool) -> Result[Unit, CronError]
 pub fn Scheduler::detect_conflicts(Self, DateTime, DateTime, limit? : Int32) -> Array[ScheduleConflict]
+pub fn Scheduler::find_idle_windows(Self, DateTime, DateTime, min_gap_seconds? : Int64, limit? : Int32) -> Array[IdleWindow]
 pub fn Scheduler::jittered_timeline(Self, DateTime, DateTime, Int32, limit? : Int32) -> Array[ScheduledEvent]
 pub fn Scheduler::job_count(Self) -> Int32
+pub fn Scheduler::longest_idle_window(Self, DateTime, DateTime, limit? : Int32) -> IdleWindow?
 pub fn Scheduler::new() -> Self
 pub fn Scheduler::next_due(Self, DateTime) -> Array[ScheduledEvent]
 pub fn Scheduler::rank_by_frequency(Self, DateTime, DateTime, limit_per_job? : Int32) -> Array[RankedJob]
