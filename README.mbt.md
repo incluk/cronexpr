@@ -31,16 +31,20 @@
 | **审计导出与多租户风控** | `audit.mbt` / `complexity.mbt` | 时间线导出为 CSV / Markdown / NDJSON；多租户 Cron 运行风险分级（`Low`/`Medium`/`High`/`Critical`） |
 | **全球协作、模板与 Web 体验** | `meeting.mbt` / `template.mbt` / `web/index.html` | 跨时区公共工作时间查找与站会 Cron 推荐；`{{var}}` 参数化 Cron 模板引擎；独立交互式 Web Playground |
 | **智能识别、空闲槽与 K8s 迁移** | `detect.mbt` / `gaps.mbt` / `migrate.mbt` | 7 种方言自动识别（含 AWS EventBridge 双向解析）；安全维护空闲窗口查找；传统 `crontab` 批量迁移为 Kubernetes `CronJob` YAML |
+| **表达式优化、夏令时与去重** | `optimize.mbt` / `dst.mbt` / `dedup.mbt` | 表达式自动压缩与宏推荐（`optimize`）；夏令时 01:00–03:59 跳变风险审计（`check_dst_safety`）；语义重复任务聚合与 Jaccard 触发相似度 |
+
+完整 API 索引请查阅 [docs/API.md](docs/API.md)，贡献规范请查阅 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 快速开始
 
-### 1. 运行全部单元测试（76 项测试 + 压力与不变量测试）
+### 1. 运行全部单元测试（80 项测试 + 压力与不变量测试）
 
 ```bash
 moon test
+moon test --release
 ```
 
-### 2. 运行 36 大场景演示程序
+### 2. 运行 40 大场景演示程序
 
 ```bash
 moon run cmd/main
