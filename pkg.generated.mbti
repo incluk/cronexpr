@@ -38,9 +38,17 @@ pub fn parse(String) -> Result[CronExpr, CronError]
 
 pub fn parse_crontab(String) -> CrontabFile
 
+pub fn parse_job_config(String) -> JobConfigFile
+
 pub fn quarterly_start_at(Int32, Int32) -> Result[CronExpr, CronError]
 
 pub fn run_cli(Array[String]) -> (Int32, String)
+
+pub fn stagger_daily(Array[String], start_hour? : Int32, end_hour? : Int32) -> Array[StaggeredJob]
+
+pub fn stagger_hourly(Array[String], start_minute? : Int32) -> Array[StaggeredJob]
+
+pub fn stagger_interval(Array[String], Int32) -> Array[StaggeredJob]
 
 pub fn weekdays_at(Int32, Int32) -> Result[CronExpr, CronError]
 
@@ -63,6 +71,24 @@ pub fn CompositeSchedule::next(Self, DateTime) -> DateTime?
 pub fn CompositeSchedule::next_n(Self, DateTime, Int32) -> Array[DateTime]
 pub fn CompositeSchedule::single(CronExpr) -> Self
 pub fn CompositeSchedule::union_exprs(Array[CronExpr]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CostEstimate {
+  currency : String
+  runs : Int32
+  total_compute_seconds : Int64
+  total_cost_micros : Int64
+}
+pub fn CostEstimate::format_cost(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CostModel {
+  currency : String
+  cost_per_run_micros : Int64
+  duration_seconds : Int64
+  cost_per_second_micros : Int64
+}
+pub fn CostModel::new(currency? : String, cost_per_run_micros? : Int64, duration_seconds? : Int64, cost_per_second_micros? : Int64) -> Self
 
 pub struct CronBuilder {
   mut use_seconds : Bool
@@ -168,7 +194,9 @@ pub fn CronExpr::describe_en(Self) -> String
 pub fn CronExpr::describe_zh(Self) -> String
 pub fn CronExpr::diff(Self, Self) -> CronDiff
 pub fn CronExpr::equivalent(Self, Self) -> Bool
+pub fn CronExpr::estimate_monthly_cost(Self, Int32, Int32, CostModel) -> CostEstimate
 pub fn CronExpr::estimate_monthly_runs(Self, Int32, Int32, limit? : Int32) -> Int32
+pub fn CronExpr::estimate_yearly_cost(Self, Int32, CostModel) -> CostEstimate
 pub fn CronExpr::estimate_yearly_runs(Self, Int32, limit? : Int32) -> Int32
 pub fn CronExpr::explain(Self) -> CronExplanation
 pub fn CronExpr::filtered_iter_from(Self, DateTime, calendar? : HolidayCalendar?, policy? : HolidayPolicy, blackouts? : Array[TimeWindow]) -> FilteredCronIter
@@ -198,6 +226,7 @@ pub fn CronExpr::prev_n(Self, DateTime, Int32) -> Array[DateTime]
 pub fn CronExpr::raw(Self) -> String
 pub fn CronExpr::recover_misfires(Self, DateTime, DateTime, MisfirePolicy, max_catchup? : Int32) -> MisfireReport
 pub fn CronExpr::render_month_calendar(Self, Int32, Int32) -> String
+pub fn CronExpr::render_weekly_heatmap(Self, Date) -> String
 pub fn CronExpr::rev_iter_from(Self, DateTime) -> CronRevIter
 pub fn CronExpr::second_field(Self) -> CronField
 pub fn CronExpr::simulate_sla(Self, DateTime, DateTime, Array[TimeWindow], target_bps? : Int32, limit? : Int32) -> SlaReport
@@ -378,6 +407,22 @@ pub(all) enum HolidayPolicy {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) struct JobConfig {
+  name : String
+  expr : CronExpr
+  enabled : Bool
+  timezone : TimeZone
+  command : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct JobConfigFile {
+  jobs : Array[JobConfig]
+  errors : Array[String]
+}
+pub fn JobConfigFile::to_scheduler(Self) -> Scheduler
+
+#derive(Eq, @debug.Debug)
 pub(all) struct JobNode {
   name : String
   expr : CronExpr
@@ -462,6 +507,15 @@ pub(all) struct QuotaPolicy {
 pub fn QuotaPolicy::new(max_per_hour? : Int32?, max_per_day? : Int32?, min_interval_seconds? : Int64?) -> Self
 
 #derive(Eq, @debug.Debug)
+pub(all) struct RankedJob {
+  name : String
+  canonical : String
+  enabled : Bool
+  runs_in_window : Int32
+  health_score : Int32
+}
+
+#derive(Eq, @debug.Debug)
 pub struct ScheduleConflict {
   at : DateTime
   jobs : Array[String]
@@ -499,6 +553,7 @@ pub fn Scheduler::jittered_timeline(Self, DateTime, DateTime, Int32, limit? : In
 pub fn Scheduler::job_count(Self) -> Int32
 pub fn Scheduler::new() -> Self
 pub fn Scheduler::next_due(Self, DateTime) -> Array[ScheduledEvent]
+pub fn Scheduler::rank_by_frequency(Self, DateTime, DateTime, limit_per_job? : Int32) -> Array[RankedJob]
 pub fn Scheduler::remove_job(Self, String) -> Bool
 pub fn Scheduler::set_enabled(Self, String, Bool) -> Bool
 pub fn Scheduler::timeline(Self, DateTime, DateTime, limit? : Int32) -> Array[ScheduledEvent]
@@ -523,6 +578,13 @@ pub(all) enum SpecialRule {
   NearestWeekday(Int32)
   LastDowOfMonth(Int32)
   NthDowOfMonth(Int32, Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StaggeredJob {
+  name : String
+  expr : CronExpr
+  offset_minutes : Int32
 }
 
 #derive(Eq, @debug.Debug)
