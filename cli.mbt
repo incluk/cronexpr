@@ -18,6 +18,7 @@ pub fn run_cli(args : Array[String]) -> (Int32, String) {
       #|cronexpr CLI — MoonBit Cron Engine
       #|Commands:
       #|  parse <expr>                       Parse, normalize, and describe in ZH/EN
+      #|  auto <input>                       Auto-detect dialect (POSIX/AWS/H/Natural)
       #|  next <expr> <iso_dt> [count]       Show next N trigger times
       #|  prev <expr> <iso_dt> [count]       Show previous N trigger times
       #|  lint <expr>                        Run static linter and show health score
@@ -31,6 +32,19 @@ pub fn run_cli(args : Array[String]) -> (Int32, String) {
     return (0, usage)
   }
   match args[0] {
+    "auto" => {
+      if args.length() < 2 {
+        return (1, "usage: auto <input>")
+      }
+      match parse_auto(args[1]) {
+        Ok((fmt, e)) =>
+          (
+            0,
+            "format: \{fmt}\ncanonical: \{e.to_canonical_string()}\nzh: \{e.describe_zh()}",
+          )
+        Err(err) => (1, "error: \{err}")
+      }
+    }
     "parse" => {
       if args.length() < 2 {
         return (1, "usage: parse <expr>")

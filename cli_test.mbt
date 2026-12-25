@@ -50,6 +50,10 @@ test "run_cli dispatches parse, next, lint, diff, natural, dialect, and json" {
   assert_eq(c8d, 0)
   assert_true(out8d.contains("FREQ=WEEKLY"))
 
+  let (c8e, out8e) = @cronexpr.run_cli(["auto", "cron(30 9 ? * 2-6 *)"])
+  assert_eq(c8e, 0)
+  assert_true(out8e.contains("canonical: 30 9 * * 1-5"))
+
   let (c9, _) = @cronexpr.run_cli(["unknown-cmd"])
   assert_eq(c9, 1)
 }
