@@ -353,4 +353,65 @@ fn main {
     Ok(expr) => println(expr.render_month_calendar(2027, 1))
     Err(_) => ()
   }
+
+  // 21. Jenkins-Style Hashed Cron (`H`) Expansion
+  println("[21] Jenkins-Style Hashed Cron (`H/15 H(1-4) * * 1-5`)")
+  for svc in ["svc-payments", "svc-search", "svc-billing"] {
+    match @cronexpr.expand_hashed_cron("H/15 H(1-4) * * 1-5", svc) {
+      Ok(e) => println("  \{svc} => `\{e.to_canonical_string()}`")
+      Err(err) => println("  \{svc} => error: \{err}")
+    }
+  }
+
+  // 22. ETL ScheduleDag Dependency Ordering Audit
+  println("\n[22] ETL ScheduleDag Topological Sort & Ordering Audit")
+  let dag = @cronexpr.ScheduleDag::new()
+  let _ = dag.add_job("extract", "0 1 * * *", duration_seconds=2400L)
+  let _ = dag.add_job("transform", "30 1 * * *", duration_seconds=600L, depends_on=[
+    "extract",
+  ])
+  let _ = dag.add_job("load", "0 2 * * *", duration_seconds=300L, depends_on=[
+    "transform",
+  ])
+  match dag.topological_order() {
+    Ok(order) => println("  Topo order: " + order.join(" -> "))
+    Err(err) => println("  DAG error: \{err}")
+  }
+  for w in dag.audit_ordering(win_start, win_end) {
+    println("  ! \{w}")
+  }
+
+  // 23. SRE SLA Delivery Simulator
+  println("\n[23] SRE SLA Delivery Simulator")
+  match
+    (
+      @cronexpr.parse("0 * * * *"),
+      @cronexpr.DateTime::new(2026, 12, 24, 2, 0),
+      @cronexpr.DateTime::new(2026, 12, 24, 4, 30),
+      @cronexpr.DateTime::new(2026, 12, 24, 23, 59),
+    ) {
+    (Ok(hourly), Ok(os), Ok(oe), Ok(day_end)) =>
+      match @cronexpr.TimeWindow::new("Region Outage", os, oe) {
+        Ok(outage) => {
+          let sla = hourly.simulate_sla(
+            win_start,
+            day_end,
+            [outage],
+            target_bps=9500,
+          )
+          println(
+            "  Delivery: \{sla.successful_runs}/\{sla.expected_runs} (\{sla.delivery_rate_percent()}), meets_95%_target=\{sla.meets_target}",
+          )
+        }
+        Err(_) => ()
+      }
+    _ => ()
+  }
+
+  // 24. Field-by-Field Explanation Table
+  println("\n[24] Field-by-Field Explanation Table (`0 10 ? * MON#2`)")
+  match @cronexpr.parse("0 10 ? * MON#2") {
+    Ok(expr) => println(expr.explain().render_table())
+    Err(_) => ()
+  }
 }
