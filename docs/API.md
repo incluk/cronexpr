@@ -4,23 +4,27 @@
 - `parse(expr : String) -> Result[CronExpr, CronError]` — 5/6/7-field Cron & `@macros`
 - `is_valid(expr : String) -> Bool`
 - `parse_aws_eventbridge(input : String) -> Result[CronExpr, CronError]`
-- `parse_auto(input : String, seed_key? : String) -> Result[(DetectedFormat, CronExpr), CronError]`
+- `parse_rrule(rrule : String) -> Result[CronExpr, CronError]` — RFC 5545 `RRULE` bidirectional parser
+- `parse_systemd_on_calendar(spec : String) -> Result[CronExpr, CronError]` — Linux `systemd OnCalendar=` parser
+- `parse_auto(input : String, seed_key? : String) -> Result[(DetectedFormat, CronExpr), CronError]` — 9-dialect universal parser
 - `expand_hashed_cron(expr : String, seed_key : String) -> Result[CronExpr, CronError]`
 - `from_natural(phrase : String) -> Result[CronExpr, CronError]` (EN & ZH)
 - `render_cron_template(template : String, vars : Array[(String, String)]) -> Result[CronExpr, CronError]`
 
-## 2. Scheduling, Iterators & Ranges
+## 2. Scheduling, Bitmask Engine, Stateful Runtime & Iterators
+- `CronField::bitmask() -> UInt64?` — 64-bit hardware `ctz`/`clz` bitmask representation
 - `CronExpr::matches(dt)`, `next(after)`, `next_n(after, count)`, `prev(before)`, `prev_n(before, count)`
 - `CronExpr::between(start, end, limit?)`, `count_between(start, end, limit?)`, `time_until_next(now)`, `avg_interval_seconds(from, samples?)`
+- `CronRuntime::new(clock)`, `register_job`, `set_enabled`, `next_wakeup()`, `tick(now)`, `report_failure`, `report_success`, `export_snapshot()`, `import_snapshot(s)`
 - `CronExpr::iter_from(start)` (`CronIter`), `rev_iter_from(start)` (`CronRevIter`), `filtered_iter_from(...)` (`FilteredCronIter`)
 - `CompositeSchedule` (`single`, `union_exprs`, `intersection`, `difference`)
 
-## 3. DateTime, TimeZone, Holidays & Blackouts
+## 3. DateTime, TimeZone, Holidays (incl. CN Makeup Workdays) & Blackouts
 - `DateTime::new(...)`, `parse_iso8601(s)`, `to_unix_seconds()`, `from_unix_seconds(ts)`, `day_of_week()`, `format()`
 - `TimeZone::utc()`, `from_offset(h, minutes?)`, `parse(s)`
 - `ZonedDateTime::new(dt, tz)`, `parse_iso8601(s)`, `to_utc()`, `with_tz(target)`
 - `CronExpr::next_in_tz(zdt)`, `next_n_in_tz(zdt, count)`, `prev_in_tz(zdt)`
-- `HolidayCalendar::cn_fixed()`, `us_fixed()`, `weekends_only()`, `new(name)` + `CronExpr::next_with_calendar(...)`
+- `HolidayCalendar::cn_fixed()`, `us_fixed()`, `us_federal()`, `weekends_only()`, `new(name)`, `add_makeup_workday(date)`, `add_floating_rule(rule)` + `CronExpr::next_with_calendar(...)`
 - `TimeWindow::new(label, start, end)` + `CronExpr::next_outside_blackouts(...)`
 - `find_global_meeting_hours(zones)` & `suggest_global_standup_cron(zones)`
 
