@@ -38,6 +38,18 @@ test "run_cli dispatches parse, next, lint, diff, natural, dialect, and json" {
   assert_eq(c8, 0)
   assert_true(out8.contains("\"health_score\":100"))
 
+  let (c8b, out8b) = @cronexpr.run_cli(["explain", "0 9 * * 1-5"])
+  assert_eq(c8b, 0)
+  assert_true(out8b.contains("day_of_week"))
+
+  let (c8c, out8c) = @cronexpr.run_cli(["calendar", "0 9 * * 1-5", "2027", "1"])
+  assert_eq(c8c, 0)
+  assert_true(out8c.contains("2027-01 (21 runs)"))
+
+  let (c8d, out8d) = @cronexpr.run_cli(["rrule", "0 9 * * 1-5"])
+  assert_eq(c8d, 0)
+  assert_true(out8d.contains("FREQ=WEEKLY"))
+
   let (c9, _) = @cronexpr.run_cli(["unknown-cmd"])
   assert_eq(c9, 1)
 }

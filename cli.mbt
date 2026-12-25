@@ -24,6 +24,9 @@ pub fn run_cli(args : Array[String]) -> (Int32, String) {
       #|  diff <expr1> <expr2>               Compare two Cron expressions
       #|  natural <phrase>                   Parse English/Chinese phrase into Cron
       #|  dialect <target> <expr>            Convert to github/spring/quartz6/quartz7/aws/systemd
+      #|  explain <expr>                     Show field-by-field diagnostic table
+      #|  calendar <expr> <year> <month>     Render ASCII monthly trigger calendar
+      #|  rrule <expr>                       Convert Cron to RFC 5545 RRULE
       #|  json <expr>                        Export structured JSON summary
     return (0, usage)
   }
@@ -127,6 +130,41 @@ pub fn run_cli(args : Array[String]) -> (Int32, String) {
       }
       match res {
         Ok(s) => (0, s)
+        Err(err) => (1, "error: \{err}")
+      }
+    }
+    "explain" => {
+      if args.length() < 2 {
+        return (1, "usage: explain <expr>")
+      }
+      match parse(args[1]) {
+        Ok(e) => (0, e.explain().render_table())
+        Err(err) => (1, "error: \{err}")
+      }
+    }
+    "calendar" => {
+      if args.length() < 4 {
+        return (1, "usage: calendar <expr> <year> <month>")
+      }
+      let expr = match parse(args[1]) {
+        Ok(e) => e
+        Err(err) => return (1, "error: \{err}")
+      }
+      match (parse_nonneg_int(args[2]), parse_nonneg_int(args[3])) {
+        (Some(y), Some(m)) => (0, expr.render_month_calendar(y, m))
+        _ => (1, "error: invalid year or month")
+      }
+    }
+    "rrule" => {
+      if args.length() < 2 {
+        return (1, "usage: rrule <expr>")
+      }
+      match parse(args[1]) {
+        Ok(e) =>
+          match e.to_rrule() {
+            Ok(rr) => (0, rr)
+            Err(err) => (1, "error: \{err}")
+          }
         Err(err) => (1, "error: \{err}")
       }
     }
