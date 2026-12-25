@@ -26,16 +26,18 @@
 | **集合代数与月历可视化** | `setops.mbt` / `grid.mbt` | `CompositeSchedule`（并集 `Union` / 交集 `Intersection` / 差集 `Difference`）；终端 ASCII 月历网格渲染（`render_month_calendar`） |
 | **Jenkins 哈希与 DAG 审计** | `hashed.mbt` / `dag.mbt` | Jenkins 风格 `H`/`H/n`/`H(a-b)` 确定性打散展开；`ScheduleDag` 拓扑排序、环检测与上下游完成时间倒挂审计 |
 | **SRE SLA 与逐字段透视** | `sla.mbt` / `explain.mbt` | 故障窗口下的万分比 SLA 交付率模拟（`simulate_sla`）；逐字段结构化解析与 ASCII 诊断表（`explain().render_table()`） |
+| **FinOps 成本与自动错峰** | `cost.mbt` / `stagger.mbt` | 精确微单位月/年 Serverless/CI 预算估算（`CostModel`）；微服务集群零冲突自动错峰求解器（`stagger_hourly`/`stagger_daily`/`stagger_interval`） |
+| **周热力图、排行与配置加载** | `heatmap.mbt` / `rank.mbt` / `config.mbt` | 7×24 小时 ASCII 执行强度热力图；高频热点任务排行（`rank_by_frequency`）；INI/TOML 风格多任务配置一键加载 |
 
 ## 快速开始
 
-### 1. 运行全部单元测试（62 项测试 + 属性不变量测试）
+### 1. 运行全部单元测试（67 项测试 + 属性不变量测试）
 
 ```bash
 moon test
 ```
 
-### 2. 运行 24 大场景演示程序
+### 2. 运行 29 大场景演示程序
 
 ```bash
 moon run cmd/main
