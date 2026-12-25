@@ -25,8 +25,21 @@ pub struct CronField {
   min : Int32
   max : Int32
   is_wildcard : Bool
+  has_bitmask : Bool
+  bitmask : UInt64
   values : Array[Int32]
   specials : Array[SpecialRule]
+}
+
+///|
+/// Returns the 64-bit value bitmask when `max - min < 64` (all fields except 4-digit `year`),
+/// where bit `(v - min)` is `1` iff numeric value `v` is allowed.
+pub fn CronField::bitmask(self : CronField) -> UInt64? {
+  if self.has_bitmask {
+    Some(self.bitmask)
+  } else {
+    None
+  }
 }
 
 ///|
@@ -55,13 +68,25 @@ pub fn CronField::raw(self : CronField) -> String {
 
 ///|
 /// Returns true if `value` is in the static numeric values of this field.
+/// Uses O(1) 64-bit bitmask lookup for standard fields and O(log N) binary search for 4-digit years.
 pub fn CronField::contains(self : CronField, value : Int32) -> Bool {
-  for v in self.values {
+  if value < self.min || value > self.max {
+    return false
+  }
+  if self.has_bitmask {
+    return ((self.bitmask >> (value - self.min)) & 1UL) != 0UL
+  }
+  let mut lo = 0
+  let mut hi = self.values.length() - 1
+  while lo <= hi {
+    let mid = lo + (hi - lo) / 2
+    let v = self.values[mid]
     if v == value {
       return true
-    }
-    if v > value {
-      return false
+    } else if v < value {
+      lo = mid + 1
+    } else {
+      hi = mid - 1
     }
   }
   false
@@ -69,27 +94,72 @@ pub fn CronField::contains(self : CronField, value : Int32) -> Bool {
 
 ///|
 /// Returns the smallest allowed value >= `value`, or None if none exists.
+/// Uses O(1) hardware `ctz` bit-scan for standard fields and O(log N) binary search for years.
 pub fn CronField::next_ge(self : CronField, value : Int32) -> Int32? {
-  for v in self.values {
+  if value > self.max {
+    return None
+  }
+  if self.has_bitmask {
+    let offset = if value <= self.min { 0 } else { value - self.min }
+    let shifted = self.bitmask >> offset
+    if shifted == 0UL {
+      return None
+    }
+    return Some(self.min + offset + shifted.ctz())
+  }
+  let mut lo = 0
+  let mut hi = self.values.length() - 1
+  let mut ans : Int32? = None
+  while lo <= hi {
+    let mid = lo + (hi - lo) / 2
+    let v = self.values[mid]
     if v >= value {
-      return Some(v)
+      ans = Some(v)
+      hi = mid - 1
+    } else {
+      lo = mid + 1
     }
   }
-  None
+  ans
 }
 
 ///|
 /// Returns the largest allowed value <= `value`, or None if none exists.
+/// Uses O(1) hardware `clz` bit-scan for standard fields and O(log N) binary search for years.
 pub fn CronField::prev_le(self : CronField, value : Int32) -> Int32? {
-  let mut i = self.values.length() - 1
-  while i >= 0 {
-    let v = self.values[i]
-    if v <= value {
-      return Some(v)
-    }
-    i -= 1
+  if value < self.min {
+    return None
   }
-  None
+  if self.has_bitmask {
+    let offset = if value >= self.max {
+      self.max - self.min
+    } else {
+      value - self.min
+    }
+    let masked = if offset >= 63 {
+      self.bitmask
+    } else {
+      self.bitmask & ((1UL << (offset + 1)) - 1UL)
+    }
+    if masked == 0UL {
+      return None
+    }
+    return Some(self.min + (63 - masked.clz()))
+  }
+  let mut lo = 0
+  let mut hi = self.values.length() - 1
+  let mut ans : Int32? = None
+  while lo <= hi {
+    let mid = lo + (hi - lo) / 2
+    let v = self.values[mid]
+    if v <= value {
+      ans = Some(v)
+      lo = mid + 1
+    } else {
+      hi = mid - 1
+    }
+  }
+  ans
 }
 
 ///|
@@ -482,22 +552,31 @@ fn parse_field(
     }
   }
   let values : Array[Int32] = []
+  let has_bitmask = size <= 64
+  let mut bitmask : UInt64 = 0UL
   for i = 0; i < size; i = i + 1 {
     if flags[i] {
       values.push(min + i)
+      if has_bitmask {
+        bitmask = bitmask | (1UL << i)
+      }
     }
   }
   let is_wildcard = raw == "*" || raw == "?"
-  Ok({ raw, min, max, is_wildcard, values, specials, })
+  Ok({ raw, min, max, is_wildcard, has_bitmask, bitmask, values, specials, })
 }
 
 ///|
 fn make_fixed_field(value : Int32, min : Int32, max : Int32) -> CronField {
+  let has_bitmask = max - min + 1 <= 64
+  let bitmask = if has_bitmask { 1UL << (value - min) } else { 0UL }
   {
     raw: "\{value}",
     min,
     max,
     is_wildcard: false,
+    has_bitmask,
+    bitmask,
     values: [value],
     specials: [],
   }
