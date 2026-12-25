@@ -16,6 +16,8 @@ pub fn every_n_hours(Int32) -> Result[CronExpr, CronError]
 
 pub fn every_n_minutes(Int32) -> Result[CronExpr, CronError]
 
+pub fn expand_hashed_cron(String, String) -> Result[CronExpr, CronError]
+
 pub fn format_duration_en(Int64) -> String
 
 pub fn format_duration_zh(Int64) -> String
@@ -127,6 +129,19 @@ pub(all) enum CronError {
 pub impl Show for CronError
 
 #derive(Eq, @debug.Debug)
+pub(all) struct CronExplanation {
+  raw : String
+  canonical : String
+  has_seconds : Bool
+  has_year : Bool
+  summary_zh : String
+  summary_en : String
+  health_score : Int32
+  fields : Array[FieldExplanation]
+}
+pub fn CronExplanation::render_table(Self) -> String
+
+#derive(Eq, @debug.Debug)
 pub struct CronExpr {
   raw : String
   has_seconds : Bool
@@ -155,6 +170,7 @@ pub fn CronExpr::diff(Self, Self) -> CronDiff
 pub fn CronExpr::equivalent(Self, Self) -> Bool
 pub fn CronExpr::estimate_monthly_runs(Self, Int32, Int32, limit? : Int32) -> Int32
 pub fn CronExpr::estimate_yearly_runs(Self, Int32, limit? : Int32) -> Int32
+pub fn CronExpr::explain(Self) -> CronExplanation
 pub fn CronExpr::filtered_iter_from(Self, DateTime, calendar? : HolidayCalendar?, policy? : HolidayPolicy, blackouts? : Array[TimeWindow]) -> FilteredCronIter
 pub fn CronExpr::has_seconds(Self) -> Bool
 pub fn CronExpr::has_warnings(Self) -> Bool
@@ -184,6 +200,7 @@ pub fn CronExpr::recover_misfires(Self, DateTime, DateTime, MisfirePolicy, max_c
 pub fn CronExpr::render_month_calendar(Self, Int32, Int32) -> String
 pub fn CronExpr::rev_iter_from(Self, DateTime) -> CronRevIter
 pub fn CronExpr::second_field(Self) -> CronField
+pub fn CronExpr::simulate_sla(Self, DateTime, DateTime, Array[TimeWindow], target_bps? : Int32, limit? : Int32) -> SlaReport
 pub fn CronExpr::suggest_macro(Self) -> String?
 pub fn CronExpr::time_until_next(Self, DateTime) -> Int64?
 pub fn CronExpr::to_canonical_string(Self) -> String
@@ -298,12 +315,32 @@ pub impl Compare for DateTime
 pub impl Show for DateTime
 
 #derive(Eq, @debug.Debug)
+pub(all) struct DependencyWarning {
+  upstream : String
+  downstream : String
+  upstream_finish : DateTime
+  downstream_start : DateTime
+  message : String
+}
+pub impl Show for DependencyWarning
+
+#derive(Eq, @debug.Debug)
 pub(all) struct FieldDiff {
   field_name : String
   before : String
   after : String
 }
 pub impl Show for FieldDiff
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FieldExplanation {
+  field_name : String
+  raw : String
+  canonical : String
+  is_wildcard : Bool
+  matched_count : Int32
+  special_count : Int32
+}
 
 pub struct FilteredCronIter {
   expr : CronExpr
@@ -338,6 +375,14 @@ pub(all) enum HolidayPolicy {
   Skip
   NextBusinessDay
   PrevBusinessDay
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct JobNode {
+  name : String
+  expr : CronExpr
+  duration_seconds : Int64
+  depends_on : Array[String]
 }
 
 #derive(Eq, @debug.Debug)
@@ -423,6 +468,14 @@ pub struct ScheduleConflict {
 }
 pub impl Show for ScheduleConflict
 
+pub struct ScheduleDag {
+  nodes : Array[JobNode]
+}
+pub fn ScheduleDag::add_job(Self, String, String, duration_seconds? : Int64, depends_on? : Array[String]) -> Result[Unit, CronError]
+pub fn ScheduleDag::audit_ordering(Self, DateTime, DateTime, limit? : Int32) -> Array[DependencyWarning]
+pub fn ScheduleDag::new() -> Self
+pub fn ScheduleDag::topological_order(Self) -> Result[Array[String], CronError]
+
 #derive(Eq, @debug.Debug)
 pub struct ScheduledEvent {
   at : DateTime
@@ -449,6 +502,18 @@ pub fn Scheduler::next_due(Self, DateTime) -> Array[ScheduledEvent]
 pub fn Scheduler::remove_job(Self, String) -> Bool
 pub fn Scheduler::set_enabled(Self, String, Bool) -> Bool
 pub fn Scheduler::timeline(Self, DateTime, DateTime, limit? : Int32) -> Array[ScheduledEvent]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SlaReport {
+  expected_runs : Int32
+  successful_runs : Int32
+  missed_runs : Int32
+  delivery_rate_bps : Int32
+  target_bps : Int32
+  meets_target : Bool
+  missed_timestamps : Array[DateTime]
+}
+pub fn SlaReport::delivery_rate_percent(Self) -> String
 
 #derive(Eq, @debug.Debug)
 pub(all) enum SpecialRule {
