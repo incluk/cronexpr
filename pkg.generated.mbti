@@ -202,6 +202,7 @@ pub fn CronExpr::assess_risk(Self, year? : Int32) -> RiskAssessment
 pub fn CronExpr::avg_interval_seconds(Self, DateTime, samples? : Int32) -> Int64?
 pub fn CronExpr::between(Self, DateTime, DateTime, limit? : Int32) -> Array[DateTime]
 pub fn CronExpr::check_dialect(Self, CronDialect) -> Array[String]
+pub fn CronExpr::check_dst_safety(Self) -> DstAuditReport
 pub fn CronExpr::check_execution_overlap(Self, DateTime, DateTime, Int64, limit? : Int32) -> OverlapReport
 pub fn CronExpr::check_quota(Self, DateTime, DateTime, QuotaPolicy, limit? : Int32) -> QuotaCheckResult
 pub fn CronExpr::count_between(Self, DateTime, DateTime, limit? : Int32) -> Int32
@@ -225,6 +226,7 @@ pub fn CronExpr::has_year(Self) -> Bool
 pub fn CronExpr::health_score(Self) -> Int32
 pub fn CronExpr::hour_field(Self) -> CronField
 pub fn CronExpr::iter_from(Self, DateTime) -> CronIter
+pub fn CronExpr::jaccard_similarity_bps(Self, Self, DateTime, DateTime, limit? : Int32) -> Int32
 pub fn CronExpr::lint(Self) -> Array[LintDiagnostic]
 pub fn CronExpr::matches(Self, DateTime) -> Bool
 pub fn CronExpr::minute_field(Self) -> CronField
@@ -239,6 +241,7 @@ pub fn CronExpr::next_n_with_jitter(Self, DateTime, Int32, Int32, String) -> Arr
 pub fn CronExpr::next_outside_blackouts(Self, DateTime, Array[TimeWindow]) -> DateTime?
 pub fn CronExpr::next_with_calendar(Self, DateTime, HolidayCalendar, HolidayPolicy) -> DateTime?
 pub fn CronExpr::next_with_jitter(Self, DateTime, Int32, String) -> DateTime?
+pub fn CronExpr::optimize(Self, prefer_macros? : Bool) -> OptimizationReport
 pub fn CronExpr::prev(Self, DateTime) -> DateTime?
 pub fn CronExpr::prev_in_tz(Self, ZonedDateTime) -> ZonedDateTime?
 pub fn CronExpr::prev_n(Self, DateTime, Int32) -> Array[DateTime]
@@ -385,6 +388,26 @@ pub(all) enum DetectedFormat {
 pub impl Show for DetectedFormat
 
 #derive(Eq, @debug.Debug)
+pub(all) struct DstAuditReport {
+  risk : DstRisk
+  affected_hours : Array[Int32]
+  recommendation : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DstRisk {
+  Safe
+  TransitionHourRisk
+}
+pub impl Show for DstRisk
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DuplicateScheduleGroup {
+  canonical : String
+  job_names : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct FieldDiff {
   field_name : String
   before : String
@@ -519,6 +542,14 @@ pub(all) struct MisfireReport {
 pub fn MisfireReport::to_json(Self) -> String
 
 #derive(Eq, @debug.Debug)
+pub(all) struct OptimizationReport {
+  original : String
+  optimized : String
+  changed : Bool
+  notes : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct OverlapReport {
   total_runs : Int32
   job_duration_seconds : Int64
@@ -606,6 +637,7 @@ pub struct Scheduler {
 }
 pub fn Scheduler::add_job(Self, String, String, enabled? : Bool) -> Result[Unit, CronError]
 pub fn Scheduler::detect_conflicts(Self, DateTime, DateTime, limit? : Int32) -> Array[ScheduleConflict]
+pub fn Scheduler::find_duplicate_schedules(Self) -> Array[DuplicateScheduleGroup]
 pub fn Scheduler::find_idle_windows(Self, DateTime, DateTime, min_gap_seconds? : Int64, limit? : Int32) -> Array[IdleWindow]
 pub fn Scheduler::jittered_timeline(Self, DateTime, DateTime, Int32, limit? : Int32) -> Array[ScheduledEvent]
 pub fn Scheduler::job_count(Self) -> Int32
