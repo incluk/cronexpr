@@ -526,4 +526,34 @@ fn main {
     Ok(expr) => println("  Rendered => `\{expr.to_canonical_string()}`")
     Err(err) => println("  Template error: \{err}")
   }
+
+  // 34. Universal Auto-Parser (AWS EventBridge / Jenkins H / Natural)
+  println("\n[34] Universal Auto-Parser (`parse_auto`)")
+  for raw in ["cron(30 9 ? * 2-6 *)", "H/15 * * * *", "每工作日 09:00"] {
+    match @cronexpr.parse_auto(raw, seed_key="demo") {
+      Ok((fmt, expr)) =>
+        println("  '\{raw}' -> [\{fmt}] `\{expr.to_canonical_string()}`")
+      Err(err) => println("  '\{raw}' -> error: \{err}")
+    }
+  }
+
+  // 35. SRE Idle-Window / Safe Maintenance Slot Finder
+  println("\n[35] SRE Longest Idle Maintenance Slot Finder")
+  match @cronexpr.DateTime::new(2026, 12, 24, 23, 59) {
+    Ok(day_end) =>
+      match sched.longest_idle_window(win_start, day_end) {
+        Some(slot) => println("  Safest maintenance slot: \{slot}")
+        None => ()
+      }
+    Err(_) => ()
+  }
+
+  // 36. Legacy Crontab -> Kubernetes CronJob Batch Migration
+  println("\n[36] Crontab -> Kubernetes CronJob Batch Migrator")
+  let (k8s_yamls, mig_warns) = @cronexpr.migrate_crontab_to_k8s(
+    crontab_text, "alpine:3.20",
+  )
+  println(
+    "  Generated \{k8s_yamls.length()} K8s CronJob manifest(s), \{mig_warns.length()} warning(s)",
+  )
 }
