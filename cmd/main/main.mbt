@@ -556,4 +556,52 @@ fn main {
   println(
     "  Generated \{k8s_yamls.length()} K8s CronJob manifest(s), \{mig_warns.length()} warning(s)",
   )
+
+  // 37. Expression Optimizer & Simplifier
+  println("\n[37] Expression Optimizer & Simplifier")
+  match @cronexpr.parse("0 0,15,30,45 9,10,11 * * MON,TUE,WED,THU,FRI") {
+    Ok(expr) => {
+      let opt = expr.optimize()
+      println("  `\{opt.original}` => `\{opt.optimized}`")
+    }
+    Err(_) => ()
+  }
+
+  // 38. DST Transition-Hour Safety Auditor
+  println("\n[38] DST Transition-Hour Safety Auditor")
+  match @cronexpr.parse("30 2 * * *") {
+    Ok(expr) => {
+      let dst = expr.check_dst_safety()
+      println("  `30 2 * * *` => \{dst.risk}: \{dst.recommendation}")
+    }
+    Err(_) => ()
+  }
+
+  // 39. Semantic Duplicate Schedule Detection
+  println("\n[39] Semantic Duplicate Schedule Detection")
+  let dup_sched = @cronexpr.Scheduler::new()
+  let _ = dup_sched.add_job("job-a", "@daily")
+  let _ = dup_sched.add_job("job-b", "0 0 * * *")
+  let _ = dup_sched.add_job("job-c", "0 0 0 * * *")
+  for g in dup_sched.find_duplicate_schedules() {
+    let names = g.job_names.join(", ")
+    println("  Duplicate group `\{g.canonical}`: \{names}")
+  }
+
+  // 40. Jaccard Trigger Similarity
+  println(
+    "\n[40] Jaccard Trigger Similarity (`0 9,12 * * *` vs `0 9,15 * * *`)",
+  )
+  match
+    (
+      @cronexpr.parse("0 9,12 * * *"),
+      @cronexpr.parse("0 9,15 * * *"),
+      @cronexpr.DateTime::new(2026, 12, 24, 23, 59),
+    ) {
+    (Ok(e1), Ok(e2), Ok(day_end)) => {
+      let sim = e1.jaccard_similarity_bps(e2, win_start, day_end)
+      println("  Similarity: \{sim}/10000 bps")
+    }
+    _ => ()
+  }
 }
