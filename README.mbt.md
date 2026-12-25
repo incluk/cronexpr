@@ -28,16 +28,18 @@
 | **SRE SLA 与逐字段透视** | `sla.mbt` / `explain.mbt` | 故障窗口下的万分比 SLA 交付率模拟（`simulate_sla`）；逐字段结构化解析与 ASCII 诊断表（`explain().render_table()`） |
 | **FinOps 成本与自动错峰** | `cost.mbt` / `stagger.mbt` | 精确微单位月/年 Serverless/CI 预算估算（`CostModel`）；微服务集群零冲突自动错峰求解器（`stagger_hourly`/`stagger_daily`/`stagger_interval`） |
 | **周热力图、排行与配置加载** | `heatmap.mbt` / `rank.mbt` / `config.mbt` | 7×24 小时 ASCII 执行强度热力图；高频热点任务排行（`rank_by_frequency`）；INI/TOML 风格多任务配置一键加载 |
+| **审计导出与多租户风控** | `audit.mbt` / `complexity.mbt` | 时间线导出为 CSV / Markdown / NDJSON；多租户 Cron 运行风险分级（`Low`/`Medium`/`High`/`Critical`） |
+| **全球协作、模板与 Web 体验** | `meeting.mbt` / `template.mbt` / `web/index.html` | 跨时区公共工作时间查找与站会 Cron 推荐；`{{var}}` 参数化 Cron 模板引擎；独立交互式 Web Playground |
 
 ## 快速开始
 
-### 1. 运行全部单元测试（67 项测试 + 属性不变量测试）
+### 1. 运行全部单元测试（71 项测试 + 属性不变量测试）
 
 ```bash
 moon test
 ```
 
-### 2. 运行 29 大场景演示程序
+### 2. 运行 33 大场景演示程序
 
 ```bash
 moon run cmd/main
