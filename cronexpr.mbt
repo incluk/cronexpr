@@ -294,8 +294,86 @@ pub fn CronExpr::next(self : CronExpr, after : DateTime) -> DateTime? {
       }
       continue
     }
-    // 2. Match day (DOM / DOW)
+    // 2. Match day (DOM / DOW) with O(1) bitset jump acceleration
     if !self.day_matches(cur) {
+      let dim = days_in_month(cur.year, cur.month)
+      if self.day_of_week.is_wildcard &&
+        self.day_of_month.specials.length() == 0 {
+        // O(1) jump directly to next allowed day-of-month or 1st of next month
+        match self.day_of_month.next_ge(cur.day + 1) {
+          Some(d) if d <= dim =>
+            cur = {
+              year: cur.year,
+              month: cur.month,
+              day: d,
+              hour: 0,
+              minute: 0,
+              second: 0,
+            }
+          _ =>
+            if cur.month < 12 {
+              cur = {
+                year: cur.year,
+                month: cur.month + 1,
+                day: 1,
+                hour: 0,
+                minute: 0,
+                second: 0,
+              }
+            } else if cur.year < max_year {
+              cur = {
+                year: cur.year + 1,
+                month: 1,
+                day: 1,
+                hour: 0,
+                minute: 0,
+                second: 0,
+              }
+            } else {
+              return None
+            }
+        }
+        continue
+      }
+      if self.day_of_month.is_wildcard &&
+        self.day_of_week.specials.length() == 0 &&
+        self.day_of_week.bitmask != 0UL {
+        // O(1) 7-bit cyclic bitmask jump to next allowed weekday
+        let dow = cur.day_of_week()
+        let dup = self.day_of_week.bitmask | (self.day_of_week.bitmask << 7)
+        let delta = (dup >> (dow + 1)).ctz() + 1
+        if cur.day + delta <= dim {
+          cur = {
+            year: cur.year,
+            month: cur.month,
+            day: cur.day + delta,
+            hour: 0,
+            minute: 0,
+            second: 0,
+          }
+        } else if cur.month < 12 {
+          cur = {
+            year: cur.year,
+            month: cur.month + 1,
+            day: 1,
+            hour: 0,
+            minute: 0,
+            second: 0,
+          }
+        } else if cur.year < max_year {
+          cur = {
+            year: cur.year + 1,
+            month: 1,
+            day: 1,
+            hour: 0,
+            minute: 0,
+            second: 0,
+          }
+        } else {
+          return None
+        }
+        continue
+      }
       match cur.next_day_start() {
         Some(next_day) => cur = next_day
         None => return None
@@ -505,8 +583,89 @@ pub fn CronExpr::prev(self : CronExpr, before : DateTime) -> DateTime? {
       }
       continue
     }
-    // 2. Match day
+    // 2. Match day (DOM / DOW) with O(1) bitset jump acceleration
     if !self.day_matches(cur) {
+      if self.day_of_week.is_wildcard &&
+        self.day_of_month.specials.length() == 0 {
+        match self.day_of_month.prev_le(cur.day - 1) {
+          Some(d) if d >= 1 =>
+            cur = {
+              year: cur.year,
+              month: cur.month,
+              day: d,
+              hour: 23,
+              minute: 59,
+              second: 59,
+            }
+          _ =>
+            if cur.month > 1 {
+              let pm = cur.month - 1
+              cur = {
+                year: cur.year,
+                month: pm,
+                day: days_in_month(cur.year, pm),
+                hour: 23,
+                minute: 59,
+                second: 59,
+              }
+            } else if cur.year > min_year {
+              let py = cur.year - 1
+              cur = {
+                year: py,
+                month: 12,
+                day: 31,
+                hour: 23,
+                minute: 59,
+                second: 59,
+              }
+            } else {
+              return None
+            }
+        }
+        continue
+      }
+      if self.day_of_month.is_wildcard &&
+        self.day_of_week.specials.length() == 0 &&
+        self.day_of_week.bitmask != 0UL {
+        let dow = cur.day_of_week()
+        let dup = self.day_of_week.bitmask | (self.day_of_week.bitmask << 7)
+        let masked = dup & ((1UL << (dow + 7)) - 1UL)
+        let highest = 63 - masked.clz()
+        let delta = dow + 7 - highest
+        if cur.day - delta >= 1 {
+          cur = {
+            year: cur.year,
+            month: cur.month,
+            day: cur.day - delta,
+            hour: 23,
+            minute: 59,
+            second: 59,
+          }
+        } else if cur.month > 1 {
+          let pm = cur.month - 1
+          cur = {
+            year: cur.year,
+            month: pm,
+            day: days_in_month(cur.year, pm),
+            hour: 23,
+            minute: 59,
+            second: 59,
+          }
+        } else if cur.year > min_year {
+          let py = cur.year - 1
+          cur = {
+            year: py,
+            month: 12,
+            day: 31,
+            hour: 23,
+            minute: 59,
+            second: 59,
+          }
+        } else {
+          return None
+        }
+        continue
+      }
       match cur.prev_day_end() {
         Some(prev_day) => cur = prev_day
         None => return None
