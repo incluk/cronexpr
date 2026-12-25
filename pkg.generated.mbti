@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn audit_crontab_json(String, String) -> String
+
 pub fn business_hours_every(Int32) -> Result[CronExpr, CronError]
 
 pub fn daily_at(Int32, Int32) -> Result[CronExpr, CronError]
@@ -32,6 +34,8 @@ pub fn format_duration_zh(Int64) -> String
 
 pub fn from_natural(String) -> Result[CronExpr, CronError]
 
+pub fn inspect_schedule_json(String, String, tz_str? : String, seed_key? : String) -> String
+
 pub fn is_in_blackout(DateTime, Array[TimeWindow]) -> Bool
 
 pub fn is_leap_year(Int32) -> Bool
@@ -53,6 +57,10 @@ pub fn parse_aws_eventbridge(String) -> Result[CronExpr, CronError]
 pub fn parse_crontab(String) -> CrontabFile
 
 pub fn parse_job_config(String) -> JobConfigFile
+
+pub fn parse_rrule(String) -> Result[CronExpr, CronError]
+
+pub fn parse_systemd_on_calendar(String) -> Result[CronExpr, CronError]
 
 pub fn quarterly_start_at(Int32, Int32) -> Result[CronExpr, CronError]
 
@@ -272,9 +280,12 @@ pub struct CronField {
   min : Int32
   max : Int32
   is_wildcard : Bool
+  has_bitmask : Bool
+  bitmask : UInt64
   values : Array[Int32]
   specials : Array[SpecialRule]
 }
+pub fn CronField::bitmask(Self) -> UInt64?
 pub fn CronField::contains(Self, Int32) -> Bool
 pub fn CronField::is_wildcard(Self) -> Bool
 pub fn CronField::next_ge(Self, Int32) -> Int32?
@@ -302,6 +313,23 @@ pub struct CronRevIter {
 }
 pub fn CronRevIter::next(Self) -> DateTime?
 pub fn CronRevIter::take(Self, Int32) -> Array[DateTime]
+
+pub struct CronRuntime {
+  mut clock : DateTime
+  jobs : Array[RuntimeJobState]
+}
+pub fn CronRuntime::clock(Self) -> DateTime
+pub fn CronRuntime::export_snapshot(Self) -> String
+pub fn CronRuntime::import_snapshot(String) -> Result[Self, CronError]
+pub fn CronRuntime::job_count(Self) -> Int32
+pub fn CronRuntime::job_stats(Self, String) -> (Int32, Int32, Int32)?
+pub fn CronRuntime::new(DateTime) -> Self
+pub fn CronRuntime::next_wakeup(Self) -> DateTime?
+pub fn CronRuntime::register_job(Self, String, String, enabled? : Bool, misfire_policy? : MisfirePolicy, max_jitter_seconds? : Int32, retry_delays_seconds? : Array[Int32]) -> Result[Unit, CronError]
+pub fn CronRuntime::report_failure(Self, String, DateTime) -> DateTime?
+pub fn CronRuntime::report_success(Self, String) -> Bool
+pub fn CronRuntime::set_enabled(Self, String, Bool) -> Bool
+pub fn CronRuntime::tick(Self, DateTime) -> Array[RuntimeDispatch]
 
 #derive(Eq, @debug.Debug)
 pub(all) struct CrontabEntry {
@@ -383,6 +411,8 @@ pub(all) enum DetectedFormat {
   Quartz7
   AwsEventBridge
   JenkinsHashed
+  RRule
+  SystemdCalendar
   NaturalLanguage
 }
 pub impl Show for DetectedFormat
@@ -435,14 +465,24 @@ pub struct FilteredCronIter {
 pub fn FilteredCronIter::next(Self) -> DateTime?
 pub fn FilteredCronIter::take(Self, Int32) -> Array[DateTime]
 
+#derive(Eq, @debug.Debug)
+pub(all) enum FloatingHolidayRule {
+  NthWeekdayInMonth(Int32, Int32, Int32)
+  LastWeekdayInMonth(Int32, Int32)
+}
+
 pub struct HolidayCalendar {
   name : String
   skip_weekends : Bool
   fixed_dates : Array[(Int32, Int32)]
   specific_dates : Array[Date]
+  floating_rules : Array[FloatingHolidayRule]
+  makeup_workdays : Array[Date]
 }
 pub fn HolidayCalendar::add_date(Self, Date) -> Self
 pub fn HolidayCalendar::add_fixed_holiday(Self, Int32, Int32) -> Self
+pub fn HolidayCalendar::add_floating_rule(Self, FloatingHolidayRule) -> Self
+pub fn HolidayCalendar::add_makeup_workday(Self, Date) -> Self
 pub fn HolidayCalendar::cn_fixed() -> Self
 pub fn HolidayCalendar::is_business_day(Self, Date) -> Bool
 pub fn HolidayCalendar::is_holiday(Self, Date) -> Bool
@@ -450,6 +490,7 @@ pub fn HolidayCalendar::name(Self) -> String
 pub fn HolidayCalendar::new(String, skip_weekends? : Bool) -> Self
 pub fn HolidayCalendar::next_business_day(Self, Date) -> Date?
 pub fn HolidayCalendar::prev_business_day(Self, Date) -> Date?
+pub fn HolidayCalendar::us_federal() -> Self
 pub fn HolidayCalendar::us_fixed() -> Self
 pub fn HolidayCalendar::weekends_only() -> Self
 
@@ -602,6 +643,39 @@ pub(all) enum RiskTier {
   Critical
 }
 pub impl Show for RiskTier
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RuntimeDispatch {
+  job_name : String
+  scheduled_at : DateTime
+  dispatched_at : DateTime
+  kind : RuntimeDispatchKind
+}
+pub impl Show for RuntimeDispatch
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RuntimeDispatchKind {
+  ScheduledRun
+  MisfireCatchup
+  RetryAttempt(Int32)
+}
+pub impl Show for RuntimeDispatchKind
+
+#derive(Eq, @debug.Debug)
+pub struct RuntimeJobState {
+  name : String
+  expr : CronExpr
+  mut enabled : Bool
+  misfire_policy : MisfirePolicy
+  max_jitter_seconds : Int32
+  retry_delays_seconds : Array[Int32]
+  mut last_fired : DateTime?
+  mut next_fire : DateTime?
+  mut pending_retry_at : DateTime?
+  mut retry_attempt : Int32
+  mut total_runs : Int32
+  mut total_failures : Int32
+}
 
 #derive(Eq, @debug.Debug)
 pub struct ScheduleConflict {
