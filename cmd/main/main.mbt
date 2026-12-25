@@ -604,4 +604,77 @@ fn main {
     }
     _ => ()
   }
+
+  // 41. Bidirectional RFC 5545 RRULE & systemd OnCalendar Parsing
+  println("\n[41] Bidirectional RFC 5545 RRULE & systemd OnCalendar Parsing")
+  for
+    spec in [
+      "RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR;BYHOUR=9;BYMINUTE=30", "OnCalendar=Mon..Fri *-*-* 09:00:00",
+    ] {
+    match @cronexpr.parse_auto(spec) {
+      Ok((fmt, expr)) =>
+        println("  [\{fmt}] '\{spec}' => `\{expr.to_canonical_string()}`")
+      Err(err) => println("  error: \{err}")
+    }
+  }
+
+  // 42. Chinese Weekend Makeup Workdays (调休补班) & US Federal Floating Holidays
+  println(
+    "\n[42] Chinese Makeup Workdays (调休补班) & US Federal Floating Holidays",
+  )
+  match (@cronexpr.Date::new(2026, 10, 10), @cronexpr.Date::new(2026, 11, 26)) {
+    (Ok(makeup_sat), Ok(thanksgiving)) => {
+      let cn = @cronexpr.HolidayCalendar::cn_fixed().add_makeup_workday(
+        makeup_sat,
+      )
+      let us = @cronexpr.HolidayCalendar::us_federal()
+      println(
+        "  2026-10-10 (Sat makeup workday) is_business_day=\{cn.is_business_day(makeup_sat)}",
+      )
+      println(
+        "  2026-11-26 (US 4th Thu Nov Thanksgiving) is_holiday=\{us.is_holiday(thanksgiving)}",
+      )
+    }
+    _ => ()
+  }
+
+  // 43. Stateful CronRuntime Tick Engine, Retry Backoff & Crash-Safe Snapshot
+  println("\n[43] Stateful CronRuntime Tick Engine, Retry Backoff & Snapshot")
+  let rt = @cronexpr.CronRuntime::new(win_start)
+  let _ = rt.register_job("sync-orders", "0 * * * *", retry_delays_seconds=[
+    30, 120,
+  ])
+  match @cronexpr.DateTime::new(2026, 12, 24, 1, 0) {
+    Ok(t1) => {
+      let d1 = rt.tick(t1)
+      let retry_s = match rt.report_failure("sync-orders", t1) {
+        Some(d) => d.format()
+        None => "none"
+      }
+      println(
+        "  Tick @ 01:00 dispatched=\{d1.length()}, scheduled_retry=\{retry_s}",
+      )
+      let snap = rt.export_snapshot()
+      match @cronexpr.CronRuntime::import_snapshot(snap) {
+        Ok(restored) => {
+          let wake_s = match restored.next_wakeup() {
+            Some(d) => d.format()
+            None => "none"
+          }
+          println("  Restored runtime next_wakeup=\{wake_s}")
+        }
+        Err(_) => ()
+      }
+    }
+    Err(_) => ()
+  }
+
+  // 44. All-in-One Web Studio JSON Inspector
+  println(
+    "\n[44] Web Studio All-in-One Inspector API (`inspect_schedule_json`)",
+  )
+  let studio_json = @cronexpr.inspect_schedule_json(
+    "0 10 ? * MON#2", "2026-12-24T08:00:00",
+  )
+  println("  JSON payload size: \{studio_json.length()} bytes")
 }
