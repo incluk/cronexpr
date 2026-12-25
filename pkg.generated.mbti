@@ -18,6 +18,14 @@ pub fn every_n_minutes(Int32) -> Result[CronExpr, CronError]
 
 pub fn expand_hashed_cron(String, String) -> Result[CronExpr, CronError]
 
+pub fn export_timeline_csv(Array[ScheduledEvent]) -> String
+
+pub fn export_timeline_markdown(Array[ScheduledEvent]) -> String
+
+pub fn export_timeline_ndjson(Array[ScheduledEvent]) -> String
+
+pub fn find_global_meeting_hours(Array[TimeZone], work_start? : Int32, work_end? : Int32) -> Array[Int32]
+
 pub fn format_duration_en(Int64) -> String
 
 pub fn format_duration_zh(Int64) -> String
@@ -42,6 +50,8 @@ pub fn parse_job_config(String) -> JobConfigFile
 
 pub fn quarterly_start_at(Int32, Int32) -> Result[CronExpr, CronError]
 
+pub fn render_cron_template(String, Array[(String, String)]) -> Result[CronExpr, CronError]
+
 pub fn run_cli(Array[String]) -> (Int32, String)
 
 pub fn stagger_daily(Array[String], start_hour? : Int32, end_hour? : Int32) -> Array[StaggeredJob]
@@ -49,6 +59,8 @@ pub fn stagger_daily(Array[String], start_hour? : Int32, end_hour? : Int32) -> A
 pub fn stagger_hourly(Array[String], start_minute? : Int32) -> Array[StaggeredJob]
 
 pub fn stagger_interval(Array[String], Int32) -> Array[StaggeredJob]
+
+pub fn suggest_global_standup_cron(Array[TimeZone], work_start? : Int32, work_end? : Int32) -> Result[CronExpr, CronError]
 
 pub fn weekdays_at(Int32, Int32) -> Result[CronExpr, CronError]
 
@@ -180,6 +192,7 @@ pub struct CronExpr {
   year : CronField?
 }
 pub fn CronExpr::analyze_window(Self, DateTime, DateTime, limit? : Int32) -> LoadStats
+pub fn CronExpr::assess_risk(Self, year? : Int32) -> RiskAssessment
 pub fn CronExpr::avg_interval_seconds(Self, DateTime, samples? : Int32) -> Int64?
 pub fn CronExpr::between(Self, DateTime, DateTime, limit? : Int32) -> Array[DateTime]
 pub fn CronExpr::check_dialect(Self, CronDialect) -> Array[String]
@@ -477,6 +490,7 @@ pub(all) struct MisfireReport {
   skipped_count : Int32
   next_regular_run : DateTime?
 }
+pub fn MisfireReport::to_json(Self) -> String
 
 #derive(Eq, @debug.Debug)
 pub(all) struct OverlapReport {
@@ -514,6 +528,23 @@ pub(all) struct RankedJob {
   runs_in_window : Int32
   health_score : Int32
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RiskAssessment {
+  tier : RiskTier
+  estimated_yearly_runs : Int32
+  health_score : Int32
+  reasons : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RiskTier {
+  Low
+  Medium
+  High
+  Critical
+}
+pub impl Show for RiskTier
 
 #derive(Eq, @debug.Debug)
 pub struct ScheduleConflict {
