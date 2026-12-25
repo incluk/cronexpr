@@ -47,3 +47,29 @@ test "CronExpr next_with_calendar Skip vs NextBusinessDay vs PrevBusinessDay" {
     None => fail("expected 2026-12-31")
   }
 }
+
+///|
+test "HolidayCalendar Chinese weekend makeup workdays (调休补班) and US Federal floating holidays" {
+  // 2026-10-10 is Saturday; mark it as a Chinese National Day makeup workday!
+  let makeup_sat = match @cronexpr.Date::new(2026, 10, 10) {
+    Ok(d) => d
+    Err(e) => fail("\{e}")
+  }
+  let cal = @cronexpr.HolidayCalendar::cn_fixed().add_makeup_workday(makeup_sat)
+  assert_true(makeup_sat.is_weekend())
+  assert_true(cal.is_business_day(makeup_sat))
+
+  // US Federal floating holidays: 2026 Thanksgiving is 4th Thursday of Nov = 2026-11-26
+  // Memorial Day 2026 is Last Monday of May = 2026-05-25
+  let us = @cronexpr.HolidayCalendar::us_federal()
+  let thanksgiving = match @cronexpr.Date::new(2026, 11, 26) {
+    Ok(d) => d
+    Err(e) => fail("\{e}")
+  }
+  let memorial = match @cronexpr.Date::new(2026, 5, 25) {
+    Ok(d) => d
+    Err(e) => fail("\{e}")
+  }
+  assert_true(us.is_holiday(thanksgiving))
+  assert_true(us.is_holiday(memorial))
+}

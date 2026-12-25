@@ -113,12 +113,29 @@ pub(all) enum HolidayPolicy {
 }
 
 ///|
-/// A configurable holiday and business-day calendar.
+/// Floating annual holiday rules (such as US Thanksgiving = 4th Thursday of Nov,
+/// Memorial Day = last Monday of May, Mother's Day = 2nd Sunday of May).
+#derive(Eq, Debug)
+pub(all) enum FloatingHolidayRule {
+  /// `(month, dow, nth)`: `nth` (1..5) occurrence of weekday `dow` (0=Sun..6=Sat) in `month`.
+  NthWeekdayInMonth(Int32, Int32, Int32)
+  /// `(month, dow)`: last occurrence of weekday `dow` (0=Sun..6=Sat) in `month`.
+  LastWeekdayInMonth(Int32, Int32)
+}
+
+///|
+/// A configurable holiday and business-day calendar supporting:
+/// - Fixed annual solar holidays (`fixed_dates`)
+/// - Specific holiday dates (`specific_dates`, e.g. Lunar holidays)
+/// - Floating Nth/Last weekday rules (`floating_rules`, e.g. US Federal holidays)
+/// - Official weekend makeup workdays (`makeup_workdays`, e.g. 中国调休补班日).
 pub struct HolidayCalendar {
   name : String
   skip_weekends : Bool
   fixed_dates : Array[(Int32, Int32)]
   specific_dates : Array[Date]
+  floating_rules : Array[FloatingHolidayRule]
+  makeup_workdays : Array[Date]
 }
 
 ///|
@@ -127,7 +144,14 @@ pub fn HolidayCalendar::new(
   name : String,
   skip_weekends~ : Bool = true,
 ) -> HolidayCalendar {
-  { name, skip_weekends, fixed_dates: [], specific_dates: [], }
+  {
+    name,
+    skip_weekends,
+    fixed_dates: [],
+    specific_dates: [],
+    floating_rules: [],
+    makeup_workdays: [],
+  }
 }
 
 ///|
@@ -145,6 +169,8 @@ pub fn HolidayCalendar::cn_fixed() -> HolidayCalendar {
     skip_weekends: true,
     fixed_dates: [(1, 1), (5, 1), (10, 1), (10, 2), (10, 3)],
     specific_dates: [],
+    floating_rules: [],
+    makeup_workdays: [],
   }
 }
 
@@ -157,6 +183,30 @@ pub fn HolidayCalendar::us_fixed() -> HolidayCalendar {
     skip_weekends: true,
     fixed_dates: [(1, 1), (6, 19), (7, 4), (11, 11), (12, 25)],
     specific_dates: [],
+    floating_rules: [],
+    makeup_workdays: [],
+  }
+}
+
+///|
+/// Complete US Federal Holiday calendar combining all fixed solar holidays and
+/// floating Monday/Thursday holidays (MLK Day, Presidents' Day, Memorial Day,
+/// Labor Day, Columbus Day, and Thanksgiving).
+pub fn HolidayCalendar::us_federal() -> HolidayCalendar {
+  {
+    name: "US Federal Holidays",
+    skip_weekends: true,
+    fixed_dates: [(1, 1), (6, 19), (7, 4), (11, 11), (12, 25)],
+    specific_dates: [],
+    floating_rules: [
+      NthWeekdayInMonth(1, 1, 3), // MLK Jr. Day: 3rd Mon in Jan
+      NthWeekdayInMonth(2, 1, 3), // Presidents' Day: 3rd Mon in Feb
+      LastWeekdayInMonth(5, 1), // Memorial Day: Last Mon in May
+      NthWeekdayInMonth(9, 1, 1), // Labor Day: 1st Mon in Sep
+      NthWeekdayInMonth(10, 1, 2), // Columbus Day: 2nd Mon in Oct
+      NthWeekdayInMonth(11, 4, 4), // Thanksgiving: 4th Thu in Nov
+    ],
+    makeup_workdays: [],
   }
 }
 
@@ -182,14 +232,41 @@ pub fn HolidayCalendar::add_date(
 }
 
 ///|
+/// Marks a weekend date as an official makeup workday (`调休补班`), overriding `skip_weekends`.
+pub fn HolidayCalendar::add_makeup_workday(
+  self : HolidayCalendar,
+  date : Date,
+) -> HolidayCalendar {
+  self.makeup_workdays.push(date)
+  self
+}
+
+///|
+/// Adds a floating holiday rule (e.g. `NthWeekdayInMonth(11, 4, 4)` for Thanksgiving).
+pub fn HolidayCalendar::add_floating_rule(
+  self : HolidayCalendar,
+  rule : FloatingHolidayRule,
+) -> HolidayCalendar {
+  self.floating_rules.push(rule)
+  self
+}
+
+///|
 /// Returns the calendar name.
 pub fn HolidayCalendar::name(self : HolidayCalendar) -> String {
   self.name
 }
 
 ///|
-/// Returns true if `date` is a holiday or (when `skip_weekends` is true) a weekend.
+/// Returns true if `date` is a holiday or (when `skip_weekends` is true and not a
+/// `makeup_workdays` override) a weekend.
 pub fn HolidayCalendar::is_holiday(self : HolidayCalendar, date : Date) -> Bool {
+  // Explicit makeup workdays (中国调休补班) override weekend skipping!
+  for mw in self.makeup_workdays {
+    if mw == date {
+      return false
+    }
+  }
   if self.skip_weekends && date.is_weekend() {
     return true
   }
@@ -202,6 +279,24 @@ pub fn HolidayCalendar::is_holiday(self : HolidayCalendar, date : Date) -> Bool 
   for sd in self.specific_dates {
     if sd == date {
       return true
+    }
+  }
+  if self.floating_rules.length() > 0 {
+    let dow = date.day_of_week()
+    let dim = days_in_month(date.year, date.month)
+    for rule in self.floating_rules {
+      match rule {
+        NthWeekdayInMonth(m, target_dow, nth) =>
+          if date.month == m &&
+            dow == target_dow &&
+            (date.day - 1) / 7 + 1 == nth {
+            return true
+          }
+        LastWeekdayInMonth(m, target_dow) =>
+          if date.month == m && dow == target_dow && date.day + 7 > dim {
+            return true
+          }
+      }
     }
   }
   false
