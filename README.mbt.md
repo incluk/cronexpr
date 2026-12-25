@@ -24,16 +24,18 @@
 | **RFC 5545 日历导出** | `ical.mbt` | `to_rrule()` 标准 RRULE 转换与 `to_ics_calendar()` `.ics` 日历导出（可导入 Google/Apple/飞书日历） |
 | **重入并发与配额守卫** | `overlap.mbt` / `quota.mbt` | 任务耗时重入与峰值并发预测（`check_execution_overlap`）；每小时/每日/最小间隔防账单爆炸配额检查（`check_quota`） |
 | **集合代数与月历可视化** | `setops.mbt` / `grid.mbt` | `CompositeSchedule`（并集 `Union` / 交集 `Intersection` / 差集 `Difference`）；终端 ASCII 月历网格渲染（`render_month_calendar`） |
+| **Jenkins 哈希与 DAG 审计** | `hashed.mbt` / `dag.mbt` | Jenkins 风格 `H`/`H/n`/`H(a-b)` 确定性打散展开；`ScheduleDag` 拓扑排序、环检测与上下游完成时间倒挂审计 |
+| **SRE SLA 与逐字段透视** | `sla.mbt` / `explain.mbt` | 故障窗口下的万分比 SLA 交付率模拟（`simulate_sla`）；逐字段结构化解析与 ASCII 诊断表（`explain().render_table()`） |
 
 ## 快速开始
 
-### 1. 运行全部单元测试（57 项测试）
+### 1. 运行全部单元测试（62 项测试 + 属性不变量测试）
 
 ```bash
 moon test
 ```
 
-### 2. 运行 20 大场景演示程序
+### 2. 运行 24 大场景演示程序
 
 ```bash
 moon run cmd/main
