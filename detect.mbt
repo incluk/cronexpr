@@ -12,6 +12,19 @@ pub(all) enum DetectedFormat {
 }
 
 ///|
+pub impl Show for DetectedFormat with fn output(self, logger) {
+  match self {
+    Macro => logger.write_string("Macro")
+    Standard5 => logger.write_string("Standard5")
+    Extended6 => logger.write_string("Extended6")
+    Quartz7 => logger.write_string("Quartz7")
+    AwsEventBridge => logger.write_string("AwsEventBridge")
+    JenkinsHashed => logger.write_string("JenkinsHashed")
+    NaturalLanguage => logger.write_string("NaturalLanguage")
+  }
+}
+
+///|
 /// Shifts an AWS EventBridge day-of-week token (`1=SUN..7=SAT`) back to standard `0=SUN..6=SAT`.
 fn unshift_aws_dow_token(token : String) -> String {
   let upper = to_ascii_upper(token)
