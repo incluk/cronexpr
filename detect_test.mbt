@@ -27,4 +27,19 @@ test "parse_aws_eventbridge and parse_auto detect all 7 formats" {
     }
     Err(e) => fail("\{e}")
   }
+  match
+    @cronexpr.parse_auto("FREQ=WEEKLY;BYDAY=MO,WE,FR;BYHOUR=9;BYMINUTE=30") {
+    Ok((fmt, expr)) => {
+      assert_eq(fmt, @cronexpr.RRule)
+      assert_eq(expr.to_canonical_string(), "30 9 * * 1,3,5")
+    }
+    Err(e) => fail("\{e}")
+  }
+  match @cronexpr.parse_auto("Mon..Fri *-*-* 09:00:00") {
+    Ok((fmt, expr)) => {
+      assert_eq(fmt, @cronexpr.SystemdCalendar)
+      assert_eq(expr.to_canonical_string(), "0 9 * * 1-5")
+    }
+    Err(e) => fail("\{e}")
+  }
 }

@@ -8,6 +8,8 @@ pub(all) enum DetectedFormat {
   Quartz7
   AwsEventBridge
   JenkinsHashed
+  RRule
+  SystemdCalendar
   NaturalLanguage
 }
 
@@ -20,6 +22,8 @@ pub impl Show for DetectedFormat with fn output(self, logger) {
     Quartz7 => logger.write_string("Quartz7")
     AwsEventBridge => logger.write_string("AwsEventBridge")
     JenkinsHashed => logger.write_string("JenkinsHashed")
+    RRule => logger.write_string("RRule")
+    SystemdCalendar => logger.write_string("SystemdCalendar")
     NaturalLanguage => logger.write_string("NaturalLanguage")
   }
 }
@@ -127,6 +131,20 @@ pub fn parse_auto(
   if upper.has_prefix("CRON(") {
     match parse_aws_eventbridge(trimmed) {
       Ok(e) => return Ok((AwsEventBridge, e))
+      Err(err) => return Err(err)
+    }
+  }
+  if upper.has_prefix("RRULE:") || upper.has_prefix("FREQ=") {
+    match parse_rrule(trimmed) {
+      Ok(e) => return Ok((RRule, e))
+      Err(err) => return Err(err)
+    }
+  }
+  if upper.has_prefix("ONCALENDAR=") ||
+    trimmed.contains("*-") ||
+    trimmed.contains("..") {
+    match parse_systemd_on_calendar(trimmed) {
+      Ok(e) => return Ok((SystemdCalendar, e))
       Err(err) => return Err(err)
     }
   }
