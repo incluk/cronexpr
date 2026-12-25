@@ -30,16 +30,17 @@
 | **周热力图、排行与配置加载** | `heatmap.mbt` / `rank.mbt` / `config.mbt` | 7×24 小时 ASCII 执行强度热力图；高频热点任务排行（`rank_by_frequency`）；INI/TOML 风格多任务配置一键加载 |
 | **审计导出与多租户风控** | `audit.mbt` / `complexity.mbt` | 时间线导出为 CSV / Markdown / NDJSON；多租户 Cron 运行风险分级（`Low`/`Medium`/`High`/`Critical`） |
 | **全球协作、模板与 Web 体验** | `meeting.mbt` / `template.mbt` / `web/index.html` | 跨时区公共工作时间查找与站会 Cron 推荐；`{{var}}` 参数化 Cron 模板引擎；独立交互式 Web Playground |
+| **智能识别、空闲槽与 K8s 迁移** | `detect.mbt` / `gaps.mbt` / `migrate.mbt` | 7 种方言自动识别（含 AWS EventBridge 双向解析）；安全维护空闲窗口查找；传统 `crontab` 批量迁移为 Kubernetes `CronJob` YAML |
 
 ## 快速开始
 
-### 1. 运行全部单元测试（71 项测试 + 属性不变量测试）
+### 1. 运行全部单元测试（76 项测试 + 压力与不变量测试）
 
 ```bash
 moon test
 ```
 
-### 2. 运行 33 大场景演示程序
+### 2. 运行 36 大场景演示程序
 
 ```bash
 moon run cmd/main
