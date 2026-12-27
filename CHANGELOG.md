@@ -2,7 +2,14 @@
 
 All notable changes to `incluk/cronexpr` are documented in this file.
 
-## [0.1.0] - 2026-12-24
+## [0.1.1] - 2026-12-27
+
+### Added
+- Declarative `@argparse` CLI (`--version`, `--strict`, `--tz`, `--holiday`, `export -f ics|k8s|rrule|systemd|aws`) and `rustc`/`moonc`-style `DiagnosticSpan` source-column caret diagnostics.
+- Zero-import `wasm-gc` binary (`web/cronexpr.wasm`) + SVG 24-hour swimlane/density Browser Studio with one-click `.ics`, `k8s-cronjob.yaml`, and `crontab-audit-report.md` downloads.
+- Minimal runnable `examples/quickstart`, `.moonignore`, `.gitattributes`, and GitHub Pages CI deployment workflow.
+
+## [0.1.0] - 2026-12-26
 
 ### Added
 - **Bitmask-Accelerated Core Engine**: 5-field, 6-field (seconds), and 7-field Quartz (year) Cron parsing; 13 `@` macros; Quartz `L`/`L-n`/`LW`/`nW`/`dL`/`d#n` modifiers; `UInt64` hardware `ctz`/`clz` $O(1)$ field bitmask lookup and $O(1)$ DOM / cyclic 7-bit DOW day-jump acceleration (~191 ns/trigger in `moon bench --release`); Gregorian leap-year `DateTime` and $O(1)$ Howard Hinnant Unix timestamp conversion.

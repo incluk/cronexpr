@@ -6,7 +6,7 @@ test "run_cli declarative argparse dispatches all subcommands, options, and stri
 
   let (cv, outv) = @cronexpr.run_cli(["--version"])
   assert_eq(cv, 0)
-  assert_true(outv.contains("0.1.0"))
+  assert_true(outv.contains("0.1.1"))
 
   let (c1, out1) = @cronexpr.run_cli(["parse", "0 9 * * MON-FRI"])
   assert_eq(c1, 0)

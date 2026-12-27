@@ -1473,7 +1473,7 @@
   var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8104 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8103;
   var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8105 = new _M0TPC16string10StringView("cronexpr CLI — Zero-dependency MoonBit Cron, Calendar & Multi-Dialect Engine", 0, 76);
   var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8106 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8105;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8107 = new _M0TPC16string10StringView("0.1.0", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8107 = new _M0TPC16string10StringView("0.1.1", 0, 5);
   var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8108 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8107;
   var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8109 = true;
   var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8110 = true;

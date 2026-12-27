@@ -2,7 +2,7 @@
 fn build_cli_command() -> @argparse.Command {
   @argparse.Command(
     "cronexpr",
-    version="0.1.0",
+    version="0.1.1",
     about="cronexpr CLI — Zero-dependency MoonBit Cron, Calendar & Multi-Dialect Engine",
     subcommand_required=true,
     arg_required_else_help=true,
