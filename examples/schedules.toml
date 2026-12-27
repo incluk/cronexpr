@@ -1,0 +1,18 @@
+# Sample multi-job configuration for `@cronexpr.parse_job_config`
+[db-backup]
+cron = "0 2 * * *"
+enabled = true
+timezone = "+08:00"
+command = "/opt/scripts/pg_backup.sh"
+
+[release-cut]
+cron = "0 17 ? * FRIL"
+enabled = true
+timezone = "UTC"
+command = "/opt/scripts/cut_release.sh"
+
+[billing-settlement]
+cron = "0 23 LW * *"
+enabled = true
+timezone = "+08:00"
+command = "/opt/scripts/settle.sh"
