@@ -115,6 +115,11 @@ pub fn CronExpr::to_five_field_string(self : CronExpr) -> String? {
 }
 
 ///|
+fn field_values_equal(a : CronField, b : CronField) -> Bool {
+  a.values == b.values && a.specials == b.specials
+}
+
+///|
 fn field_semantically_equal(a : CronField, b : CronField) -> Bool {
   a.values == b.values &&
   a.specials == b.specials &&
@@ -123,20 +128,22 @@ fn field_semantically_equal(a : CronField, b : CronField) -> Bool {
 
 ///|
 /// Returns true if two `CronExpr` values are semantically identical
-/// regardless of formatting, aliases, or macro notation
+/// regardless of formatting, aliases, redundant ranges (`0-59/1` == `*`), or macro notation
 /// (e.g. `@daily` == `0 0 * * *` == `0 0 0 * * *`).
+/// Preserves `is_wildcard` distinction on `day_of_month` and `day_of_week` where Vixie OR semantics apply.
 pub fn CronExpr::equivalent(self : CronExpr, other : CronExpr) -> Bool {
+  let full_years = 2999 - 1970 + 1
   let year_eq = match (self.year, other.year) {
     (None, None) => true
-    (Some(ya), Some(yb)) => field_semantically_equal(ya, yb)
-    (Some(ya), None) => ya.is_wildcard
-    (None, Some(yb)) => yb.is_wildcard
+    (Some(ya), Some(yb)) => field_values_equal(ya, yb)
+    (Some(ya), None) => ya.is_wildcard || ya.values.length() == full_years
+    (None, Some(yb)) => yb.is_wildcard || yb.values.length() == full_years
   }
-  field_semantically_equal(self.second, other.second) &&
-  field_semantically_equal(self.minute, other.minute) &&
-  field_semantically_equal(self.hour, other.hour) &&
+  field_values_equal(self.second, other.second) &&
+  field_values_equal(self.minute, other.minute) &&
+  field_values_equal(self.hour, other.hour) &&
   field_semantically_equal(self.day_of_month, other.day_of_month) &&
-  field_semantically_equal(self.month, other.month) &&
+  field_values_equal(self.month, other.month) &&
   field_semantically_equal(self.day_of_week, other.day_of_week) &&
   year_eq
 }
