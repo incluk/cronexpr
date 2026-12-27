@@ -1,7 +1,9 @@
-# API Quick Reference — `incluk/cronexpr`
+# API Quick Reference — `incluk/cronexpr` (`v0.2.0`)
 
-## 1. Parsing, Caret Diagnostics & Auto-Detection
-- `parse(expr : String) -> Result[CronExpr, CronError]` — 5/6/7-field Cron & `@macros`
+## 1. Compiler AST, Parsing, Caret Diagnostics & Auto-Detection
+- `parse_ast(expr : String) -> Result[CronAst, CronError]` — formal algebraic syntax tree (`CronAst` / `FieldAst` / `FieldExpr`)
+- `CronAst::to_sexpr()`, `pretty_print()`, `fold_constants()`, `compile()` — Lisp S-expression dump, algebraic constant folding & interval coalescing
+- `parse(expr : String) -> Result[CronExpr, CronError]` — 5/6/7-field Cron & 13 `@macros`
 - `parse_with_span(expr : String, source_name?, line?) -> Result[CronExpr, DiagnosticSpan]` — compiler-style column caret diagnostics
 - `lint_crontab_with_carets(content : String, source_name?) -> Array[DiagnosticSpan]` — multi-line crontab caret diagnostics
 - `is_valid(expr : String) -> Bool`
@@ -21,12 +23,14 @@
 - `CronExpr::iter_from(start)` (`CronIter`), `rev_iter_from(start)` (`CronRevIter`), `filtered_iter_from(...)` (`FilteredCronIter`)
 - `CompositeSchedule` (`single`, `union_exprs`, `intersection`, `difference`)
 
-## 3. DateTime, TimeZone, Holidays (incl. CN Makeup Workdays) & Blackouts
+## 3. IANA DST Timezones, 24 Solar Terms, Holidays (CN Makeup Workdays) & Blackouts
+- `IanaZone::parse(name)`, `name()`, `offset_at_utc(utc_seconds)`, `is_dst_at_utc(utc_seconds)`, `resolve_local(wall_dt)` (`Unambiguous` / `SpringForwardGap` / `FallBackFold`)
+- `CronExpr::next_in_iana(after_utc, zone, gap_policy?)`, `next_n_in_iana(after_utc, zone, count, gap_policy?)` (`DstGapPolicy::SkipGap` / `ShiftForward`)
+- `solar_term_date(year, term)`, `solar_term_on(date)`, `all_solar_terms()`, `SolarTerm::name_zh()`, `name_en()`, `solar_longitude_deg()`
+- `HolidayCalendar::cn_with_qingming(year)`, `cn_fixed()`, `us_fixed()`, `us_federal()`, `weekends_only()`, `new(name)`, `add_makeup_workday(date)`, `add_floating_rule(rule)` + `CronExpr::next_with_calendar(...)`
 - `DateTime::new(...)`, `parse_iso8601(s)`, `to_unix_seconds()`, `from_unix_seconds(ts)`, `day_of_week()`, `format()`
-- `TimeZone::utc()`, `from_offset(h, minutes?)`, `parse(s)`
-- `ZonedDateTime::new(dt, tz)`, `parse_iso8601(s)`, `to_utc()`, `with_tz(target)`
+- `TimeZone::utc()`, `from_offset(h, minutes?)`, `parse(s)` & `ZonedDateTime::new(dt, tz)`, `parse_iso8601(s)`, `to_utc()`, `with_tz(target)`
 - `CronExpr::next_in_tz(zdt)`, `next_n_in_tz(zdt, count)`, `prev_in_tz(zdt)`
-- `HolidayCalendar::cn_fixed()`, `us_fixed()`, `us_federal()`, `weekends_only()`, `new(name)`, `add_makeup_workday(date)`, `add_floating_rule(rule)` + `CronExpr::next_with_calendar(...)`
 - `TimeWindow::new(label, start, end)` + `CronExpr::next_outside_blackouts(...)`
 - `find_global_meeting_hours(zones)` & `suggest_global_standup_cron(zones)`
 
@@ -38,17 +42,18 @@
 - `CronExpr::estimate_monthly_cost(y, m, model)`, `estimate_yearly_cost(y, model)`
 - `CronExpr::simulate_sla(start, end, outages, target_bps?)`
 - `CronExpr::recover_misfires(last_run, now, policy, max_catchup?)`
-- `CronExpr::diff(other)`, `trigger_delta(other, start, end)`, `jaccard_similarity_bps(other, start, end)`
+- `CronExpr::diff(other)`, `trigger_delta(other, start, end)`, `jaccard_similarity_bps(other, start, end)`, `equivalent(other)`
 
 ## 5. Multi-Job Scheduler, DAG & Fleet Tools
 - `Scheduler::new()`, `add_job`, `remove_job`, `set_enabled`, `next_due`, `timeline`, `detect_conflicts`, `jittered_timeline`, `rank_by_frequency`, `find_idle_windows`, `longest_idle_window`, `find_duplicate_schedules`
 - `ScheduleDag::new()`, `add_job`, `topological_order()`, `audit_ordering(start, end)`
 - `stagger_hourly`, `stagger_daily`, `stagger_interval`
 
-## 6. Descriptions, Visualization, Dialects & Exporters
+## 6. Descriptions, Visualization, Dialects, Studio FFI & Exporters
 - `CronExpr::describe_zh()`, `describe_en()`, `countdown_zh(now)`, `countdown_en(now)`
 - `CronExpr::explain().render_table()`, `render_month_calendar(y, m)`, `render_weekly_heatmap(start_date)`
 - `CronExpr::to_dialect(dialect)`, `to_systemd_on_calendar()`, `to_k8s_cronjob_yaml(...)`, `to_rrule()`, `to_ics_calendar(...)`, `to_json()`
 - `parse_crontab(text)`, `migrate_crontab_to_k8s(text, image)`, `parse_job_config(text)`
 - `export_timeline_csv`, `export_timeline_markdown`, `export_timeline_ndjson`
+- `inspect_schedule_json(input, base_iso, tz_str?, seed_key?)`, `audit_crontab_json(crontab_text, base_iso)`
 - `run_cli(args : Array[String]) -> (Int, String)`

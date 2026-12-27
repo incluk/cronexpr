@@ -697,4 +697,91 @@ fn run_showcase() -> Unit {
     "0 10 ? * MON#2", "2026-12-24T08:00:00",
   )
   println("  JSON payload size: \{studio_json.length()} bytes")
+
+  // 45. Compiler-Grade Formal CronAst, S-Expression & Constant Folding
+  println(
+    "\n[45] Compiler Formal CronAst S-Expression & Constant-Folding Optimizer",
+  )
+  match @cronexpr.parse_ast("0-59/1 9-12,11-15 5-5 JAN-MAR MON#2") {
+    Ok(ast) => {
+      let folded = ast.fold_constants()
+      println("  Raw AST S-Expr: \{ast.to_sexpr()}")
+      println("  Folded Cron   : \{folded.pretty_print()}")
+    }
+    Err(_) => ()
+  }
+
+  // 46. Zero-Dependency Rule-Based IANA DST Timezone Engine
+  println(
+    "\n[46] Zero-Dependency IANA DST Engine (North America & Southern Hemisphere)",
+  )
+  match
+    (
+      @cronexpr.parse("30 2 * * *"),
+      @cronexpr.IanaZone::parse("America/New_York"),
+      @cronexpr.IanaZone::parse("Australia/Sydney"),
+      @cronexpr.DateTime::new(2027, 3, 14, 6, 0),
+    ) {
+    (Ok(daily_230), Ok(ny), Ok(syd), Ok(pre_gap_utc)) => {
+      let skip_s = match daily_230.next_in_iana(pre_gap_utc, ny) {
+        Some((_, zdt)) => zdt.format()
+        None => "none"
+      }
+      let shift_s = match
+        daily_230.next_in_iana(
+          pre_gap_utc,
+          ny,
+          gap_policy=@cronexpr.DstGapPolicy::ShiftForward,
+        ) {
+        Some((_, zdt)) => zdt.format()
+        None => "none"
+      }
+      let syd_s = match daily_230.next_in_iana(pre_gap_utc, syd) {
+        Some((_, zdt)) => zdt.format()
+        None => "none"
+      }
+      println("  US Spring-Forward SkipGap     : \{skip_s}")
+      println("  US Spring-Forward ShiftForward: \{shift_s}")
+      println("  Australia/Sydney Southern DST : \{syd_s}")
+    }
+    _ => ()
+  }
+
+  // 47. Astronomical 24 Chinese Solar Terms (二十四节气) & Qingming Statutory Holiday
+  println(
+    "\n[47] Astronomical 24 Chinese Solar Terms & Statutory Qingming Holiday",
+  )
+  match
+    (
+      @cronexpr.solar_term_date(2027, @cronexpr.SolarTerm::Qingming),
+      @cronexpr.solar_term_date(2027, @cronexpr.SolarTerm::Dongzhi),
+      @cronexpr.parse("0 9 * * *"),
+      @cronexpr.DateTime::new(2027, 4, 4, 12, 0),
+    ) {
+    (Ok(qm), Ok(dz), Ok(daily_9), Ok(apr4_noon)) => {
+      let cn_qm = @cronexpr.HolidayCalendar::cn_with_qingming(2027)
+      let next_work = match
+        daily_9.next_with_calendar(
+          apr4_noon,
+          cn_qm,
+          @cronexpr.HolidayPolicy::NextBusinessDay,
+        ) {
+        Some(d) => d.format()
+        None => "none"
+      }
+      println(
+        "  2027 Qingming=\{qm.year}-0\{qm.month}-0\{qm.day}, Dongzhi=\{dz.year}-\{dz.month}-\{dz.day}",
+      )
+      println("  Next business trigger after Qingming: \{next_work}")
+    }
+    _ => ()
+  }
+
+  // 48. Compiler-Style DiagnosticSpan Source-Line Caret Snippet
+  println("\n[48] Compiler-Style DiagnosticSpan Caret Error Rendering")
+  match
+    @cronexpr.parse_with_span("0 25 * * *", source_name="crontab", line=12) {
+    Ok(_) => ()
+    Err(span) => println(span.render_caret())
+  }
 }
