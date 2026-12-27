@@ -104,6 +104,7 @@
         </div>
       </div>
       <div class="export-bar" style="margin-top:0">
+        <button class="action-btn" onclick="copyShareLink()">Copy Permalink</button>
         <button class="action-btn dl" onclick="downloadIcs()">Download .ics Calendar</button>
         <button class="action-btn dl" onclick="downloadK8s()">Download k8s-cronjob.yaml</button>
       </div>
@@ -128,14 +129,16 @@
             <input id="baseIso" type="text" value="2026-12-24T08:30:00" />
           </div>
           <div>
-            <label class="lbl">Time Zone</label>
+            <label class="lbl">IANA DST / Offset Time Zone</label>
             <select id="tzSelect">
-              <option value="+08:00" selected>+08:00 (CST / Beijing)</option>
-              <option value="Z">Z (UTC)</option>
-              <option value="-05:00">-05:00 (EST / New York)</option>
-              <option value="-08:00">-08:00 (PST / Seattle)</option>
-              <option value="+09:00">+09:00 (JST / Tokyo)</option>
-              <option value="+01:00">+01:00 (CET / Berlin)</option>
+              <option value="Asia/Shanghai" selected>Asia/Shanghai (+08:00 CST)</option>
+              <option value="UTC">UTC (Z)</option>
+              <option value="America/New_York">America/New_York (EST/EDT DST)</option>
+              <option value="America/Los_Angeles">America/Los_Angeles (PST/PDT DST)</option>
+              <option value="Europe/London">Europe/London (GMT/BST DST)</option>
+              <option value="Europe/Berlin">Europe/Berlin (CET/CEST DST)</option>
+              <option value="Asia/Tokyo">Asia/Tokyo (+09:00 JST)</option>
+              <option value="Australia/Sydney">Australia/Sydney (AEST/AEDT DST)</option>
             </select>
           </div>
           <div>
@@ -154,6 +157,8 @@
           <button onclick="pickExpr('OnCalendar=Mon..Fri *-*-* 09:00:00')">systemd OnCalendar</button>
           <button onclick="pickExpr('H/15 H(1-4) * * 1-5')">Jenkins Hashed H</button>
           <button onclick="pickExpr('每工作日 09:00')">中文: 每工作日 09:00</button>
+          <button onclick="pickDstDemo()">US DST Gap Demo (Mar 14 02:30)</button>
+          <button onclick="pickExpr('0-59/1 9-12,11-15 5-5 JAN-MAR MON#2')">AST Constant-Fold Demo</button>
           <button onclick="pickExpr('0 25 * * *')">Caret Error Demo</button>
         </div>
       </div>
@@ -234,9 +239,15 @@
           </div>
         </div>
 
-        <div class="card">
-          <label class="lbl">Field-by-Field Structural Breakdown (MoonBit explain.mbt)</label>
-          <pre id="explainOut"></pre>
+        <div class="grid-2">
+          <div class="card">
+            <label class="lbl">Field-by-Field Structural Breakdown (MoonBit explain.mbt)</label>
+            <pre id="explainOut"></pre>
+          </div>
+          <div class="card">
+            <label class="lbl">Compiler CronAst S-Expression &amp; Constant-Folding Pass (MoonBit ast.mbt)</label>
+            <pre id="astOut"></pre>
+          </div>
         </div>
       </div>
     </div>
@@ -466,6 +477,34 @@
       refreshStudio();
     }
 
+    function pickDstDemo() {
+      document.getElementById('schedInput').value = '30 2 * * *';
+      document.getElementById('baseIso').value = '2027-03-13T12:00:00';
+      document.getElementById('tzSelect').value = 'America/New_York';
+      refreshStudio();
+    }
+
+    function copyShareLink() {
+      const p = new URLSearchParams({
+        expr: document.getElementById('schedInput').value,
+        base: document.getElementById('baseIso').value,
+        tz: document.getElementById('tzSelect').value,
+        seed: document.getElementById('seedInput').value,
+      });
+      const url = location.origin + location.pathname + '#' + p.toString();
+      location.hash = p.toString();
+      if (navigator.clipboard) navigator.clipboard.writeText(url);
+    }
+
+    function loadFromHash() {
+      if (!location.hash || location.hash.length < 2) return;
+      const p = new URLSearchParams(location.hash.slice(1));
+      if (p.get('expr')) document.getElementById('schedInput').value = p.get('expr');
+      if (p.get('base')) document.getElementById('baseIso').value = p.get('base');
+      if (p.get('tz')) document.getElementById('tzSelect').value = p.get('tz');
+      if (p.get('seed')) document.getElementById('seedInput').value = p.get('seed');
+    }
+
     function refreshStudio() {
       if (!Engine.ready) return;
       const expr = document.getElementById('schedInput').value;
@@ -525,6 +564,9 @@
       document.getElementById('calOut').textContent = data.month_calendar;
       document.getElementById('heatOut').textContent = data.weekly_heatmap;
       document.getElementById('explainOut').textContent = data.explain_table;
+      document.getElementById('astOut').textContent =
+        '--- Raw CronAst S-Expr ---\n' + (data.ast_sexpr || '(auto-converted)') +
+        '\n\n--- Constant-Folded AST ---\n' + (data.ast_folded || data.canonical);
     }
 
     function runCrontabAudit() {
@@ -573,6 +615,7 @@
       document.getElementById(id).addEventListener('input', refreshStudio);
       document.getElementById(id).addEventListener('change', refreshStudio);
     });
+    loadFromHash();
     bootEngine();
   </script>
 </body>

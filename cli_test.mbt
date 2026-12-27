@@ -6,7 +6,7 @@ test "run_cli declarative argparse dispatches all subcommands, options, and stri
 
   let (cv, outv) = @cronexpr.run_cli(["--version"])
   assert_eq(cv, 0)
-  assert_true(outv.contains("0.1.1"))
+  assert_true(outv.contains("0.2.0"))
 
   let (c1, out1) = @cronexpr.run_cli(["parse", "0 9 * * MON-FRI"])
   assert_eq(c1, 0)
@@ -23,12 +23,22 @@ test "run_cli declarative argparse dispatches all subcommands, options, and stri
   assert_eq(c2, 0)
   assert_eq(out2, "2026-12-24 09:00:00\n2026-12-25 09:00:00")
 
-  // Zoned --tz and --holiday options on next
+  // Zoned --tz (fixed & IANA DST) and --holiday options on next
   let (c2_tz, out2_tz) = @cronexpr.run_cli([
     "next", "--tz", "+08:00", "0 9 * * *", "2026-12-24T08:00:00", "1",
   ])
   assert_eq(c2_tz, 0)
   assert_eq(out2_tz, "2026-12-24T09:00:00+08:00")
+
+  let (c2_iana, out2_iana) = @cronexpr.run_cli([
+    "next", "--tz", "America/New_York", "30 2 * * *", "2027-03-13T12:00:00", "1",
+  ])
+  assert_eq(c2_iana, 0)
+  assert_eq(out2_iana, "2027-03-15T02:30:00-04:00")
+
+  let (c_ast, out_ast) = @cronexpr.run_cli(["ast", "0-59/1 9-12,11-15 * * *"])
+  assert_eq(c_ast, 0)
+  assert_true(out_ast.contains("folded    : * 9-15 * * *"))
 
   let (c2_hol, out2_hol) = @cronexpr.run_cli([
     "next", "--holiday", "cn", "0 9 1 * *", "2026-12-25T00:00:00", "1",

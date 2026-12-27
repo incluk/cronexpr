@@ -26,11 +26,6 @@ pub fn inspect_schedule_json(
     Err(e) =>
       return "{\"ok\":false,\"error\":\{json_escape("invalid base datetime: \{e}")}}"
   }
-  let tz = match TimeZone::parse(tz_str) {
-    Ok(t) => t
-    Err(e) =>
-      return "{\"ok\":false,\"error\":\{json_escape("invalid timezone: \{e}")}}"
-  }
   let (fmt, expr) = match parse_auto(input, seed_key~) {
     Ok(pair) => pair
     Err(e) => {
@@ -42,17 +37,45 @@ pub fn inspect_schedule_json(
       return "{\"ok\":false,\"error\":\{json_escape(err_s)},\"caret\":\{json_escape(caret)}}"
     }
   }
-  let base_zdt = ZonedDateTime::new(base_dt, tz)
-  let next_z = expr.next_n_in_tz(base_zdt, 8)
   let next_json_items : Array[String] = []
-  for z in next_z {
-    let utc_s = match z.to_utc() {
-      Ok(u) => u.format() + " UTC"
-      Err(_) => ""
+  match IanaZone::parse(tz_str) {
+    Ok(iana) => {
+      let base_utc_ts = match iana.resolve_local(base_dt) {
+        Unambiguous(u, _, _) => u
+        SpringForwardGap(u, _) => u
+        FallBackFold(u, _, _, _) => u
+      }
+      let base_utc = match DateTime::from_unix_seconds(base_utc_ts) {
+        Ok(d) => d
+        Err(_) => base_dt
+      }
+      for pair in expr.next_n_in_iana(base_utc, iana, 8) {
+        let (u_dt, z_dt) = pair
+        let u_s = u_dt.format() + " UTC"
+        next_json_items.push(
+          "{\"local\":\{json_escape(z_dt.format())},\"utc\":\{json_escape(u_s)}}",
+        )
+      }
     }
-    next_json_items.push(
-      "{\"local\":\{json_escape(z.format())},\"utc\":\{json_escape(utc_s)}}",
-    )
+    Err(_) => {
+      let tz = match TimeZone::parse(tz_str) {
+        Ok(t) => t
+        Err(e) => {
+          let msg = "invalid timezone: \{e}"
+          return "{\"ok\":false,\"error\":\{json_escape(msg)}}"
+        }
+      }
+      let base_zdt = ZonedDateTime::new(base_dt, tz)
+      for z in expr.next_n_in_tz(base_zdt, 8) {
+        let utc_s = match z.to_utc() {
+          Ok(u) => u.format() + " UTC"
+          Err(_) => ""
+        }
+        next_json_items.push(
+          "{\"local\":\{json_escape(z.format())},\"utc\":\{json_escape(utc_s)}}",
+        )
+      }
+    }
   }
   let prev_runs = expr.prev_n(base_dt, 5).map(fn(d) { json_escape(d.format()) })
   let diags = expr.lint().map(fn(d) { d.to_json() })
@@ -82,6 +105,20 @@ pub fn inspect_schedule_json(
   let start_date = Date::from_datetime(base_dt)
   let heatmap = expr.render_weekly_heatmap(start_date)
   let explain_tbl = expr.explain().render_table()
+  let (ast_raw_s, ast_fold_s) = match parse_ast(expr.raw()) {
+    Ok(a) => {
+      let f = a.fold_constants()
+      (a.to_sexpr(), f.to_sexpr() + "\n=> " + f.pretty_print())
+    }
+    Err(_) =>
+      match parse_ast(expr.to_canonical_string()) {
+        Ok(a) => {
+          let f = a.fold_constants()
+          (a.to_sexpr(), f.to_sexpr() + "\n=> " + f.pretty_print())
+        }
+        Err(_) => ("", "")
+      }
+  }
   let ics_doc = expr.to_ics_calendar("Scheduled Task", base_dt, 10)
   // 24-hour distribution over 7 days starting at base_dt for SVG visual chart
   let week_end = match base_dt.add_seconds(7L * 86400L - 1L) {
@@ -126,6 +163,8 @@ pub fn inspect_schedule_json(
   sb.write_string(",\"month_calendar\":\{json_escape(cal_grid)}")
   sb.write_string(",\"weekly_heatmap\":\{json_escape(heatmap)}")
   sb.write_string(",\"explain_table\":\{json_escape(explain_tbl)}")
+  sb.write_string(",\"ast_sexpr\":\{json_escape(ast_raw_s)}")
+  sb.write_string(",\"ast_folded\":\{json_escape(ast_fold_s)}")
   sb.write_string(",\"ics_calendar\":\{json_escape(ics_doc)}")
   sb.write_string(",\"hourly_counts\":[" + hourly_csv + "]")
   sb.write_string("}")

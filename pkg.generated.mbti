@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn all_solar_terms() -> Array[SolarTerm]
+
 pub fn audit_crontab_json(String, String) -> String
 
 pub fn business_hours_every(Int32) -> Result[CronExpr, CronError]
@@ -52,6 +54,8 @@ pub fn monthly_on(Int32, Int32, Int32) -> Result[CronExpr, CronError]
 
 pub fn parse(String) -> Result[CronExpr, CronError]
 
+pub fn parse_ast(String, source_name? : String, line? : Int32) -> Result[CronAst, DiagnosticSpan]
+
 pub fn parse_auto(String, seed_key? : String) -> Result[(DetectedFormat, CronExpr), CronError]
 
 pub fn parse_aws_eventbridge(String) -> Result[CronExpr, CronError]
@@ -71,6 +75,10 @@ pub fn quarterly_start_at(Int32, Int32) -> Result[CronExpr, CronError]
 pub fn render_cron_template(String, Array[(String, String)]) -> Result[CronExpr, CronError]
 
 pub fn run_cli(Array[String]) -> (Int32, String)
+
+pub fn solar_term_date(Int32, SolarTerm) -> Result[Date, CronError]
+
+pub fn solar_term_on(Date) -> SolarTerm?
 
 pub fn stagger_daily(Array[String], start_hour? : Int32, end_hour? : Int32) -> Array[StaggeredJob]
 
@@ -119,6 +127,22 @@ pub(all) struct CostModel {
   cost_per_second_micros : Int64
 }
 pub fn CostModel::new(currency? : String, cost_per_run_micros? : Int64, duration_seconds? : Int64, cost_per_second_micros? : Int64) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CronAst {
+  has_seconds : Bool
+  second : FieldAst?
+  minute : FieldAst
+  hour : FieldAst
+  day_of_month : FieldAst
+  month : FieldAst
+  day_of_week : FieldAst
+  year : FieldAst?
+}
+pub fn CronAst::compile(Self) -> Result[CronExpr, CronError]
+pub fn CronAst::fold_constants(Self) -> Self
+pub fn CronAst::pretty_print(Self) -> String
+pub fn CronAst::to_sexpr(Self) -> String
 
 pub struct CronBuilder {
   mut use_seconds : Bool
@@ -244,8 +268,10 @@ pub fn CronExpr::matches(Self, DateTime) -> Bool
 pub fn CronExpr::minute_field(Self) -> CronField
 pub fn CronExpr::month_field(Self) -> CronField
 pub fn CronExpr::next(Self, DateTime) -> DateTime?
+pub fn CronExpr::next_in_iana(Self, DateTime, IanaZone, gap_policy? : DstGapPolicy) -> (DateTime, ZonedDateTime)?
 pub fn CronExpr::next_in_tz(Self, ZonedDateTime) -> ZonedDateTime?
 pub fn CronExpr::next_n(Self, DateTime, Int32) -> Array[DateTime]
+pub fn CronExpr::next_n_in_iana(Self, DateTime, IanaZone, Int32, gap_policy? : DstGapPolicy) -> Array[(DateTime, ZonedDateTime)]
 pub fn CronExpr::next_n_in_tz(Self, ZonedDateTime, Int32) -> Array[ZonedDateTime]
 pub fn CronExpr::next_n_outside_blackouts(Self, DateTime, Int32, Array[TimeWindow]) -> Array[DateTime]
 pub fn CronExpr::next_n_with_calendar(Self, DateTime, Int32, HolidayCalendar, HolidayPolicy) -> Array[DateTime]
@@ -441,6 +467,12 @@ pub(all) struct DstAuditReport {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) enum DstGapPolicy {
+  SkipGap
+  ShiftForward
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum DstRisk {
   Safe
   TransitionHourRisk
@@ -452,6 +484,17 @@ pub(all) struct DuplicateScheduleGroup {
   canonical : String
   job_names : Array[String]
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FieldAst {
+  field_name : String
+  min : Int32
+  max : Int32
+  nodes : Array[FieldExpr]
+}
+pub fn FieldAst::fold_constants(Self) -> Self
+pub fn FieldAst::pretty_print(Self) -> String
+pub fn FieldAst::to_sexpr(Self) -> String
 
 #derive(Eq, @debug.Debug)
 pub(all) struct FieldDiff {
@@ -470,6 +513,23 @@ pub(all) struct FieldExplanation {
   matched_count : Int32
   special_count : Int32
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FieldExpr {
+  Wildcard
+  NoSpecific
+  Literal(Int32)
+  Range(Int32, Int32)
+  Step(FieldExpr, Int32)
+  LastDay
+  LastDayMinus(Int32)
+  LastWeekday
+  NearestWeekdayNode(Int32)
+  LastDow(Int32)
+  NthDow(Int32, Int32)
+}
+pub fn FieldExpr::pretty_print(Self) -> String
+pub fn FieldExpr::to_sexpr(Self) -> String
 
 pub struct FilteredCronIter {
   expr : CronExpr
@@ -500,6 +560,7 @@ pub fn HolidayCalendar::add_fixed_holiday(Self, Int32, Int32) -> Self
 pub fn HolidayCalendar::add_floating_rule(Self, FloatingHolidayRule) -> Self
 pub fn HolidayCalendar::add_makeup_workday(Self, Date) -> Self
 pub fn HolidayCalendar::cn_fixed() -> Self
+pub fn HolidayCalendar::cn_with_qingming(Int32) -> Self
 pub fn HolidayCalendar::is_business_day(Self, Date) -> Bool
 pub fn HolidayCalendar::is_holiday(Self, Date) -> Bool
 pub fn HolidayCalendar::name(Self) -> String
@@ -516,6 +577,30 @@ pub(all) enum HolidayPolicy {
   NextBusinessDay
   PrevBusinessDay
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) enum IanaZone {
+  Utc
+  AsiaShanghai
+  AsiaTokyo
+  AsiaSingapore
+  AsiaKolkata
+  EuropeLondon
+  EuropeBerlin
+  EuropeParis
+  AmericaNewYork
+  AmericaChicago
+  AmericaDenver
+  AmericaLosAngeles
+  AustraliaSydney
+  PacificAuckland
+}
+pub fn IanaZone::name(Self) -> String
+pub fn IanaZone::offset_at_utc(Self, Int64) -> (Int32, Bool)
+pub fn IanaZone::parse(String) -> Result[Self, CronError]
+pub fn IanaZone::resolve_local(Self, DateTime) -> WallTimeResolution
+pub fn IanaZone::utc_to_local(Self, DateTime) -> Result[ZonedDateTime, CronError]
+pub impl Show for IanaZone
 
 #derive(Eq, @debug.Debug)
 pub(all) struct IdleWindow {
@@ -752,6 +837,37 @@ pub(all) struct SlaReport {
 pub fn SlaReport::delivery_rate_percent(Self) -> String
 
 #derive(Eq, @debug.Debug)
+pub(all) enum SolarTerm {
+  Xiaohan
+  Dahan
+  Lichun
+  Yushui
+  Jingzhe
+  Chunfen
+  Qingming
+  Guyu
+  Lixia
+  Xiaoman
+  Mangzhong
+  Xiazhi
+  Xiaoshu
+  Dashu
+  Liqiu
+  Chushu
+  Bailu
+  Qiufen
+  Hanlu
+  Shuangjiang
+  Lidong
+  Xiaoxue
+  Daxue
+  Dongzhi
+}
+pub fn SolarTerm::name_en(Self) -> String
+pub fn SolarTerm::name_zh(Self) -> String
+pub impl Show for SolarTerm
+
+#derive(Eq, @debug.Debug)
 pub(all) enum SpecialRule {
   LastDayOfMonth
   LastDayOffset(Int32)
@@ -787,6 +903,13 @@ pub fn TimeZone::offset_minutes(Self) -> Int32
 pub fn TimeZone::parse(String) -> Result[Self, CronError]
 pub fn TimeZone::utc() -> Self
 pub impl Show for TimeZone
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WallTimeResolution {
+  Unambiguous(Int64, Int32, Bool)
+  SpringForwardGap(Int64, Int32)
+  FallBackFold(Int64, Int32, Int64, Int32)
+}
 
 #derive(Eq, @debug.Debug)
 pub struct ZonedDateTime {

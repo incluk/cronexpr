@@ -2,7 +2,7 @@
 fn build_cli_command() -> @argparse.Command {
   @argparse.Command(
     "cronexpr",
-    version="0.1.1",
+    version="0.2.0",
     about="cronexpr CLI — Zero-dependency MoonBit Cron, Calendar & Multi-Dialect Engine",
     subcommand_required=true,
     arg_required_else_help=true,
@@ -143,6 +143,11 @@ fn build_cli_command() -> @argparse.Command {
             about="Number of VEVENT occurrences for .ics export",
           ),
         ],
+        positionals=[@argparse.PositionArg("expr", about="Cron expression")],
+      ),
+      @argparse.Command(
+        "ast",
+        about="Dump formal CronAst S-expression and constant-folded AST",
         positionals=[@argparse.PositionArg("expr", about="Cron expression")],
       ),
       @argparse.Command(
@@ -290,21 +295,39 @@ fn dispatch_subcommand(
       }
       if sub_name == "next" {
         match get_arg_val(sub, "tz") {
-          Some(tz_raw) => {
-            let tz = match TimeZone::parse(tz_raw) {
-              Ok(t) => t
-              Err(err) => return (1, "error: \{err}")
+          Some(tz_raw) =>
+            match IanaZone::parse(tz_raw) {
+              Ok(iana) => {
+                let u_ts = match iana.resolve_local(base) {
+                  Unambiguous(u, _, _) => u
+                  SpringForwardGap(u, _) => u
+                  FallBackFold(u, _, _, _) => u
+                }
+                let base_u = DateTime::from_unix_seconds(u_ts).unwrap_or(base)
+                let z_runs = expr
+                  .next_n_in_iana(base_u, iana, count)
+                  .map(fn(p) { p.1.format() })
+                return (0, join_strings(z_runs, "\n"))
+              }
+              Err(_) => {
+                let tz = match TimeZone::parse(tz_raw) {
+                  Ok(t) => t
+                  Err(err) => return (1, "error: \{err}")
+                }
+                let zdt = ZonedDateTime::new(base, tz)
+                let z_runs = expr
+                  .next_n_in_tz(zdt, count)
+                  .map(fn(z) { z.format() })
+                return (0, join_strings(z_runs, "\n"))
+              }
             }
-            let zdt = ZonedDateTime::new(base, tz)
-            let z_runs = expr.next_n_in_tz(zdt, count).map(fn(z) { z.format() })
-            return (0, join_strings(z_runs, "\n"))
-          }
           None => ()
         }
         match get_arg_val(sub, "holiday") {
           Some(h_raw) => {
             let cal = match to_ascii_upper(h_raw) {
               "CN" => HolidayCalendar::cn_fixed()
+              "CN_QINGMING" => HolidayCalendar::cn_with_qingming(base.year)
               "US" => HolidayCalendar::us_fixed()
               "US_FEDERAL" => HolidayCalendar::us_federal()
               "WEEKENDS" => HolidayCalendar::weekends_only()
@@ -430,6 +453,19 @@ fn dispatch_subcommand(
             Err(err) => (1, "error: \{err}")
           }
         _ => (1, "error: unknown export format '\{fmt}'")
+      }
+    }
+    "ast" => {
+      let raw = get_arg_val(sub, "expr").unwrap_or("")
+      match parse_ast(raw) {
+        Ok(a) => {
+          let folded = a.fold_constants()
+          (
+            0,
+            "raw_ast   : \{a.to_sexpr()}\nfolded_ast: \{folded.to_sexpr()}\nfolded    : \{folded.pretty_print()}",
+          )
+        }
+        Err(span) => (1, span.render_caret())
       }
     }
     "explain" => {

@@ -122,6 +122,14 @@
     this._0 = param0;
   }
   _M0DTPB6ResultGRP26incluk8cronexpr4DateRP26incluk8cronexpr9CronErrorE2Ok.prototype.$tag = 1;
+  function _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE3Err(param0) {
+    this._0 = param0;
+  }
+  _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE3Err.prototype.$tag = 0;
+  function _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(param0) {
+    this._0 = param0;
+  }
+  _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok.prototype.$tag = 1;
   function $oob() {
     throw new Error("Index out of bounds");
   }
@@ -337,7 +345,7 @@
   function _M0TPB8MutLocalGORPB5EntryGcRPC18argparse3ArgEE(param0) {
     this.val = param0;
   }
-  function _M0TPB12MutArrayViewGRP26incluk8cronexpr14ScheduledEventE(param0, param1, param2) {
+  function _M0TPB12MutArrayViewGUiiEE(param0, param1, param2) {
     this.buf = param0;
     this.start = param1;
     this.end = param2;
@@ -907,6 +915,31 @@
     this.day_of_week = param7;
     this.year = param8;
   }
+  function _M0TP26incluk8cronexpr4Date(param0, param1, param2) {
+    this.year = param0;
+    this.month = param1;
+    this.day = param2;
+  }
+  function _M0TP26incluk8cronexpr15HolidayCalendar(param0, param1, param2, param3, param4, param5) {
+    this.name = param0;
+    this.skip_weekends = param1;
+    this.fixed_dates = param2;
+    this.specific_dates = param3;
+    this.floating_rules = param4;
+    this.makeup_workdays = param5;
+  }
+  function _M0TPB5ArrayGUiiEE(param0, param1) {
+    this.buf = param0;
+    this.len = param1;
+  }
+  function _M0TPB5ArrayGRP26incluk8cronexpr4DateE(param0, param1) {
+    this.buf = param0;
+    this.len = param1;
+  }
+  function _M0TPB5ArrayGRP26incluk8cronexpr19FloatingHolidayRuleE(param0, param1) {
+    this.buf = param0;
+    this.len = param1;
+  }
   function _M0TP26incluk8cronexpr9Scheduler(param0) {
     this.jobs = param0;
   }
@@ -949,6 +982,101 @@
     this.buf = param0;
     this.len = param1;
   }
+  function _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err(param0) {
+    this._0 = param0;
+  }
+  _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err.prototype.$tag = 0;
+  function _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE2Ok(param0) {
+    this._0 = param0;
+  }
+  _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE2Ok.prototype.$tag = 1;
+  function _M0DTP26incluk8cronexpr9FieldExpr8Wildcard() {}
+  _M0DTP26incluk8cronexpr9FieldExpr8Wildcard.prototype.$tag = 0;
+  var _M0DTP26incluk8cronexpr9FieldExpr8Wildcard__ = new _M0DTP26incluk8cronexpr9FieldExpr8Wildcard();
+  function _M0DTP26incluk8cronexpr9FieldExpr10NoSpecific() {}
+  _M0DTP26incluk8cronexpr9FieldExpr10NoSpecific.prototype.$tag = 1;
+  var _M0DTP26incluk8cronexpr9FieldExpr10NoSpecific__ = new _M0DTP26incluk8cronexpr9FieldExpr10NoSpecific();
+  function _M0DTP26incluk8cronexpr9FieldExpr7Literal(param0) {
+    this._0 = param0;
+  }
+  _M0DTP26incluk8cronexpr9FieldExpr7Literal.prototype.$tag = 2;
+  function _M0DTP26incluk8cronexpr9FieldExpr5Range(param0, param1) {
+    this._0 = param0;
+    this._1 = param1;
+  }
+  _M0DTP26incluk8cronexpr9FieldExpr5Range.prototype.$tag = 3;
+  function _M0DTP26incluk8cronexpr9FieldExpr4Step(param0, param1) {
+    this._0 = param0;
+    this._1 = param1;
+  }
+  _M0DTP26incluk8cronexpr9FieldExpr4Step.prototype.$tag = 4;
+  function _M0DTP26incluk8cronexpr9FieldExpr7LastDay() {}
+  _M0DTP26incluk8cronexpr9FieldExpr7LastDay.prototype.$tag = 5;
+  var _M0DTP26incluk8cronexpr9FieldExpr7LastDay__ = new _M0DTP26incluk8cronexpr9FieldExpr7LastDay();
+  function _M0DTP26incluk8cronexpr9FieldExpr12LastDayMinus(param0) {
+    this._0 = param0;
+  }
+  _M0DTP26incluk8cronexpr9FieldExpr12LastDayMinus.prototype.$tag = 6;
+  function _M0DTP26incluk8cronexpr9FieldExpr11LastWeekday() {}
+  _M0DTP26incluk8cronexpr9FieldExpr11LastWeekday.prototype.$tag = 7;
+  var _M0DTP26incluk8cronexpr9FieldExpr11LastWeekday__ = new _M0DTP26incluk8cronexpr9FieldExpr11LastWeekday();
+  function _M0DTP26incluk8cronexpr9FieldExpr18NearestWeekdayNode(param0) {
+    this._0 = param0;
+  }
+  _M0DTP26incluk8cronexpr9FieldExpr18NearestWeekdayNode.prototype.$tag = 8;
+  function _M0DTP26incluk8cronexpr9FieldExpr7LastDow(param0) {
+    this._0 = param0;
+  }
+  _M0DTP26incluk8cronexpr9FieldExpr7LastDow.prototype.$tag = 9;
+  function _M0DTP26incluk8cronexpr9FieldExpr6NthDow(param0, param1) {
+    this._0 = param0;
+    this._1 = param1;
+  }
+  _M0DTP26incluk8cronexpr9FieldExpr6NthDow.prototype.$tag = 10;
+  function _M0DTPB6ResultGRP26incluk8cronexpr8FieldAstRP26incluk8cronexpr9CronErrorE3Err(param0) {
+    this._0 = param0;
+  }
+  _M0DTPB6ResultGRP26incluk8cronexpr8FieldAstRP26incluk8cronexpr9CronErrorE3Err.prototype.$tag = 0;
+  function _M0DTPB6ResultGRP26incluk8cronexpr8FieldAstRP26incluk8cronexpr9CronErrorE2Ok(param0) {
+    this._0 = param0;
+  }
+  _M0DTPB6ResultGRP26incluk8cronexpr8FieldAstRP26incluk8cronexpr9CronErrorE2Ok.prototype.$tag = 1;
+  function _M0TPB5ArrayGRP26incluk8cronexpr9FieldExprE(param0, param1) {
+    this.buf = param0;
+    this.len = param1;
+  }
+  function _M0TP26incluk8cronexpr8FieldAst(param0, param1, param2, param3) {
+    this.field_name = param0;
+    this.min = param1;
+    this.max = param2;
+    this.nodes = param3;
+  }
+  function _M0TP26incluk8cronexpr14DiagnosticSpan(param0, param1, param2, param3, param4, param5) {
+    this.source_name = param0;
+    this.line = param1;
+    this.col_start = param2;
+    this.col_end = param3;
+    this.source_line = param4;
+    this.error = param5;
+  }
+  function _M0DTPB6ResultGRP26incluk8cronexpr7CronAstRP26incluk8cronexpr14DiagnosticSpanE3Err(param0) {
+    this._0 = param0;
+  }
+  _M0DTPB6ResultGRP26incluk8cronexpr7CronAstRP26incluk8cronexpr14DiagnosticSpanE3Err.prototype.$tag = 0;
+  function _M0DTPB6ResultGRP26incluk8cronexpr7CronAstRP26incluk8cronexpr14DiagnosticSpanE2Ok(param0) {
+    this._0 = param0;
+  }
+  _M0DTPB6ResultGRP26incluk8cronexpr7CronAstRP26incluk8cronexpr14DiagnosticSpanE2Ok.prototype.$tag = 1;
+  function _M0TP26incluk8cronexpr7CronAst(param0, param1, param2, param3, param4, param5, param6, param7) {
+    this.has_seconds = param0;
+    this.second = param1;
+    this.minute = param2;
+    this.hour = param3;
+    this.day_of_month = param4;
+    this.month = param5;
+    this.day_of_week = param6;
+    this.year = param7;
+  }
   function _M0DTPB6ResultGURP26incluk8cronexpr14DetectedFormatRP26incluk8cronexpr8CronExprERP26incluk8cronexpr9CronErrorE3Err(param0) {
     this._0 = param0;
   }
@@ -965,14 +1093,6 @@
     this._0 = param0;
   }
   _M0DTPB6ResultGRP26incluk8cronexpr8CronExprRP26incluk8cronexpr14DiagnosticSpanE2Ok.prototype.$tag = 1;
-  function _M0TP26incluk8cronexpr14DiagnosticSpan(param0, param1, param2, param3, param4, param5) {
-    this.source_name = param0;
-    this.line = param1;
-    this.col_start = param2;
-    this.col_end = param3;
-    this.source_line = param4;
-    this.error = param5;
-  }
   function _M0TP26incluk8cronexpr9LoadStats(param0, param1, param2, param3, param4, param5, param6) {
     this.total_runs = param0;
     this.min_gap_seconds = param1;
@@ -1015,16 +1135,41 @@
     this.health_score = param6;
     this.fields = param7;
   }
+  function _M0DTP26incluk8cronexpr18WallTimeResolution11Unambiguous(param0, param1, param2) {
+    this._0 = param0;
+    this._1 = param1;
+    this._2 = param2;
+  }
+  _M0DTP26incluk8cronexpr18WallTimeResolution11Unambiguous.prototype.$tag = 0;
+  function _M0DTP26incluk8cronexpr18WallTimeResolution16SpringForwardGap(param0, param1) {
+    this._0 = param0;
+    this._1 = param1;
+  }
+  _M0DTP26incluk8cronexpr18WallTimeResolution16SpringForwardGap.prototype.$tag = 1;
+  function _M0DTP26incluk8cronexpr18WallTimeResolution12FallBackFold(param0, param1, param2, param3) {
+    this._0 = param0;
+    this._1 = param1;
+    this._2 = param2;
+    this._3 = param3;
+  }
+  _M0DTP26incluk8cronexpr18WallTimeResolution12FallBackFold.prototype.$tag = 2;
+  function _M0DTPB6ResultGRP26incluk8cronexpr13ZonedDateTimeRP26incluk8cronexpr9CronErrorE3Err(param0) {
+    this._0 = param0;
+  }
+  _M0DTPB6ResultGRP26incluk8cronexpr13ZonedDateTimeRP26incluk8cronexpr9CronErrorE3Err.prototype.$tag = 0;
+  function _M0DTPB6ResultGRP26incluk8cronexpr13ZonedDateTimeRP26incluk8cronexpr9CronErrorE2Ok(param0) {
+    this._0 = param0;
+  }
+  _M0DTPB6ResultGRP26incluk8cronexpr13ZonedDateTimeRP26incluk8cronexpr9CronErrorE2Ok.prototype.$tag = 1;
+  function _M0TPB5ArrayGURP26incluk8cronexpr8DateTimeRP26incluk8cronexpr13ZonedDateTimeEE(param0, param1) {
+    this.buf = param0;
+    this.len = param1;
+  }
   function _M0TP26incluk8cronexpr18OptimizationReport(param0, param1, param2, param3) {
     this.original = param0;
     this.optimized = param1;
     this.changed = param2;
     this.notes = param3;
-  }
-  function _M0TP26incluk8cronexpr4Date(param0, param1, param2) {
-    this.year = param0;
-    this.month = param1;
-    this.day = param2;
   }
   function _M0TPB5ArrayGRP26incluk8cronexpr14DiagnosticSpanE(param0, param1) {
     this.buf = param0;
@@ -1091,26 +1236,6 @@
     this.after_canonical = param2;
     this.changed_fields = param3;
   }
-  function _M0TP26incluk8cronexpr15HolidayCalendar(param0, param1, param2, param3, param4, param5) {
-    this.name = param0;
-    this.skip_weekends = param1;
-    this.fixed_dates = param2;
-    this.specific_dates = param3;
-    this.floating_rules = param4;
-    this.makeup_workdays = param5;
-  }
-  function _M0TPB5ArrayGUiiEE(param0, param1) {
-    this.buf = param0;
-    this.len = param1;
-  }
-  function _M0TPB5ArrayGRP26incluk8cronexpr4DateE(param0, param1) {
-    this.buf = param0;
-    this.len = param1;
-  }
-  function _M0TPB5ArrayGRP26incluk8cronexpr19FloatingHolidayRuleE(param0, param1) {
-    this.buf = param0;
-    this.len = param1;
-  }
   function _M0TPB9ArrayViewGyE(param0, param1, param2) {
     this.buf = param0;
     this.start = param1;
@@ -1146,365 +1271,410 @@
   var _M0FP15Error14_2amethods__13 = { _0: "moonbitlang/core/argparse.DisplayHelp.Message", _1: _M0FP15Error22_2ato__string__default };
   var _M0FP15Error14_2amethods__14 = { _0: "moonbitlang/core/argparse.DisplayVersion.Message", _1: _M0FP15Error22_2ato__string__default };
   var _M0FP15Error10_2amethods = [_M0FP15Error13_2amethods__0, _M0FP15Error13_2amethods__1, _M0FP15Error13_2amethods__2, _M0FP15Error13_2amethods__3, _M0FP15Error13_2amethods__4, _M0FP15Error13_2amethods__5, _M0FP15Error13_2amethods__6, _M0FP15Error13_2amethods__7, _M0FP15Error13_2amethods__8, _M0FP15Error13_2amethods__9, _M0FP15Error14_2amethods__10, _M0FP15Error14_2amethods__11, _M0FP15Error14_2amethods__12, _M0FP15Error14_2amethods__13, _M0FP15Error14_2amethods__14];
-  var _M0MPB4Iter4nextN6constrS849GRPC18argparse7CommandE = 0;
-  var _M0MPB4Iter4nextN6constrS850GRPC18argparse7CommandE = 0;
-  var _M0MPB4Iter4nextN6constrS857GcE = 0;
-  var _M0MPB4Iter4nextN6constrS858GcE = 0;
-  var _M0MPB4Iter4IterN6constrS885GRPC18argparse7CommandE = 0;
-  var _M0MPB4Iter4IterN6constrS891GcE = 0;
+  var _M0MPB4Iter4nextN6constrS965GRPC18argparse7CommandE = 0;
+  var _M0MPB4Iter4nextN6constrS966GRPC18argparse7CommandE = 0;
+  var _M0MPB4Iter4nextN6constrS973GcE = 0;
+  var _M0MPB4Iter4nextN6constrS974GcE = 0;
+  var _M0MPB4Iter4IterN6constrS1001GRPC18argparse7CommandE = 0;
+  var _M0MPB4Iter4IterN6constrS1007GcE = 0;
   var _M0FPC28internal7strconv14base__err__str = "invalid base";
   var _M0FPC28internal7strconv15range__err__str = "value out of range";
   var _M0FPC28internal7strconv16syntax__err__str = "invalid syntax";
-  var _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS6707 = 6;
-  var _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS6708 = 5;
-  var _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS6709 = 4;
-  var _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS6710 = 3;
-  var _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS6711 = 2;
-  var _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS6712 = 1;
-  var _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS6713 = 0;
-  var _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS8152 = { _0: 1, _1: 1 };
-  var _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS8153 = { _0: 5, _1: 1 };
-  var _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS8154 = { _0: 10, _1: 1 };
-  var _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS8155 = { _0: 10, _1: 2 };
-  var _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS8156 = { _0: 10, _1: 3 };
-  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS8157 = { _0: 1, _1: 1 };
-  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS8158 = { _0: 6, _1: 19 };
-  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS8159 = { _0: 7, _1: 4 };
-  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS8160 = { _0: 11, _1: 11 };
-  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS8161 = { _0: 12, _1: 25 };
-  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS8162 = new _M0DTP26incluk8cronexpr19FloatingHolidayRule17NthWeekdayInMonth(1, 1, 3);
-  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS8163 = new _M0DTP26incluk8cronexpr19FloatingHolidayRule17NthWeekdayInMonth(2, 1, 3);
-  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS8164 = new _M0DTP26incluk8cronexpr19FloatingHolidayRule18LastWeekdayInMonth(5, 1);
-  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS8165 = new _M0DTP26incluk8cronexpr19FloatingHolidayRule17NthWeekdayInMonth(9, 1, 1);
-  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS8166 = new _M0DTP26incluk8cronexpr19FloatingHolidayRule17NthWeekdayInMonth(10, 1, 2);
-  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS8167 = new _M0DTP26incluk8cronexpr19FloatingHolidayRule17NthWeekdayInMonth(11, 4, 4);
-  var _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS8168 = { _0: 1, _1: 1 };
-  var _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS8169 = { _0: 6, _1: 19 };
-  var _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS8170 = { _0: 7, _1: 4 };
-  var _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS8171 = { _0: 11, _1: 11 };
-  var _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS8172 = { _0: 12, _1: 25 };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6628 = { _0: 1, _1: 61100, _2: 54055, _3: true };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6629 = { _0: 1, _1: 208400, _2: 201200, _3: true };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6630 = { _0: 2, _1: 46295, _2: 38700, _3: true };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6631 = { _0: 2, _1: 194599, _2: 187300, _3: true };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6632 = { _0: 3, _1: 63826, _2: 56300, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6633 = { _0: 3, _1: 214155, _2: 206460, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6634 = { _0: 4, _1: 55900, _2: 48100, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6635 = { _0: 4, _1: 208880, _2: 201000, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6636 = { _0: 5, _1: 63180, _2: 55200, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6637 = { _0: 5, _1: 218600, _2: 210400, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6638 = { _0: 6, _1: 65000, _2: 56780, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6639 = { _0: 6, _1: 222000, _2: 213700, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6640 = { _0: 7, _1: 79280, _2: 71080, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6641 = { _0: 7, _1: 236500, _2: 228300, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6642 = { _0: 8, _1: 83500, _2: 75000, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6643 = { _0: 8, _1: 239500, _2: 231300, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6644 = { _0: 9, _1: 84400, _2: 76460, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6645 = { _0: 9, _1: 238220, _2: 230420, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6646 = { _0: 10, _1: 90980, _2: 83180, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6647 = { _0: 10, _1: 242180, _2: 234380, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6648 = { _0: 11, _1: 82180, _2: 74380, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6649 = { _0: 11, _1: 230800, _2: 223600, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6650 = { _0: 12, _1: 79000, _2: 71800, _3: false };
+  var _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6651 = { _0: 12, _1: 226000, _2: 219400, _3: false };
+  var _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS6675 = { _0: 1, _1: 1 };
+  var _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS6676 = { _0: 5, _1: 1 };
+  var _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS6677 = { _0: 10, _1: 1 };
+  var _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS6678 = { _0: 10, _1: 2 };
+  var _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS6679 = { _0: 10, _1: 3 };
+  var _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS7298 = 6;
+  var _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS7299 = 5;
+  var _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS7300 = 4;
+  var _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS7301 = 3;
+  var _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS7302 = 2;
+  var _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS7303 = 1;
+  var _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS7304 = 0;
+  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS9048 = { _0: 1, _1: 1 };
+  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS9049 = { _0: 6, _1: 19 };
+  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS9050 = { _0: 7, _1: 4 };
+  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS9051 = { _0: 11, _1: 11 };
+  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS9052 = { _0: 12, _1: 25 };
+  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS9053 = new _M0DTP26incluk8cronexpr19FloatingHolidayRule17NthWeekdayInMonth(1, 1, 3);
+  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS9054 = new _M0DTP26incluk8cronexpr19FloatingHolidayRule17NthWeekdayInMonth(2, 1, 3);
+  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS9055 = new _M0DTP26incluk8cronexpr19FloatingHolidayRule18LastWeekdayInMonth(5, 1);
+  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS9056 = new _M0DTP26incluk8cronexpr19FloatingHolidayRule17NthWeekdayInMonth(9, 1, 1);
+  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS9057 = new _M0DTP26incluk8cronexpr19FloatingHolidayRule17NthWeekdayInMonth(10, 1, 2);
+  var _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS9058 = new _M0DTP26incluk8cronexpr19FloatingHolidayRule17NthWeekdayInMonth(11, 4, 4);
+  var _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS9059 = { _0: 1, _1: 1 };
+  var _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS9060 = { _0: 6, _1: 19 };
+  var _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS9061 = { _0: 7, _1: 4 };
+  var _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS9062 = { _0: 11, _1: 11 };
+  var _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS9063 = { _0: 12, _1: 25 };
   var _M0FP46incluk8cronexpr3cmd11web__bridge13wasm__in__buf = new _M0TPB5ArrayGyE(new Uint8Array([]), 0);
   var _M0FP46incluk8cronexpr3cmd11web__bridge14wasm__out__buf = new _M0TPC13ref3RefGzE($bytes_literal$0);
-  var _M0MP26incluk8cronexpr8DateTime19from__unix__secondsN6constrS5628 = new _M0DTP26incluk8cronexpr9CronError15InvalidDateTime("unix timestamp exceeds year 2999");
-  var _M0MP26incluk8cronexpr8DateTime19from__unix__secondsN6constrS5629 = new _M0DTPB6ResultGRP26incluk8cronexpr8DateTimeRP26incluk8cronexpr9CronErrorE3Err(_M0MP26incluk8cronexpr8DateTime19from__unix__secondsN6constrS5628);
-  var _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS5775 = 0;
-  var _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS5776 = 1;
-  var _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS5777 = 2;
-  var _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS5778 = 3;
-  var _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS5779 = 4;
-  var _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS5780 = 5;
-  var _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS5781 = 6;
-  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5784 = 1;
-  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5785 = 2;
-  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5786 = 3;
-  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5787 = 4;
-  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5788 = 5;
-  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5789 = 6;
-  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5790 = 7;
-  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5791 = 8;
-  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5792 = 9;
-  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5793 = 10;
-  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5794 = 11;
-  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5795 = 12;
-  var _M0FP26incluk8cronexpr30parse__rrule__bymonthday__itemN6constrS6433 = new _M0DTPB6ResultGsRP26incluk8cronexpr9CronErrorE2Ok("L");
-  var _M0FP26incluk8cronexpr12parse__rruleN6recordS6449 = new _M0TPC16string10StringView("RRULE:", 0, 6);
-  var _M0FP26incluk8cronexpr12parse__rruleN6constrS6450 = new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue("rrule", "missing required FREQ");
-  var _M0FP26incluk8cronexpr12parse__rruleN6constrS6451 = new _M0DTPB6ResultGRP26incluk8cronexpr8CronExprRP26incluk8cronexpr9CronErrorE3Err(_M0FP26incluk8cronexpr12parse__rruleN6constrS6450);
-  var _M0FP26incluk8cronexpr12parse__rruleN6constrS6452 = new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue("rrule", "WEEKLY with INTERVAL > 1 cannot be represented in stateless Cron");
-  var _M0FP26incluk8cronexpr12parse__rruleN6constrS6453 = new _M0DTPB6ResultGRP26incluk8cronexpr8CronExprRP26incluk8cronexpr9CronErrorE3Err(_M0FP26incluk8cronexpr12parse__rruleN6constrS6452);
-  var _M0FP26incluk8cronexpr12parse__rruleN6constrS6454 = new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue("rrule", "YEARLY with INTERVAL > 1 requires multi-year field");
-  var _M0FP26incluk8cronexpr12parse__rruleN6constrS6455 = new _M0DTPB6ResultGRP26incluk8cronexpr8CronExprRP26incluk8cronexpr9CronErrorE3Err(_M0FP26incluk8cronexpr12parse__rruleN6constrS6454);
-  var _M0FP26incluk8cronexpr18fnv1a__range__pickN5primeS6613 = 1099511628211n;
-  var _M0FP26incluk8cronexpr21expand__hashed__tokenN6recordS6636 = new _M0TPC16string10StringView("H", 0, 1);
-  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6672 = { _0: "minute", _1: 0, _2: 59 };
-  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6673 = { _0: "hour", _1: 0, _2: 23 };
-  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6674 = { _0: "day_of_month", _1: 1, _2: 28 };
-  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6675 = { _0: "month", _1: 1, _2: 12 };
-  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6676 = { _0: "day_of_week", _1: 0, _2: 6 };
-  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6677 = { _0: "second", _1: 0, _2: 59 };
-  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6678 = { _0: "minute", _1: 0, _2: 59 };
-  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6679 = { _0: "hour", _1: 0, _2: 23 };
-  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6680 = { _0: "day_of_month", _1: 1, _2: 28 };
-  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6681 = { _0: "month", _1: 1, _2: 12 };
-  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6682 = { _0: "day_of_week", _1: 0, _2: 6 };
-  var _M0MPC16string10StringView4findN6constrS1074 = 0;
-  var _M0FP26incluk8cronexpr28parse__systemd__on__calendarN6recordS6094 = new _M0TPC16string10StringView("ONCALENDAR=", 0, 11);
-  var _M0FP26incluk8cronexpr28parse__systemd__on__calendarN6recordS6095 = new _M0TPC16string10StringView(":", 0, 1);
-  var _M0FP26incluk8cronexpr28parse__systemd__on__calendarN6recordS6096 = new _M0TPC16string10StringView("-", 0, 1);
-  var _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS6722 = 6;
-  var _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS6723 = 5;
-  var _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS6724 = 4;
-  var _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS6725 = 3;
-  var _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS6726 = 2;
-  var _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS6727 = 1;
-  var _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS6728 = 0;
-  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6863 = new _M0TPC16string10StringView("CRON(", 0, 5);
-  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6864 = new _M0TPC16string10StringView("RRULE:", 0, 6);
-  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6865 = new _M0TPC16string10StringView("FREQ=", 0, 5);
-  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6866 = new _M0TPC16string10StringView("ONCALENDAR=", 0, 11);
-  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6867 = new _M0TPC16string10StringView("*-", 0, 2);
-  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6868 = new _M0TPC16string10StringView("..", 0, 2);
-  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6869 = new _M0TPC16string10StringView("@", 0, 1);
-  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6870 = new _M0TPC16string10StringView("H/", 0, 2);
-  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6871 = new _M0TPC16string10StringView("H(", 0, 2);
-  var _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6558 = "@yearly";
-  var _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6559 = "@monthly";
-  var _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6560 = "@weekly";
-  var _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6561 = "@daily";
-  var _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6562 = "@hourly";
-  var _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6563 = "@end_of_month";
-  var _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6564 = "@business_hours";
-  var _M0FP26incluk8cronexpr24is__impossible__scheduleN5probeS6555 = new _M0TP26incluk8cronexpr8DateTime(2024, 1, 1, 0, 0, 0);
-  var _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6568 = new _M0TP26incluk8cronexpr14LintDiagnostic("E001", 2, "schedule never fires (e.g. impossible calendar date like Feb 30 or Apr 31)", "verify day-of-month and month fields or use 'L' for end of month");
-  var _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6569 = new _M0TP26incluk8cronexpr14LintDiagnostic("W002", 1, "both day-of-month and day-of-week are restricted; standard cron triggers when EITHER matches (OR semantics)", "set one of day-of-month or day-of-week to '*' or '?' unless union behavior is intended");
-  var _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6570 = new _M0TP26incluk8cronexpr14LintDiagnostic("W003", 1, "schedule only triggers on February 29 (leap years, once every 4 years)", "use 'L' in day-of-month if you intended the last day of February every year");
-  var _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6571 = new _M0TPC16string10StringView("@", 0, 1);
-  var _M0FP26incluk8cronexpr22locate__error__columnsN5tupleS6937 = { _0: 1, _1: 1 };
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5528 = new _M0TP26incluk8cronexpr8TimeZone(540);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5529 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5528);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5530 = new _M0TP26incluk8cronexpr8TimeZone(480);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5531 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5530);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5532 = new _M0TP26incluk8cronexpr8TimeZone(0);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5533 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5532);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5534 = new _M0TP26incluk8cronexpr8TimeZone(330);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5535 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5534);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5536 = new _M0TP26incluk8cronexpr8TimeZone(60);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5537 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5536);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5538 = new _M0TP26incluk8cronexpr8TimeZone(120);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5539 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5538);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5540 = new _M0TP26incluk8cronexpr8TimeZone(-300);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5541 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5540);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5542 = new _M0TP26incluk8cronexpr8TimeZone(-240);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5543 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5542);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5544 = new _M0TP26incluk8cronexpr8TimeZone(-480);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5545 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5544);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5546 = new _M0TP26incluk8cronexpr8TimeZone(-420);
-  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5547 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5546);
-  var _M0MP26incluk8cronexpr4Date9add__daysN6constrS7311 = new _M0DTP26incluk8cronexpr9CronError15InvalidDateTime("date shifted before 1970-01-01");
-  var _M0MP26incluk8cronexpr4Date9add__daysN6constrS7312 = new _M0DTPB6ResultGRP26incluk8cronexpr4DateRP26incluk8cronexpr9CronErrorE3Err(_M0MP26incluk8cronexpr4Date9add__daysN6constrS7311);
-  var _M0MP26incluk8cronexpr4Date9add__daysN6constrS7313 = new _M0DTP26incluk8cronexpr9CronError15InvalidDateTime("date shifted beyond year 2999");
-  var _M0MP26incluk8cronexpr4Date9add__daysN6constrS7314 = new _M0DTPB6ResultGRP26incluk8cronexpr4DateRP26incluk8cronexpr9CronErrorE3Err(_M0MP26incluk8cronexpr4Date9add__daysN6constrS7313);
-  var _M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS7382 = new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue("rrule", "cannot map combined DOM+DOW OR semantics directly to a single RRULE");
-  var _M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS7383 = new _M0DTPB6ResultGsRP26incluk8cronexpr9CronErrorE3Err(_M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS7382);
-  var _M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS7384 = new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue("rrule", "nearest-weekday/LW modifier has no direct single-RRULE equivalent");
-  var _M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS7385 = new _M0DTPB6ResultGsRP26incluk8cronexpr9CronErrorE3Err(_M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS7384);
-  var _M0MP26incluk8cronexpr8CronExpr25to__systemd__on__calendarN6constrS6168 = new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue("systemd", "Quartz modifiers (L/W/#) cannot be directly mapped to systemd OnCalendar");
-  var _M0MP26incluk8cronexpr8CronExpr25to__systemd__on__calendarN6constrS6169 = new _M0DTPB6ResultGsRP26incluk8cronexpr9CronErrorE3Err(_M0MP26incluk8cronexpr8CronExpr25to__systemd__on__calendarN6constrS6168);
-  var _M0FP26incluk8cronexpr35lint__crontab__with__carets_2einnerN6recordS7571 = new _M0TPC16string10StringView("#", 0, 1);
-  var _M0FP26incluk8cronexpr35lint__crontab__with__carets_2einnerN6recordS7572 = new _M0TPC16string10StringView("@", 0, 1);
-  var _M0FP26incluk8cronexpr14parse__crontabN6recordS7621 = new _M0TPC16string10StringView("#", 0, 1);
-  var _M0FP26incluk8cronexpr14parse__crontabN6recordS7622 = new _M0TPC16string10StringView("@", 0, 1);
-  var _M0FP26incluk8cronexpr20audit__crontab__jsonN6recordS7715 = new _M0TPC16string10StringView(", ", 0, 2);
+  var _M0MP26incluk8cronexpr8DateTime19from__unix__secondsN6constrS5988 = new _M0DTP26incluk8cronexpr9CronError15InvalidDateTime("unix timestamp exceeds year 2999");
+  var _M0MP26incluk8cronexpr8DateTime19from__unix__secondsN6constrS5989 = new _M0DTPB6ResultGRP26incluk8cronexpr8DateTimeRP26incluk8cronexpr9CronErrorE3Err(_M0MP26incluk8cronexpr8DateTime19from__unix__secondsN6constrS5988);
+  var _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS6136 = 0;
+  var _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS6137 = 1;
+  var _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS6138 = 2;
+  var _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS6139 = 3;
+  var _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS6140 = 4;
+  var _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS6141 = 5;
+  var _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS6142 = 6;
+  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6145 = 1;
+  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6146 = 2;
+  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6147 = 3;
+  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6148 = 4;
+  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6149 = 5;
+  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6150 = 6;
+  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6151 = 7;
+  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6152 = 8;
+  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6153 = 9;
+  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6154 = 10;
+  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6155 = 11;
+  var _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6156 = 12;
+  var _M0FP26incluk8cronexpr30parse__rrule__bymonthday__itemN6constrS6851 = new _M0DTPB6ResultGsRP26incluk8cronexpr9CronErrorE2Ok("L");
+  var _M0FP26incluk8cronexpr12parse__rruleN6recordS6867 = new _M0TPC16string10StringView("RRULE:", 0, 6);
+  var _M0FP26incluk8cronexpr12parse__rruleN6constrS6868 = new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue("rrule", "missing required FREQ");
+  var _M0FP26incluk8cronexpr12parse__rruleN6constrS6869 = new _M0DTPB6ResultGRP26incluk8cronexpr8CronExprRP26incluk8cronexpr9CronErrorE3Err(_M0FP26incluk8cronexpr12parse__rruleN6constrS6868);
+  var _M0FP26incluk8cronexpr12parse__rruleN6constrS6870 = new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue("rrule", "WEEKLY with INTERVAL > 1 cannot be represented in stateless Cron");
+  var _M0FP26incluk8cronexpr12parse__rruleN6constrS6871 = new _M0DTPB6ResultGRP26incluk8cronexpr8CronExprRP26incluk8cronexpr9CronErrorE3Err(_M0FP26incluk8cronexpr12parse__rruleN6constrS6870);
+  var _M0FP26incluk8cronexpr12parse__rruleN6constrS6872 = new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue("rrule", "YEARLY with INTERVAL > 1 requires multi-year field");
+  var _M0FP26incluk8cronexpr12parse__rruleN6constrS6873 = new _M0DTPB6ResultGRP26incluk8cronexpr8CronExprRP26incluk8cronexpr9CronErrorE3Err(_M0FP26incluk8cronexpr12parse__rruleN6constrS6872);
+  var _M0FP26incluk8cronexpr18fnv1a__range__pickN5primeS7204 = 1099511628211n;
+  var _M0FP26incluk8cronexpr21expand__hashed__tokenN6recordS7227 = new _M0TPC16string10StringView("H", 0, 1);
+  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7263 = { _0: "minute", _1: 0, _2: 59 };
+  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7264 = { _0: "hour", _1: 0, _2: 23 };
+  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7265 = { _0: "day_of_month", _1: 1, _2: 28 };
+  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7266 = { _0: "month", _1: 1, _2: 12 };
+  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7267 = { _0: "day_of_week", _1: 0, _2: 6 };
+  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7268 = { _0: "second", _1: 0, _2: 59 };
+  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7269 = { _0: "minute", _1: 0, _2: 59 };
+  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7270 = { _0: "hour", _1: 0, _2: 23 };
+  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7271 = { _0: "day_of_month", _1: 1, _2: 28 };
+  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7272 = { _0: "month", _1: 1, _2: 12 };
+  var _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7273 = { _0: "day_of_week", _1: 0, _2: 6 };
+  var _M0MPC16string10StringView4findN6constrS1190 = 0;
+  var _M0FP26incluk8cronexpr28parse__systemd__on__calendarN6recordS6455 = new _M0TPC16string10StringView("ONCALENDAR=", 0, 11);
+  var _M0FP26incluk8cronexpr28parse__systemd__on__calendarN6recordS6456 = new _M0TPC16string10StringView(":", 0, 1);
+  var _M0FP26incluk8cronexpr28parse__systemd__on__calendarN6recordS6457 = new _M0TPC16string10StringView("-", 0, 1);
+  var _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS7313 = 6;
+  var _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS7314 = 5;
+  var _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS7315 = 4;
+  var _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS7316 = 3;
+  var _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS7317 = 2;
+  var _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS7318 = 1;
+  var _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS7319 = 0;
+  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7454 = new _M0TPC16string10StringView("CRON(", 0, 5);
+  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7455 = new _M0TPC16string10StringView("RRULE:", 0, 6);
+  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7456 = new _M0TPC16string10StringView("FREQ=", 0, 5);
+  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7457 = new _M0TPC16string10StringView("ONCALENDAR=", 0, 11);
+  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7458 = new _M0TPC16string10StringView("*-", 0, 2);
+  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7459 = new _M0TPC16string10StringView("..", 0, 2);
+  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7460 = new _M0TPC16string10StringView("@", 0, 1);
+  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7461 = new _M0TPC16string10StringView("H/", 0, 2);
+  var _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7462 = new _M0TPC16string10StringView("H(", 0, 2);
+  var _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6976 = "@yearly";
+  var _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6977 = "@monthly";
+  var _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6978 = "@weekly";
+  var _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6979 = "@daily";
+  var _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6980 = "@hourly";
+  var _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6981 = "@end_of_month";
+  var _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6982 = "@business_hours";
+  var _M0FP26incluk8cronexpr24is__impossible__scheduleN5probeS6973 = new _M0TP26incluk8cronexpr8DateTime(2024, 1, 1, 0, 0, 0);
+  var _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6986 = new _M0TP26incluk8cronexpr14LintDiagnostic("E001", 2, "schedule never fires (e.g. impossible calendar date like Feb 30 or Apr 31)", "verify day-of-month and month fields or use 'L' for end of month");
+  var _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6987 = new _M0TP26incluk8cronexpr14LintDiagnostic("W002", 1, "both day-of-month and day-of-week are restricted; standard cron triggers when EITHER matches (OR semantics)", "set one of day-of-month or day-of-week to '*' or '?' unless union behavior is intended");
+  var _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6988 = new _M0TP26incluk8cronexpr14LintDiagnostic("W003", 1, "schedule only triggers on February 29 (leap years, once every 4 years)", "use 'L' in day-of-month if you intended the last day of February every year");
+  var _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6989 = new _M0TPC16string10StringView("@", 0, 1);
+  var _M0MP26incluk8cronexpr8FieldAst15fold__constantsN5tupleS7533 = { _0: 0, _1: 0 };
+  var _M0FP26incluk8cronexpr22locate__error__columnsN5tupleS7049 = { _0: 1, _1: 1 };
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5888 = new _M0TP26incluk8cronexpr8TimeZone(540);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5889 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5888);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5890 = new _M0TP26incluk8cronexpr8TimeZone(480);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5891 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5890);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5892 = new _M0TP26incluk8cronexpr8TimeZone(0);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5893 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5892);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5894 = new _M0TP26incluk8cronexpr8TimeZone(330);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5895 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5894);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5896 = new _M0TP26incluk8cronexpr8TimeZone(60);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5897 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5896);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5898 = new _M0TP26incluk8cronexpr8TimeZone(120);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5899 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5898);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5900 = new _M0TP26incluk8cronexpr8TimeZone(-300);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5901 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5900);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5902 = new _M0TP26incluk8cronexpr8TimeZone(-240);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5903 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5902);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5904 = new _M0TP26incluk8cronexpr8TimeZone(-480);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5905 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5904);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6recordS5906 = new _M0TP26incluk8cronexpr8TimeZone(-420);
+  var _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5907 = new _M0DTPB6ResultGRP26incluk8cronexpr8TimeZoneRP26incluk8cronexpr9CronErrorE2Ok(_M0MP26incluk8cronexpr8TimeZone5parseN6recordS5906);
+  var _M0MP26incluk8cronexpr4Date9add__daysN6constrS8142 = new _M0DTP26incluk8cronexpr9CronError15InvalidDateTime("date shifted before 1970-01-01");
+  var _M0MP26incluk8cronexpr4Date9add__daysN6constrS8143 = new _M0DTPB6ResultGRP26incluk8cronexpr4DateRP26incluk8cronexpr9CronErrorE3Err(_M0MP26incluk8cronexpr4Date9add__daysN6constrS8142);
+  var _M0MP26incluk8cronexpr4Date9add__daysN6constrS8144 = new _M0DTP26incluk8cronexpr9CronError15InvalidDateTime("date shifted beyond year 2999");
+  var _M0MP26incluk8cronexpr4Date9add__daysN6constrS8145 = new _M0DTPB6ResultGRP26incluk8cronexpr4DateRP26incluk8cronexpr9CronErrorE3Err(_M0MP26incluk8cronexpr4Date9add__daysN6constrS8144);
+  var _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8269 = new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(12);
+  var _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8270 = new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(4);
+  var _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8271 = new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(1);
+  var _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8272 = new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(0);
+  var _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8273 = new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(2);
+  var _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8274 = new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(3);
+  var _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8275 = new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(5);
+  var _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8276 = new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(6);
+  var _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8277 = new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(7);
+  var _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8278 = new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(8);
+  var _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8279 = new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(9);
+  var _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8280 = new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(10);
+  var _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8281 = new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(11);
+  var _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8282 = new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE2Ok(13);
+  var _M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS8213 = new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue("rrule", "cannot map combined DOM+DOW OR semantics directly to a single RRULE");
+  var _M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS8214 = new _M0DTPB6ResultGsRP26incluk8cronexpr9CronErrorE3Err(_M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS8213);
+  var _M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS8215 = new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue("rrule", "nearest-weekday/LW modifier has no direct single-RRULE equivalent");
+  var _M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS8216 = new _M0DTPB6ResultGsRP26incluk8cronexpr9CronErrorE3Err(_M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS8215);
+  var _M0MP26incluk8cronexpr8CronExpr25to__systemd__on__calendarN6constrS6529 = new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue("systemd", "Quartz modifiers (L/W/#) cannot be directly mapped to systemd OnCalendar");
+  var _M0MP26incluk8cronexpr8CronExpr25to__systemd__on__calendarN6constrS6530 = new _M0DTPB6ResultGsRP26incluk8cronexpr9CronErrorE3Err(_M0MP26incluk8cronexpr8CronExpr25to__systemd__on__calendarN6constrS6529);
+  var _M0FP26incluk8cronexpr35lint__crontab__with__carets_2einnerN6recordS8458 = new _M0TPC16string10StringView("#", 0, 1);
+  var _M0FP26incluk8cronexpr35lint__crontab__with__carets_2einnerN6recordS8459 = new _M0TPC16string10StringView("@", 0, 1);
+  var _M0FP26incluk8cronexpr14parse__crontabN6recordS8508 = new _M0TPC16string10StringView("#", 0, 1);
+  var _M0FP26incluk8cronexpr14parse__crontabN6recordS8509 = new _M0TPC16string10StringView("@", 0, 1);
+  var _M0FP26incluk8cronexpr20audit__crontab__jsonN6recordS8604 = new _M0TPC16string10StringView(", ", 0, 2);
   var _M0FPB4seed = _M0FPB12random__seed();
-  var _M0MPC18argparse9OptionArg17OptionArg_2einnerN6recordS5211 = new _M0TPC16string10StringView("", 0, 0);
-  var _M0MPC18argparse7FlagArg15FlagArg_2einnerN6recordS5159 = new _M0TPC16string10StringView("", 0, 0);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7932 = new _M0TPC16string10StringView("cronexpr", 0, 8);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7933 = new _M0TPC16string10StringView("parse", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7934 = new _M0TPC16string10StringView("caret", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7935 = new _M0TPC16string10StringView("caret", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7936 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7935;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7937 = new _M0TPC16string10StringView("Render compiler-style source-span caret diagnostics on error", 0, 60);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7938 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7937;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7939 = new _M0TPC16string10StringView("expr", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7940 = new _M0TPC16string10StringView("5/6/7-field Cron or @macro", 0, 26);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7941 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7940;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7942 = new _M0TPC16string10StringView("Parse, normalize, and describe a Cron expression in ZH/EN", 0, 57);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7943 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7942;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7944 = new _M0TPC16string10StringView("auto", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7945 = new _M0TPC16string10StringView("seed", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7946 = new _M0TPC16string10StringView("seed", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7947 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7946;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7948 = new _M0TPC16string10StringView("Seed key for Jenkins H-hashed expressions", 0, 41);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7949 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7948;
-  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS7950 = ["default"];
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7951 = new _M0TPC16string10StringView("input", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7952 = new _M0TPC16string10StringView("Schedule string", 0, 15);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7953 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7952;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7954 = new _M0TPC16string10StringView("Auto-detect dialect (POSIX/Quartz/AWS/RRULE/systemd/Jenkins H/Natural)", 0, 70);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7955 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7954;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7956 = new _M0TPC16string10StringView("next", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7957 = new _M0TPC16string10StringView("tz", 0, 2);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7958 = new _M0TPC16string10StringView("tz", 0, 2);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7959 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7958;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7960 = new _M0TPC16string10StringView("Optional timezone (e.g. +08:00, UTC, EST) for zoned output", 0, 58);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7961 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7960;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7962 = new _M0TPC16string10StringView("holiday", 0, 7);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7963 = new _M0TPC16string10StringView("holiday", 0, 7);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7964 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7963;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7965 = new _M0TPC16string10StringView("Optional holiday calendar filter (cn | us | us_federal | weekends)", 0, 66);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7966 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7965;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7967 = new _M0TPC16string10StringView("expr", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7968 = new _M0TPC16string10StringView("Cron expression", 0, 15);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7969 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7968;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7970 = new _M0TPC16string10StringView("iso_dt", 0, 6);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7971 = new _M0TPC16string10StringView("Base ISO-8601 timestamp", 0, 23);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7972 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7971;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7973 = new _M0TPC16string10StringView("count", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7974 = new _M0TPC16string10StringView("Number of triggers to compute", 0, 29);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7975 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7974;
-  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS7976 = ["3"];
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7977 = new _M0TPC16string10StringView("Compute upcoming trigger timestamps strictly after an ISO-8601 datetime", 0, 71);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7978 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7977;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7979 = new _M0TPC16string10StringView("prev", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7980 = new _M0TPC16string10StringView("expr", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7981 = new _M0TPC16string10StringView("Cron expression", 0, 15);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7982 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7981;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7983 = new _M0TPC16string10StringView("iso_dt", 0, 6);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7984 = new _M0TPC16string10StringView("Base ISO-8601 timestamp", 0, 23);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7985 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7984;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7986 = new _M0TPC16string10StringView("count", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7987 = new _M0TPC16string10StringView("Number of triggers to compute", 0, 29);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7988 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7987;
-  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS7989 = ["3"];
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7990 = new _M0TPC16string10StringView("Compute previous trigger timestamps strictly before an ISO-8601 datetime", 0, 72);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7991 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7990;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7992 = new _M0TPC16string10StringView("lint", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7993 = new _M0TPC16string10StringView("strict", 0, 6);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7994 = 115;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7995 = new _M0TPC16string10StringView("strict", 0, 6);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7996 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7995;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7997 = new _M0TPC16string10StringView("Exit with status 1 if any Warning or Error diagnostic is found", 0, 62);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS7998 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS7997;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS7999 = new _M0TPC16string10StringView("expr", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8000 = new _M0TPC16string10StringView("Cron expression", 0, 15);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8001 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8000;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8002 = new _M0TPC16string10StringView("Run static linter, health score, and optional CI strict gate", 0, 60);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8003 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8002;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8004 = new _M0TPC16string10StringView("diff", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8005 = new _M0TPC16string10StringView("expr1", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8006 = new _M0TPC16string10StringView("Original Cron expression", 0, 24);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8007 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8006;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8008 = new _M0TPC16string10StringView("expr2", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8009 = new _M0TPC16string10StringView("Updated Cron expression", 0, 23);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8010 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8009;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8011 = new _M0TPC16string10StringView("Compare two Cron expressions semantically field by field", 0, 56);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8012 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8011;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8013 = new _M0TPC16string10StringView("natural", 0, 7);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8014 = new _M0TPC16string10StringView("phrase", 0, 6);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8015 = new _M0TPC16string10StringView("Natural phrase", 0, 14);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8016 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8015;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8017 = new _M0TPC16string10StringView("Convert English or Chinese natural-language schedule into Cron", 0, 62);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8018 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8017;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8019 = new _M0TPC16string10StringView("dialect", 0, 7);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8020 = new _M0TPC16string10StringView("target", 0, 6);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8021 = new _M0TPC16string10StringView("Target platform dialect", 0, 23);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8022 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8021;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8023 = new _M0TPC16string10StringView("expr", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8024 = new _M0TPC16string10StringView("Cron expression", 0, 15);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8025 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8024;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8026 = new _M0TPC16string10StringView("Convert Cron to github/posix/spring/quartz6/quartz7/aws/systemd", 0, 63);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8027 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8026;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8028 = new _M0TPC16string10StringView("export", 0, 6);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8029 = new _M0TPC16string10StringView("format", 0, 6);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8030 = 102;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8031 = new _M0TPC16string10StringView("format", 0, 6);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8032 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8031;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8033 = new _M0TPC16string10StringView("Output format: ics | k8s | rrule | systemd | aws", 0, 48);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8034 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8033;
-  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8035 = ["ics"];
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8036 = new _M0TPC16string10StringView("name", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8037 = new _M0TPC16string10StringView("name", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8038 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8037;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8039 = new _M0TPC16string10StringView("Job or calendar event name", 0, 26);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8040 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8039;
-  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8041 = ["scheduled-job"];
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8042 = new _M0TPC16string10StringView("image", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8043 = new _M0TPC16string10StringView("image", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8044 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8043;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8045 = new _M0TPC16string10StringView("Container image for Kubernetes CronJob export", 0, 45);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8046 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8045;
-  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8047 = ["alpine:3.20"];
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8048 = new _M0TPC16string10StringView("start", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8049 = new _M0TPC16string10StringView("start", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8050 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8049;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8051 = new _M0TPC16string10StringView("Start ISO-8601 timestamp for .ics event generation", 0, 50);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8052 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8051;
-  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8053 = ["2026-12-28T00:00:00"];
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8054 = new _M0TPC16string10StringView("count", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8055 = 110;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8056 = new _M0TPC16string10StringView("count", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8057 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8056;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8058 = new _M0TPC16string10StringView("Number of VEVENT occurrences for .ics export", 0, 44);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8059 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8058;
-  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8060 = ["5"];
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8061 = new _M0TPC16string10StringView("expr", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8062 = new _M0TPC16string10StringView("Cron expression", 0, 15);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8063 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8062;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8064 = new _M0TPC16string10StringView("Export schedule to .ics iCalendar, Kubernetes CronJob YAML, or RRULE (pipeable to file)", 0, 87);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8065 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8064;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8066 = new _M0TPC16string10StringView("explain", 0, 7);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8067 = new _M0TPC16string10StringView("expr", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8068 = new _M0TPC16string10StringView("Cron expression", 0, 15);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8069 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8068;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8070 = new _M0TPC16string10StringView("Show field-by-field structural diagnostic table", 0, 47);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8071 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8070;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8072 = new _M0TPC16string10StringView("calendar", 0, 8);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8073 = new _M0TPC16string10StringView("expr", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8074 = new _M0TPC16string10StringView("Cron expression", 0, 15);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8075 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8074;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8076 = new _M0TPC16string10StringView("year", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8077 = new _M0TPC16string10StringView("4-digit year", 0, 12);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8078 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8077;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8079 = new _M0TPC16string10StringView("month", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8080 = new _M0TPC16string10StringView("Month 1..12", 0, 11);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8081 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8080;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8082 = new _M0TPC16string10StringView("Render ASCII monthly trigger calendar grid", 0, 42);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8083 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8082;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8084 = new _M0TPC16string10StringView("heatmap", 0, 7);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8085 = new _M0TPC16string10StringView("expr", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8086 = new _M0TPC16string10StringView("Cron expression", 0, 15);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8087 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8086;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8088 = new _M0TPC16string10StringView("start_date", 0, 10);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8089 = new _M0TPC16string10StringView("YYYY-MM-DD start date", 0, 21);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8090 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8089;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8091 = new _M0TPC16string10StringView("Render 7x24 ASCII weekly execution intensity heatmap", 0, 52);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8092 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8091;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8093 = new _M0TPC16string10StringView("rrule", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8094 = new _M0TPC16string10StringView("expr", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8095 = new _M0TPC16string10StringView("Cron expression", 0, 15);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8096 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8095;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8097 = new _M0TPC16string10StringView("Convert Cron expression to RFC 5545 RRULE", 0, 41);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8098 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8097;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8099 = new _M0TPC16string10StringView("json", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8100 = new _M0TPC16string10StringView("expr", 0, 4);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8101 = new _M0TPC16string10StringView("Cron expression", 0, 15);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8102 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8101;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8103 = new _M0TPC16string10StringView("Export structured JSON inspection summary", 0, 41);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8104 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8103;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8105 = new _M0TPC16string10StringView("cronexpr CLI — Zero-dependency MoonBit Cron, Calendar & Multi-Dialect Engine", 0, 76);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8106 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8105;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8107 = new _M0TPC16string10StringView("0.1.1", 0, 5);
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8108 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8107;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8109 = true;
-  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8110 = true;
-  var _M0FPC18argparse19subcommand__entriesN5tupleS4440 = { _0: "help", _1: "Print help for the subcommand(s)." };
-  var _M0FPC18argparse17positional__usageN6recordS4473 = new _M0TPC16string10StringView(" ", 0, 1);
-  var _M0FPC18argparse23required__option__usageN6recordS4509 = new _M0TPC16string10StringView(" ", 0, 1);
-  var _M0FPC18argparse11usage__tailN6recordS4525 = new _M0TPC16string10StringView(" ", 0, 1);
-  var _M0FPC18argparse12arg__displayN6recordS4285 = new _M0TPC16string10StringView(", ", 0, 2);
-  var _M0FPC18argparse8arg__docN6recordS4335 = new _M0TPC16string10StringView(", ", 0, 2);
-  var _M0FPC18argparse8arg__docN6recordS4336 = new _M0TPC16string10StringView(" ", 0, 1);
-  var _M0FPC18argparse8arg__docN6recordS4337 = new _M0TPC16string10StringView(" ", 0, 1);
-  var _M0FPC18argparse12group__labelN6recordS4280 = new _M0TPC16string10StringView(" ", 0, 1);
-  var _M0FPC18argparse14group__membersN6recordS4315 = new _M0TPC16string10StringView(", ", 0, 2);
-  var _M0FPC18argparse23render__section_2einnerN6recordS4433 = new _M0TPC16string10StringView("\n", 0, 1);
-  var _M0FPC18argparse21resolve__help__targetN6recordS4042 = new _M0TPC16string10StringView("-", 0, 1);
-  var _M0FPC18argparse29should__parse__as__positionalN6recordS3956 = new _M0TPC16string10StringView("-", 0, 1);
-  var _M0FPC28internal7strconv20parse__int64_2einnerN6recordS2964 = new _M0TPC16string10StringView("", 0, 0);
-  var _M0FPC18argparse27should__stop__option__valueN6recordS3379 = new _M0TPC16string10StringView("-", 0, 1);
-  var _M0MPC18argparse13ArgParseError26arg__parse__error__messageN6recordS4607 = new _M0TPC16string10StringView("-", 0, 1);
-  var _M0FPC18argparse18group__usage__exprN6recordS4583 = new _M0TPC16string10StringView("|", 0, 1);
-  var _M0FPC18argparse20parse__command__implN6recordS4778 = new _M0TPC16string10StringView("=", 0, 1);
-  var _M0FPC18argparse20parse__command__implN6recordS4779 = new _M0TPC16string10StringView("help", 0, 4);
-  var _M0FPC18argparse20parse__command__implN6recordS4780 = new _M0TPC16string10StringView("version", 0, 7);
-  var _M0FPC18argparse20parse__command__implN6recordS4781 = new _M0TPC16string10StringView("", 0, 0);
-  var _M0FPC18argparse20parse__command__implN6recordS4782 = new _M0TPC16string10StringView("", 0, 0);
-  var _M0FPC18argparse20parse__command__implN6recordS4783 = new _M0TPC16string10StringView("=", 0, 1);
-  var _M0FPC18argparse31trim__single__trailing__newlineN6recordS3262 = new _M0TPC16string10StringView("\n", 0, 1);
-  var _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS8175 = { _0: 1, _1: "usage: parse <expr>" };
-  var _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS8176 = { _0: 1, _1: "usage: auto <input>" };
-  var _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS8177 = { _0: 1, _1: "usage: lint <expr>" };
-  var _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS8178 = { _0: 1, _1: "error: invalid year or month" };
+  var _M0MPC18argparse9OptionArg17OptionArg_2einnerN6recordS5531 = new _M0TPC16string10StringView("", 0, 0);
+  var _M0MPC18argparse7FlagArg15FlagArg_2einnerN6recordS5479 = new _M0TPC16string10StringView("", 0, 0);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8821 = new _M0TPC16string10StringView("cronexpr", 0, 8);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8822 = new _M0TPC16string10StringView("parse", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8823 = new _M0TPC16string10StringView("caret", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8824 = new _M0TPC16string10StringView("caret", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8825 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8824;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8826 = new _M0TPC16string10StringView("Render compiler-style source-span caret diagnostics on error", 0, 60);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8827 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8826;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8828 = new _M0TPC16string10StringView("expr", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8829 = new _M0TPC16string10StringView("5/6/7-field Cron or @macro", 0, 26);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8830 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8829;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8831 = new _M0TPC16string10StringView("Parse, normalize, and describe a Cron expression in ZH/EN", 0, 57);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8832 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8831;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8833 = new _M0TPC16string10StringView("auto", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8834 = new _M0TPC16string10StringView("seed", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8835 = new _M0TPC16string10StringView("seed", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8836 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8835;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8837 = new _M0TPC16string10StringView("Seed key for Jenkins H-hashed expressions", 0, 41);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8838 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8837;
+  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8839 = ["default"];
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8840 = new _M0TPC16string10StringView("input", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8841 = new _M0TPC16string10StringView("Schedule string", 0, 15);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8842 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8841;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8843 = new _M0TPC16string10StringView("Auto-detect dialect (POSIX/Quartz/AWS/RRULE/systemd/Jenkins H/Natural)", 0, 70);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8844 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8843;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8845 = new _M0TPC16string10StringView("next", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8846 = new _M0TPC16string10StringView("tz", 0, 2);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8847 = new _M0TPC16string10StringView("tz", 0, 2);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8848 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8847;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8849 = new _M0TPC16string10StringView("Optional timezone (e.g. +08:00, UTC, EST) for zoned output", 0, 58);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8850 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8849;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8851 = new _M0TPC16string10StringView("holiday", 0, 7);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8852 = new _M0TPC16string10StringView("holiday", 0, 7);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8853 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8852;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8854 = new _M0TPC16string10StringView("Optional holiday calendar filter (cn | us | us_federal | weekends)", 0, 66);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8855 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8854;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8856 = new _M0TPC16string10StringView("expr", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8857 = new _M0TPC16string10StringView("Cron expression", 0, 15);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8858 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8857;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8859 = new _M0TPC16string10StringView("iso_dt", 0, 6);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8860 = new _M0TPC16string10StringView("Base ISO-8601 timestamp", 0, 23);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8861 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8860;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8862 = new _M0TPC16string10StringView("count", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8863 = new _M0TPC16string10StringView("Number of triggers to compute", 0, 29);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8864 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8863;
+  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8865 = ["3"];
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8866 = new _M0TPC16string10StringView("Compute upcoming trigger timestamps strictly after an ISO-8601 datetime", 0, 71);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8867 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8866;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8868 = new _M0TPC16string10StringView("prev", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8869 = new _M0TPC16string10StringView("expr", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8870 = new _M0TPC16string10StringView("Cron expression", 0, 15);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8871 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8870;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8872 = new _M0TPC16string10StringView("iso_dt", 0, 6);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8873 = new _M0TPC16string10StringView("Base ISO-8601 timestamp", 0, 23);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8874 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8873;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8875 = new _M0TPC16string10StringView("count", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8876 = new _M0TPC16string10StringView("Number of triggers to compute", 0, 29);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8877 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8876;
+  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8878 = ["3"];
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8879 = new _M0TPC16string10StringView("Compute previous trigger timestamps strictly before an ISO-8601 datetime", 0, 72);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8880 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8879;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8881 = new _M0TPC16string10StringView("lint", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8882 = new _M0TPC16string10StringView("strict", 0, 6);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8883 = 115;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8884 = new _M0TPC16string10StringView("strict", 0, 6);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8885 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8884;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8886 = new _M0TPC16string10StringView("Exit with status 1 if any Warning or Error diagnostic is found", 0, 62);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8887 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8886;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8888 = new _M0TPC16string10StringView("expr", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8889 = new _M0TPC16string10StringView("Cron expression", 0, 15);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8890 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8889;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8891 = new _M0TPC16string10StringView("Run static linter, health score, and optional CI strict gate", 0, 60);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8892 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8891;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8893 = new _M0TPC16string10StringView("diff", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8894 = new _M0TPC16string10StringView("expr1", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8895 = new _M0TPC16string10StringView("Original Cron expression", 0, 24);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8896 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8895;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8897 = new _M0TPC16string10StringView("expr2", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8898 = new _M0TPC16string10StringView("Updated Cron expression", 0, 23);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8899 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8898;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8900 = new _M0TPC16string10StringView("Compare two Cron expressions semantically field by field", 0, 56);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8901 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8900;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8902 = new _M0TPC16string10StringView("natural", 0, 7);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8903 = new _M0TPC16string10StringView("phrase", 0, 6);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8904 = new _M0TPC16string10StringView("Natural phrase", 0, 14);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8905 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8904;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8906 = new _M0TPC16string10StringView("Convert English or Chinese natural-language schedule into Cron", 0, 62);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8907 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8906;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8908 = new _M0TPC16string10StringView("dialect", 0, 7);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8909 = new _M0TPC16string10StringView("target", 0, 6);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8910 = new _M0TPC16string10StringView("Target platform dialect", 0, 23);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8911 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8910;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8912 = new _M0TPC16string10StringView("expr", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8913 = new _M0TPC16string10StringView("Cron expression", 0, 15);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8914 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8913;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8915 = new _M0TPC16string10StringView("Convert Cron to github/posix/spring/quartz6/quartz7/aws/systemd", 0, 63);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8916 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8915;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8917 = new _M0TPC16string10StringView("export", 0, 6);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8918 = new _M0TPC16string10StringView("format", 0, 6);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8919 = 102;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8920 = new _M0TPC16string10StringView("format", 0, 6);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8921 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8920;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8922 = new _M0TPC16string10StringView("Output format: ics | k8s | rrule | systemd | aws", 0, 48);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8923 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8922;
+  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8924 = ["ics"];
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8925 = new _M0TPC16string10StringView("name", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8926 = new _M0TPC16string10StringView("name", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8927 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8926;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8928 = new _M0TPC16string10StringView("Job or calendar event name", 0, 26);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8929 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8928;
+  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8930 = ["scheduled-job"];
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8931 = new _M0TPC16string10StringView("image", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8932 = new _M0TPC16string10StringView("image", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8933 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8932;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8934 = new _M0TPC16string10StringView("Container image for Kubernetes CronJob export", 0, 45);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8935 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8934;
+  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8936 = ["alpine:3.20"];
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8937 = new _M0TPC16string10StringView("start", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8938 = new _M0TPC16string10StringView("start", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8939 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8938;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8940 = new _M0TPC16string10StringView("Start ISO-8601 timestamp for .ics event generation", 0, 50);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8941 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8940;
+  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8942 = ["2026-12-28T00:00:00"];
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8943 = new _M0TPC16string10StringView("count", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8944 = 110;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8945 = new _M0TPC16string10StringView("count", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8946 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8945;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8947 = new _M0TPC16string10StringView("Number of VEVENT occurrences for .ics export", 0, 44);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8948 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8947;
+  var _M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8949 = ["5"];
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8950 = new _M0TPC16string10StringView("expr", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8951 = new _M0TPC16string10StringView("Cron expression", 0, 15);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8952 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8951;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8953 = new _M0TPC16string10StringView("Export schedule to .ics iCalendar, Kubernetes CronJob YAML, or RRULE (pipeable to file)", 0, 87);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8954 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8953;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8955 = new _M0TPC16string10StringView("ast", 0, 3);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8956 = new _M0TPC16string10StringView("expr", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8957 = new _M0TPC16string10StringView("Cron expression", 0, 15);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8958 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8957;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8959 = new _M0TPC16string10StringView("Dump formal CronAst S-expression and constant-folded AST", 0, 56);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8960 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8959;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8961 = new _M0TPC16string10StringView("explain", 0, 7);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8962 = new _M0TPC16string10StringView("expr", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8963 = new _M0TPC16string10StringView("Cron expression", 0, 15);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8964 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8963;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8965 = new _M0TPC16string10StringView("Show field-by-field structural diagnostic table", 0, 47);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8966 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8965;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8967 = new _M0TPC16string10StringView("calendar", 0, 8);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8968 = new _M0TPC16string10StringView("expr", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8969 = new _M0TPC16string10StringView("Cron expression", 0, 15);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8970 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8969;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8971 = new _M0TPC16string10StringView("year", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8972 = new _M0TPC16string10StringView("4-digit year", 0, 12);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8973 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8972;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8974 = new _M0TPC16string10StringView("month", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8975 = new _M0TPC16string10StringView("Month 1..12", 0, 11);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8976 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8975;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8977 = new _M0TPC16string10StringView("Render ASCII monthly trigger calendar grid", 0, 42);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8978 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8977;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8979 = new _M0TPC16string10StringView("heatmap", 0, 7);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8980 = new _M0TPC16string10StringView("expr", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8981 = new _M0TPC16string10StringView("Cron expression", 0, 15);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8982 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8981;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8983 = new _M0TPC16string10StringView("start_date", 0, 10);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8984 = new _M0TPC16string10StringView("YYYY-MM-DD start date", 0, 21);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8985 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8984;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8986 = new _M0TPC16string10StringView("Render 7x24 ASCII weekly execution intensity heatmap", 0, 52);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8987 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8986;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8988 = new _M0TPC16string10StringView("rrule", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8989 = new _M0TPC16string10StringView("expr", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8990 = new _M0TPC16string10StringView("Cron expression", 0, 15);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8991 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8990;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8992 = new _M0TPC16string10StringView("Convert Cron expression to RFC 5545 RRULE", 0, 41);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8993 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8992;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8994 = new _M0TPC16string10StringView("json", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8995 = new _M0TPC16string10StringView("expr", 0, 4);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8996 = new _M0TPC16string10StringView("Cron expression", 0, 15);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8997 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8996;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS8998 = new _M0TPC16string10StringView("Export structured JSON inspection summary", 0, 41);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS8999 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS8998;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS9000 = new _M0TPC16string10StringView("cronexpr CLI — Zero-dependency MoonBit Cron, Calendar & Multi-Dialect Engine", 0, 76);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS9001 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS9000;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6recordS9002 = new _M0TPC16string10StringView("0.2.0", 0, 5);
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS9003 = _M0FP26incluk8cronexpr19build__cli__commandN6recordS9002;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS9004 = true;
+  var _M0FP26incluk8cronexpr19build__cli__commandN6constrS9005 = true;
+  var _M0FPC18argparse19subcommand__entriesN5tupleS4760 = { _0: "help", _1: "Print help for the subcommand(s)." };
+  var _M0FPC18argparse17positional__usageN6recordS4793 = new _M0TPC16string10StringView(" ", 0, 1);
+  var _M0FPC18argparse23required__option__usageN6recordS4829 = new _M0TPC16string10StringView(" ", 0, 1);
+  var _M0FPC18argparse11usage__tailN6recordS4845 = new _M0TPC16string10StringView(" ", 0, 1);
+  var _M0FPC18argparse12arg__displayN6recordS4605 = new _M0TPC16string10StringView(", ", 0, 2);
+  var _M0FPC18argparse8arg__docN6recordS4655 = new _M0TPC16string10StringView(", ", 0, 2);
+  var _M0FPC18argparse8arg__docN6recordS4656 = new _M0TPC16string10StringView(" ", 0, 1);
+  var _M0FPC18argparse8arg__docN6recordS4657 = new _M0TPC16string10StringView(" ", 0, 1);
+  var _M0FPC18argparse12group__labelN6recordS4600 = new _M0TPC16string10StringView(" ", 0, 1);
+  var _M0FPC18argparse14group__membersN6recordS4635 = new _M0TPC16string10StringView(", ", 0, 2);
+  var _M0FPC18argparse23render__section_2einnerN6recordS4753 = new _M0TPC16string10StringView("\n", 0, 1);
+  var _M0FPC18argparse21resolve__help__targetN6recordS4362 = new _M0TPC16string10StringView("-", 0, 1);
+  var _M0FPC18argparse29should__parse__as__positionalN6recordS4276 = new _M0TPC16string10StringView("-", 0, 1);
+  var _M0FPC28internal7strconv20parse__int64_2einnerN6recordS3284 = new _M0TPC16string10StringView("", 0, 0);
+  var _M0FPC18argparse27should__stop__option__valueN6recordS3699 = new _M0TPC16string10StringView("-", 0, 1);
+  var _M0MPC18argparse13ArgParseError26arg__parse__error__messageN6recordS4927 = new _M0TPC16string10StringView("-", 0, 1);
+  var _M0FPC18argparse18group__usage__exprN6recordS4903 = new _M0TPC16string10StringView("|", 0, 1);
+  var _M0FPC18argparse20parse__command__implN6recordS5098 = new _M0TPC16string10StringView("=", 0, 1);
+  var _M0FPC18argparse20parse__command__implN6recordS5099 = new _M0TPC16string10StringView("help", 0, 4);
+  var _M0FPC18argparse20parse__command__implN6recordS5100 = new _M0TPC16string10StringView("version", 0, 7);
+  var _M0FPC18argparse20parse__command__implN6recordS5101 = new _M0TPC16string10StringView("", 0, 0);
+  var _M0FPC18argparse20parse__command__implN6recordS5102 = new _M0TPC16string10StringView("", 0, 0);
+  var _M0FPC18argparse20parse__command__implN6recordS5103 = new _M0TPC16string10StringView("=", 0, 1);
+  var _M0FPC18argparse31trim__single__trailing__newlineN6recordS3582 = new _M0TPC16string10StringView("\n", 0, 1);
+  var _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS9066 = { _0: 1, _1: "usage: parse <expr>" };
+  var _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS9067 = { _0: 1, _1: "usage: auto <input>" };
+  var _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS9068 = { _0: 1, _1: "usage: lint <expr>" };
+  var _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS9069 = { _0: 1, _1: "error: invalid year or month" };
   function _M0MPC16string10StringView12unsafe__view(self, start, end) {
     return new _M0TPC16string10StringView(self.str, self.start + start | 0, self.start + end | 0);
   }
@@ -2080,13 +2250,13 @@
     const result = _func();
     const _bind = self.size_hint;
     if (result === undefined) {
-      self.size_hint = _M0MPB4Iter4nextN6constrS850GRPC18argparse7CommandE;
+      self.size_hint = _M0MPB4Iter4nextN6constrS966GRPC18argparse7CommandE;
     } else {
       if (_bind === undefined) {
       } else {
         const _Some = _bind;
         const _n = _Some;
-        self.size_hint = _n > 0 ? _n - 1 | 0 : _M0MPB4Iter4nextN6constrS849GRPC18argparse7CommandE;
+        self.size_hint = _n > 0 ? _n - 1 | 0 : _M0MPB4Iter4nextN6constrS965GRPC18argparse7CommandE;
       }
     }
     return result;
@@ -2096,13 +2266,13 @@
     const result = _func();
     const _bind = self.size_hint;
     if (result === -1) {
-      self.size_hint = _M0MPB4Iter4nextN6constrS858GcE;
+      self.size_hint = _M0MPB4Iter4nextN6constrS974GcE;
     } else {
       if (_bind === undefined) {
       } else {
         const _Some = _bind;
         const _n = _Some;
-        self.size_hint = _n > 0 ? _n - 1 | 0 : _M0MPB4Iter4nextN6constrS857GcE;
+        self.size_hint = _n > 0 ? _n - 1 | 0 : _M0MPB4Iter4nextN6constrS973GcE;
       }
     }
     return result;
@@ -2120,7 +2290,7 @@
     } else {
       const _Some = size_hint;
       const _n = _Some;
-      size_hint$2 = _n > 0 ? _n : _M0MPB4Iter4IterN6constrS885GRPC18argparse7CommandE;
+      size_hint$2 = _n > 0 ? _n : _M0MPB4Iter4IterN6constrS1001GRPC18argparse7CommandE;
     }
     return new _M0TPB4IterGRPC18argparse7CommandE(f, size_hint$2);
   }
@@ -2131,7 +2301,7 @@
     } else {
       const _Some = size_hint;
       const _n = _Some;
-      size_hint$2 = _n > 0 ? _n : _M0MPB4Iter4IterN6constrS891GcE;
+      size_hint$2 = _n > 0 ? _n : _M0MPB4Iter4IterN6constrS1007GcE;
     }
     return new _M0TPB4IterGcE(f, size_hint$2);
   }
@@ -2449,7 +2619,7 @@
     const pattern_len = str.end - str.start | 0;
     switch (pattern_len) {
       case 0: {
-        return _M0MPC16string10StringView4findN6constrS1074;
+        return _M0MPC16string10StringView4findN6constrS1190;
       }
       case 1: {
         return _M0MPC16string10StringView16find__code__unit(self, str.str.charCodeAt(str.start));
@@ -2839,6 +3009,15 @@
   function _M0MPC15array5Array4iterGRPC18argparse7CommandE(self) {
     return _M0MPC15array9ArrayView4iterGRPC18argparse7CommandE(new _M0TPB9ArrayViewGRPC18argparse7CommandE(self.buf, 0, self.len));
   }
+  function _M0MPB6Result10unwrap__orGRP26incluk8cronexpr8DateTimeRP26incluk8cronexpr9CronErrorE(self, default$$) {
+    if (self.$tag === 1) {
+      const _Ok = self;
+      const _value = _Ok._0;
+      return _value;
+    } else {
+      return default$$;
+    }
+  }
   function _M0MPC15array5Array20unsafe__make__uninitGRP26incluk8cronexpr13ZonedDateTimeE(len) {
     return new _M0TPB5ArrayGRP26incluk8cronexpr13ZonedDateTimeE(new Array(len), len);
   }
@@ -2879,6 +3058,15 @@
     }
   }
   function _M0MPC16option6Option3mapGssE(self, f) {
+    if (self === undefined) {
+      return undefined;
+    } else {
+      const _Some = self;
+      const _t = _Some;
+      return f(_t);
+    }
+  }
+  function _M0MPC16option6Option3mapGRP26incluk8cronexpr8FieldAstRP26incluk8cronexpr8FieldAstE(self, f) {
     if (self === undefined) {
       return undefined;
     } else {
@@ -4896,19 +5084,19 @@
     const result = _M0MPB18UninitializedArray23unsafe__make__and__blitGyE(arr.buf, len, arr.start, 0, len);
     return result;
   }
-  function _M0MPC15array12MutArrayView4swapGRP26incluk8cronexpr14ScheduledEventE(arr, i, j) {
+  function _M0MPC15array12MutArrayView4swapGUiiEE(arr, i, j) {
     const temp = arr.buf[arr.start + i | 0];
     arr.buf[arr.start + i | 0] = arr.buf[arr.start + j | 0];
     arr.buf[arr.start + j | 0] = temp;
   }
-  function _M0MPC15array12MutArrayView5sliceGRP26incluk8cronexpr14ScheduledEventE(arr, start, end) {
+  function _M0MPC15array12MutArrayView5sliceGUiiEE(arr, start, end) {
     const _bind = arr.end - arr.start | 0;
     if (start < 0 || (start > end || end > _bind)) {
       $panic();
     }
-    return new _M0TPB12MutArrayViewGRP26incluk8cronexpr14ScheduledEventE(arr.buf, start + arr.start | 0, end + arr.start | 0);
+    return new _M0TPB12MutArrayViewGUiiEE(arr.buf, start + arr.start | 0, end + arr.start | 0);
   }
-  function _M0MPC15array12MutArrayView14rev__in__placeGRP26incluk8cronexpr14ScheduledEventE(arr) {
+  function _M0MPC15array12MutArrayView14rev__in__placeGUiiEE(arr) {
     const len = arr.end - arr.start | 0;
     const mid_len = len / 2 | 0;
     let _tmp = 0;
@@ -4941,7 +5129,7 @@
       }
     }
   }
-  function _M0FPB23fixed__bubble__sort__byGRP26incluk8cronexpr14ScheduledEventE(arr, cmp) {
+  function _M0FPB23fixed__bubble__sort__byGUiiEE(arr, cmp) {
     const _bind = arr.end - arr.start | 0;
     let _tmp = 1;
     while (true) {
@@ -4951,7 +5139,7 @@
         while (true) {
           const j = _tmp$2;
           if (j > 0 && cmp(arr.buf[arr.start + (j - 1 | 0) | 0], arr.buf[arr.start + j | 0]) > 0) {
-            _M0MPC15array12MutArrayView4swapGRP26incluk8cronexpr14ScheduledEventE(arr, j, j - 1 | 0);
+            _M0MPC15array12MutArrayView4swapGUiiEE(arr, j, j - 1 | 0);
             _tmp$2 = j - 1 | 0;
             continue;
           } else {
@@ -4965,21 +5153,21 @@
       }
     }
   }
-  function _M0FPB24fixed__choose__pivot__byN7sort__2S2495GRP26incluk8cronexpr14ScheduledEventE(arr, cmp, swaps, a, b) {
+  function _M0FPB24fixed__choose__pivot__byN7sort__2S2699GUiiEE(arr, cmp, swaps, a, b) {
     if (cmp(arr.buf[arr.start + a | 0], arr.buf[arr.start + b | 0]) > 0) {
-      _M0MPC15array12MutArrayView4swapGRP26incluk8cronexpr14ScheduledEventE(arr, a, b);
+      _M0MPC15array12MutArrayView4swapGUiiEE(arr, a, b);
       swaps.val = swaps.val + 1 | 0;
       return;
     } else {
       return;
     }
   }
-  function _M0FPB24fixed__choose__pivot__byN7sort__3S2496GRP26incluk8cronexpr14ScheduledEventE(arr, cmp, swaps, a, b, c) {
-    _M0FPB24fixed__choose__pivot__byN7sort__2S2495GRP26incluk8cronexpr14ScheduledEventE(arr, cmp, swaps, a, b);
-    _M0FPB24fixed__choose__pivot__byN7sort__2S2495GRP26incluk8cronexpr14ScheduledEventE(arr, cmp, swaps, b, c);
-    _M0FPB24fixed__choose__pivot__byN7sort__2S2495GRP26incluk8cronexpr14ScheduledEventE(arr, cmp, swaps, a, b);
+  function _M0FPB24fixed__choose__pivot__byN7sort__3S2700GUiiEE(arr, cmp, swaps, a, b, c) {
+    _M0FPB24fixed__choose__pivot__byN7sort__2S2699GUiiEE(arr, cmp, swaps, a, b);
+    _M0FPB24fixed__choose__pivot__byN7sort__2S2699GUiiEE(arr, cmp, swaps, b, c);
+    _M0FPB24fixed__choose__pivot__byN7sort__2S2699GUiiEE(arr, cmp, swaps, a, b);
   }
-  function _M0FPB24fixed__choose__pivot__byGRP26incluk8cronexpr14ScheduledEventE(arr, cmp) {
+  function _M0FPB24fixed__choose__pivot__byGUiiEE(arr, cmp) {
     const len = arr.end - arr.start | 0;
     const swaps = new _M0TPB8MutLocalGiE(0);
     const b = Math.imul(len / 4 | 0, 2) | 0;
@@ -4987,20 +5175,20 @@
       const a = Math.imul(len / 4 | 0, 1) | 0;
       const c = Math.imul(len / 4 | 0, 3) | 0;
       if (len > 50) {
-        _M0FPB24fixed__choose__pivot__byN7sort__3S2496GRP26incluk8cronexpr14ScheduledEventE(arr, cmp, swaps, a - 1 | 0, a, a + 1 | 0);
-        _M0FPB24fixed__choose__pivot__byN7sort__3S2496GRP26incluk8cronexpr14ScheduledEventE(arr, cmp, swaps, b - 1 | 0, b, b + 1 | 0);
-        _M0FPB24fixed__choose__pivot__byN7sort__3S2496GRP26incluk8cronexpr14ScheduledEventE(arr, cmp, swaps, c - 1 | 0, c, c + 1 | 0);
+        _M0FPB24fixed__choose__pivot__byN7sort__3S2700GUiiEE(arr, cmp, swaps, a - 1 | 0, a, a + 1 | 0);
+        _M0FPB24fixed__choose__pivot__byN7sort__3S2700GUiiEE(arr, cmp, swaps, b - 1 | 0, b, b + 1 | 0);
+        _M0FPB24fixed__choose__pivot__byN7sort__3S2700GUiiEE(arr, cmp, swaps, c - 1 | 0, c, c + 1 | 0);
       }
-      _M0FPB24fixed__choose__pivot__byN7sort__3S2496GRP26incluk8cronexpr14ScheduledEventE(arr, cmp, swaps, a, b, c);
+      _M0FPB24fixed__choose__pivot__byN7sort__3S2700GUiiEE(arr, cmp, swaps, a, b, c);
     }
     if (swaps.val === 12) {
-      _M0MPC15array12MutArrayView14rev__in__placeGRP26incluk8cronexpr14ScheduledEventE(arr);
+      _M0MPC15array12MutArrayView14rev__in__placeGUiiEE(arr);
       return { _0: (len - b | 0) - 1 | 0, _1: true };
     } else {
       return { _0: b, _1: swaps.val === 0 };
     }
   }
-  function _M0FPB21fixed__sift__down__byGRP26incluk8cronexpr14ScheduledEventE(arr, index, cmp) {
+  function _M0FPB21fixed__sift__down__byGUiiEE(arr, index, cmp) {
     const len = arr.end - arr.start | 0;
     const half = len / 2 | 0;
     let _tmp = index;
@@ -5013,7 +5201,7 @@
         if (cmp(arr.buf[arr.start + index$2 | 0], arr.buf[arr.start + child | 0]) >= 0) {
           return undefined;
         }
-        _M0MPC15array12MutArrayView4swapGRP26incluk8cronexpr14ScheduledEventE(arr, index$2, child);
+        _M0MPC15array12MutArrayView4swapGUiiEE(arr, index$2, child);
         _tmp = child;
         continue;
       } else {
@@ -5021,7 +5209,7 @@
       }
     }
   }
-  function _M0FPB21fixed__heap__sort__byGRP26incluk8cronexpr14ScheduledEventE(arr, cmp) {
+  function _M0FPB21fixed__heap__sort__byGUiiEE(arr, cmp) {
     const len = arr.end - arr.start | 0;
     const _bind = len / 2 | 0;
     let _tmp = _bind - 1 | 0;
@@ -5030,7 +5218,7 @@
       const i = _tmp;
       const _more = _tmp$2;
       if (_more) {
-        _M0FPB21fixed__sift__down__byGRP26incluk8cronexpr14ScheduledEventE(arr, i, cmp);
+        _M0FPB21fixed__sift__down__byGUiiEE(arr, i, cmp);
         _tmp = i - 1 | 0;
         _tmp$2 = i > 0;
         continue;
@@ -5044,8 +5232,8 @@
       const i = _tmp$3;
       const _more = _tmp$4;
       if (_more) {
-        _M0MPC15array12MutArrayView4swapGRP26incluk8cronexpr14ScheduledEventE(arr, 0, i);
-        _M0FPB21fixed__sift__down__byGRP26incluk8cronexpr14ScheduledEventE(_M0MPC15array12MutArrayView5sliceGRP26incluk8cronexpr14ScheduledEventE(arr, 0, i), 0, cmp);
+        _M0MPC15array12MutArrayView4swapGUiiEE(arr, 0, i);
+        _M0FPB21fixed__sift__down__byGUiiEE(_M0MPC15array12MutArrayView5sliceGUiiEE(arr, 0, i), 0, cmp);
         _tmp$3 = i - 1 | 0;
         _tmp$4 = i > 1;
         continue;
@@ -5054,8 +5242,8 @@
       }
     }
   }
-  function _M0FPB20fixed__partition__byGRP26incluk8cronexpr14ScheduledEventE(arr, cmp, pivot_index) {
-    _M0MPC15array12MutArrayView4swapGRP26incluk8cronexpr14ScheduledEventE(arr, pivot_index, (arr.end - arr.start | 0) - 1 | 0);
+  function _M0FPB20fixed__partition__byGUiiEE(arr, cmp, pivot_index) {
+    _M0MPC15array12MutArrayView4swapGUiiEE(arr, pivot_index, (arr.end - arr.start | 0) - 1 | 0);
     const pivot = arr.buf[arr.start + ((arr.end - arr.start | 0) - 1 | 0) | 0];
     const _bind = (arr.end - arr.start | 0) - 1 | 0;
     let _tmp = 0;
@@ -5068,7 +5256,7 @@
       if (j < _bind) {
         if (cmp(arr.buf[arr.start + j | 0], pivot) < 0) {
           if (i !== j) {
-            _M0MPC15array12MutArrayView4swapGRP26incluk8cronexpr14ScheduledEventE(arr, i, j);
+            _M0MPC15array12MutArrayView4swapGUiiEE(arr, i, j);
             _tmp = j + 1 | 0;
             _tmp$2 = i + 1 | 0;
             _tmp$3 = false;
@@ -5083,12 +5271,12 @@
           continue;
         }
       } else {
-        _M0MPC15array12MutArrayView4swapGRP26incluk8cronexpr14ScheduledEventE(arr, i, (arr.end - arr.start | 0) - 1 | 0);
+        _M0MPC15array12MutArrayView4swapGUiiEE(arr, i, (arr.end - arr.start | 0) - 1 | 0);
         return { _0: i, _1: partitioned };
       }
     }
   }
-  function _M0FPB28fixed__try__bubble__sort__byGRP26incluk8cronexpr14ScheduledEventE(arr, cmp) {
+  function _M0FPB28fixed__try__bubble__sort__byGUiiEE(arr, cmp) {
     const _bind = arr.end - arr.start | 0;
     let _tmp = 1;
     let _tmp$2 = 0;
@@ -5103,7 +5291,7 @@
           const j = _tmp$3;
           const sorted$2 = _tmp$4;
           if (j > 0 && cmp(arr.buf[arr.start + (j - 1 | 0) | 0], arr.buf[arr.start + j | 0]) > 0) {
-            _M0MPC15array12MutArrayView4swapGRP26incluk8cronexpr14ScheduledEventE(arr, j, j - 1 | 0);
+            _M0MPC15array12MutArrayView4swapGUiiEE(arr, j, j - 1 | 0);
             _tmp$3 = j - 1 | 0;
             _tmp$4 = false;
             continue;
@@ -5129,7 +5317,7 @@
       }
     }
   }
-  function _M0FPB22fixed__quick__sort__byGRP26incluk8cronexpr14ScheduledEventE(arr, cmp, pred, limit) {
+  function _M0FPB22fixed__quick__sort__byGUiiEE(arr, cmp, pred, limit) {
     let _tmp = limit;
     let _tmp$2 = arr;
     let _tmp$3 = pred;
@@ -5144,23 +5332,23 @@
       const len = arr$2.end - arr$2.start | 0;
       if (len <= 16) {
         if (len >= 2) {
-          _M0FPB23fixed__bubble__sort__byGRP26incluk8cronexpr14ScheduledEventE(arr$2, cmp);
+          _M0FPB23fixed__bubble__sort__byGUiiEE(arr$2, cmp);
         }
         return undefined;
       }
       if (limit$2 === 0) {
-        _M0FPB21fixed__heap__sort__byGRP26incluk8cronexpr14ScheduledEventE(arr$2, cmp);
+        _M0FPB21fixed__heap__sort__byGUiiEE(arr$2, cmp);
         return undefined;
       }
-      const _bind = _M0FPB24fixed__choose__pivot__byGRP26incluk8cronexpr14ScheduledEventE(arr$2, cmp);
+      const _bind = _M0FPB24fixed__choose__pivot__byGUiiEE(arr$2, cmp);
       const _pivot_index = _bind._0;
       const _likely_sorted = _bind._1;
       if (was_partitioned && (balanced && _likely_sorted)) {
-        if (_M0FPB28fixed__try__bubble__sort__byGRP26incluk8cronexpr14ScheduledEventE(arr$2, cmp)) {
+        if (_M0FPB28fixed__try__bubble__sort__byGUiiEE(arr$2, cmp)) {
           return undefined;
         }
       }
-      const _bind$2 = _M0FPB20fixed__partition__byGRP26incluk8cronexpr14ScheduledEventE(arr$2, cmp, _pivot_index);
+      const _bind$2 = _M0FPB20fixed__partition__byGUiiEE(arr$2, cmp, _pivot_index);
       const _pivot = _bind$2._0;
       const _partitioned = _bind$2._1;
       const _p = len - _pivot | 0;
@@ -5184,16 +5372,16 @@
             }
           }
           _tmp = limit$3;
-          _tmp$2 = _M0MPC15array12MutArrayView5sliceGRP26incluk8cronexpr14ScheduledEventE(arr$2, i, len);
+          _tmp$2 = _M0MPC15array12MutArrayView5sliceGUiiEE(arr$2, i, len);
           _tmp$4 = _partitioned;
           _tmp$5 = balanced$2;
           continue;
         }
       }
-      const left = _M0MPC15array12MutArrayView5sliceGRP26incluk8cronexpr14ScheduledEventE(arr$2, 0, _pivot);
-      const right = _M0MPC15array12MutArrayView5sliceGRP26incluk8cronexpr14ScheduledEventE(arr$2, _pivot + 1 | 0, len);
+      const left = _M0MPC15array12MutArrayView5sliceGUiiEE(arr$2, 0, _pivot);
+      const right = _M0MPC15array12MutArrayView5sliceGUiiEE(arr$2, _pivot + 1 | 0, len);
       if ((left.end - left.start | 0) < (right.end - right.start | 0)) {
-        _M0FPB22fixed__quick__sort__byGRP26incluk8cronexpr14ScheduledEventE(left, cmp, pred$2, limit$3);
+        _M0FPB22fixed__quick__sort__byGUiiEE(left, cmp, pred$2, limit$3);
         _tmp = limit$3;
         _tmp$2 = right;
         _tmp$3 = arr$2.buf[arr$2.start + _pivot | 0];
@@ -5201,7 +5389,7 @@
         _tmp$5 = balanced$2;
         continue;
       } else {
-        _M0FPB22fixed__quick__sort__byGRP26incluk8cronexpr14ScheduledEventE(right, cmp, arr$2.buf[arr$2.start + _pivot | 0], limit$3);
+        _M0FPB22fixed__quick__sort__byGUiiEE(right, cmp, arr$2.buf[arr$2.start + _pivot | 0], limit$3);
         _tmp = limit$3;
         _tmp$2 = left;
         _tmp$4 = _partitioned;
@@ -5210,12 +5398,12 @@
       }
     }
   }
-  function _M0MPC15array12MutArrayView8sort__byGRP26incluk8cronexpr14ScheduledEventE(self, cmp) {
-    _M0FPB22fixed__quick__sort__byGRP26incluk8cronexpr14ScheduledEventE(self, cmp, undefined, _M0FPB17fixed__get__limit(self.end - self.start | 0));
+  function _M0MPC15array12MutArrayView8sort__byGUiiEE(self, cmp) {
+    _M0FPB22fixed__quick__sort__byGUiiEE(self, cmp, undefined, _M0FPB17fixed__get__limit(self.end - self.start | 0));
   }
-  function _M0MPC15array5Array8sort__byGRP26incluk8cronexpr14ScheduledEventE(self, cmp) {
+  function _M0MPC15array5Array8sort__byGUiiEE(self, cmp) {
     const _bind = self.len;
-    _M0MPC15array12MutArrayView8sort__byGRP26incluk8cronexpr14ScheduledEventE(new _M0TPB12MutArrayViewGRP26incluk8cronexpr14ScheduledEventE(self.buf, 0, _bind), cmp);
+    _M0MPC15array12MutArrayView8sort__byGUiiEE(new _M0TPB12MutArrayViewGUiiEE(self.buf, 0, _bind), cmp);
   }
   function _M0MPC15array5Array12unsafe__blitGsE(dst, dst_offset, src, src_offset, len) {
     _M0MPC15array10FixedArray12unsafe__blitGRPB17UnsafeMaybeUninitGRP26incluk8cronexpr14ScheduledEventEE(dst.buf, dst_offset, src.buf, src_offset, len);
@@ -5378,6 +5566,24 @@
       if (_ < _bind) {
         const v = _bind$2[_];
         if (v === value) {
+          return true;
+        }
+        _tmp = _ + 1 | 0;
+        continue;
+      } else {
+        return false;
+      }
+    }
+  }
+  function _M0MPC15array5Array8containsGRP26incluk8cronexpr9FieldExprE(self, value) {
+    const _bind = self.len;
+    const _bind$2 = self.buf;
+    let _tmp = 0;
+    while (true) {
+      const _ = _tmp;
+      if (_ < _bind) {
+        const v = _bind$2[_];
+        if (_M0IP26incluk8cronexpr9FieldExprPB2Eq5equal(v, value)) {
           return true;
         }
         _tmp = _ + 1 | 0;
@@ -5606,7 +5812,7 @@
     }
   }
   function _M0FPC28internal7strconv20parse__int64_2einner(str, radix) {
-    if (_M0IP016_24default__implPB2Eq10not__equalGRPC16string10StringViewE(str, _M0FPC28internal7strconv20parse__int64_2einnerN6recordS2964)) {
+    if (_M0IP016_24default__implPB2Eq10not__equalGRPC16string10StringViewE(str, _M0FPC28internal7strconv20parse__int64_2einnerN6recordS3284)) {
       let neg;
       let rest;
       _L: {
@@ -6727,7 +6933,7 @@
     }
   }
   function _M0FPC18argparse31trim__single__trailing__newline(text) {
-    const _bind = _M0MPC16string6String13strip__suffix(text, _M0FPC18argparse31trim__single__trailing__newlineN6recordS3262);
+    const _bind = _M0MPC16string6String13strip__suffix(text, _M0FPC18argparse31trim__single__trailing__newlineN6recordS3582);
     if (_bind === undefined) {
       return text;
     } else {
@@ -7160,7 +7366,7 @@
     return new _M0DTPC16result6ResultGuRPC18argparse13ArgParseErrorE2Ok(undefined);
   }
   function _M0FPC18argparse27should__stop__option__value(value, arg) {
-    if (!_M0MPC16string6String11has__prefix(value, _M0FPC18argparse27should__stop__option__valueN6recordS3379) || value === "-") {
+    if (!_M0MPC16string6String11has__prefix(value, _M0FPC18argparse27should__stop__option__valueN6recordS3699) || value === "-") {
       return false;
     }
     let allow_hyphen_values;
@@ -7368,7 +7574,7 @@
     }
     return _M0MPC18argparse13ValidationCtx11new_2einner(inherited_global_names);
   }
-  function _M0MPC18argparse13ValidationCtx11record__argN11check__longS3449(self, name) {
+  function _M0MPC18argparse13ValidationCtx11record__argN11check__longS3769(self, name) {
     if (!_M0MPC13set3Set18insert__and__checkGsE(self.seen_long, name)) {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
       const _p = "duplicate long option: --";
@@ -7379,7 +7585,7 @@
       return new _M0DTPC16result6ResultGuRPC18argparse13ArgBuildErrorE2Ok(undefined);
     }
   }
-  function _M0MPC18argparse13ValidationCtx11record__argN12check__shortS3450(self, short) {
+  function _M0MPC18argparse13ValidationCtx11record__argN12check__shortS3770(self, short) {
     if (!_M0MPC13set3Set18insert__and__checkGcE(self.seen_short, short)) {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
       const _p = "duplicate short option: -";
@@ -7418,7 +7624,7 @@
         } else {
           const _Some = _long;
           const _name = _Some;
-          const _bind$2 = _M0MPC18argparse13ValidationCtx11record__argN11check__longS3449(self, _name);
+          const _bind$2 = _M0MPC18argparse13ValidationCtx11record__argN11check__longS3769(self, _name);
           if (_bind$2.$tag === 1) {
             const _ok = _bind$2;
             _ok._0;
@@ -7430,7 +7636,7 @@
             const _p = "no-";
             _string_builder.val = `${_string_builder.val}${_p}`;
             _M0MPB13StringBuilder13write__objectGsE(_string_builder, _name);
-            const _bind$3 = _M0MPC18argparse13ValidationCtx11record__argN11check__longS3449(self, _string_builder.val);
+            const _bind$3 = _M0MPC18argparse13ValidationCtx11record__argN11check__longS3769(self, _string_builder.val);
             if (_bind$3.$tag === 1) {
               const _ok = _bind$3;
               _ok._0;
@@ -7443,7 +7649,7 @@
         } else {
           const _Some = _short;
           const _short$2 = _Some;
-          const _bind$2 = _M0MPC18argparse13ValidationCtx11record__argN12check__shortS3450(self, _short$2);
+          const _bind$2 = _M0MPC18argparse13ValidationCtx11record__argN12check__shortS3770(self, _short$2);
           if (_bind$2.$tag === 1) {
             const _ok = _bind$2;
             _ok._0;
@@ -7461,7 +7667,7 @@
         } else {
           const _Some = _long$2;
           const _name = _Some;
-          const _bind$2 = _M0MPC18argparse13ValidationCtx11record__argN11check__longS3449(self, _name);
+          const _bind$2 = _M0MPC18argparse13ValidationCtx11record__argN11check__longS3769(self, _name);
           if (_bind$2.$tag === 1) {
             const _ok = _bind$2;
             _ok._0;
@@ -7473,7 +7679,7 @@
         } else {
           const _Some = _short$2;
           const _short$3 = _Some;
-          const _bind$2 = _M0MPC18argparse13ValidationCtx11record__argN12check__shortS3450(self, _short$3);
+          const _bind$2 = _M0MPC18argparse13ValidationCtx11record__argN12check__shortS3770(self, _short$3);
           if (_bind$2.$tag === 1) {
             const _ok = _bind$2;
             _ok._0;
@@ -9245,7 +9451,7 @@
     return undefined;
   }
   function _M0FPC18argparse29should__parse__as__positional(arg, positionals, collected, long_index, short_index) {
-    if (!_M0MPC16string6String11has__prefix(arg, _M0FPC18argparse29should__parse__as__positionalN6recordS3956) || arg === "-") {
+    if (!_M0MPC16string6String11has__prefix(arg, _M0FPC18argparse29should__parse__as__positionalN6recordS4276) || arg === "-") {
       return false;
     }
     const _bind = _M0FPC18argparse16next__positional(positionals, collected);
@@ -9526,7 +9732,7 @@
       const subs = _tmp$6;
       if (_ < _bind) {
         const name = targets.buf[targets.start + _ | 0];
-        if (_M0MPC16string6String11has__prefix(name, _M0FPC18argparse21resolve__help__targetN6recordS4042)) {
+        if (_M0MPC16string6String11has__prefix(name, _M0FPC18argparse21resolve__help__targetN6recordS4362)) {
           const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
           const _p = "unexpected help argument: ";
           _string_builder.val = `${_string_builder.val}${_p}`;
@@ -10229,7 +10435,7 @@
     if (tags.len === 0) {
       return group.name;
     } else {
-      const tags_text = _M0MPC15array5Array4joinGsE(tags, _M0FPC18argparse12group__labelN6recordS4280);
+      const tags_text = _M0MPC15array5Array4joinGsE(tags, _M0FPC18argparse12group__labelN6recordS4600);
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
       _M0MPB13StringBuilder13write__objectGsE(_string_builder, group.name);
       const _p = " ";
@@ -10311,7 +10517,7 @@
         _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _string_builder.val);
       }
     }
-    return parts.len === 0 ? arg.name : _M0MPC15array5Array4joinGsE(parts, _M0FPC18argparse12arg__displayN6recordS4285);
+    return parts.len === 0 ? arg.name : _M0MPC15array5Array4joinGsE(parts, _M0FPC18argparse12arg__displayN6recordS4605);
   }
   function _M0FPC18argparse22group__member__display(arg) {
     const base = _M0FPC18argparse12arg__display(arg);
@@ -10356,7 +10562,7 @@
         break;
       }
     }
-    return _M0MPC15array5Array4joinGsE(_tmp, _M0FPC18argparse14group__membersN6recordS4315);
+    return _M0MPC15array5Array4joinGsE(_tmp, _M0FPC18argparse14group__membersN6recordS4635);
   }
   function _M0FPC18argparse14group__entries(cmd) {
     const display = _M0MPC15array5Array13Array_2einnerGUssEE(cmd.groups.len);
@@ -10424,7 +10630,7 @@
         const _Some = default_values;
         const _values = _Some;
         if (!(_values.len === 0)) {
-          const defaults = _M0MPC15array5Array4joinGsE(_values, _M0FPC18argparse8arg__docN6recordS4335);
+          const defaults = _M0MPC15array5Array4joinGsE(_values, _M0FPC18argparse8arg__docN6recordS4655);
           const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
           const _p = "[default: ";
           _string_builder.val = `${_string_builder.val}${_p}`;
@@ -10437,10 +10643,10 @@
     }
     const help = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(arg.about, "");
     if (help === "") {
-      return _M0MPC15array5Array4joinGsE(notes, _M0FPC18argparse8arg__docN6recordS4336);
+      return _M0MPC15array5Array4joinGsE(notes, _M0FPC18argparse8arg__docN6recordS4656);
     } else {
       if (!(notes.len === 0)) {
-        const notes_text = _M0MPC15array5Array4joinGsE(notes, _M0FPC18argparse8arg__docN6recordS4337);
+        const notes_text = _M0MPC15array5Array4joinGsE(notes, _M0FPC18argparse8arg__docN6recordS4657);
         const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
         _M0MPB13StringBuilder13write__objectGsE(_string_builder, help);
         const _p = " ";
@@ -10730,7 +10936,7 @@
         return "";
       }
     } else {
-      const body = _M0MPC15array5Array4joinGsE(lines, _M0FPC18argparse23render__section_2einnerN6recordS4433);
+      const body = _M0MPC15array5Array4joinGsE(lines, _M0FPC18argparse23render__section_2einnerN6recordS4753);
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
       const _p = "\n\n";
       _string_builder.val = `${_string_builder.val}${_p}`;
@@ -10791,7 +10997,7 @@
       }
     }
     if (_M0FPC18argparse25help__subcommand__enabled(cmd)) {
-      _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(display, _M0FPC18argparse19subcommand__entriesN5tupleS4440);
+      _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(display, _M0FPC18argparse19subcommand__entriesN5tupleS4760);
     }
     return _M0FPC18argparse15format__entries(display);
   }
@@ -10935,7 +11141,7 @@
         break;
       }
     }
-    return _M0MPC15array5Array4joinGsE(parts, _M0FPC18argparse17positional__usageN6recordS4473);
+    return _M0MPC15array5Array4joinGsE(parts, _M0FPC18argparse17positional__usageN6recordS4793);
   }
   function _M0FPC18argparse23required__option__token(arg) {
     let prefix;
@@ -11051,7 +11257,7 @@
         break;
       }
     }
-    return _M0MPC15array5Array4joinGsE(_tmp, _M0FPC18argparse23required__option__usageN6recordS4509);
+    return _M0MPC15array5Array4joinGsE(_tmp, _M0FPC18argparse23required__option__usageN6recordS4829);
   }
   function _M0FPC18argparse27has__subcommands__for__help(cmd) {
     if (_M0FPC18argparse25help__subcommand__enabled(cmd)) {
@@ -11121,7 +11327,7 @@
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
       const _p$5 = " ";
       _string_builder.val = `${_string_builder.val}${_p$5}`;
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0MPC15array5Array4joinGsE(parts, _M0FPC18argparse11usage__tailN6recordS4525));
+      _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0MPC15array5Array4joinGsE(parts, _M0FPC18argparse11usage__tailN6recordS4845));
       return _string_builder.val;
     }
   }
@@ -11368,7 +11574,7 @@
           if (members.len === 0) {
             return undefined;
           }
-          const joined = _M0MPC15array5Array4joinGsE(members, _M0FPC18argparse18group__usage__exprN6recordS4583);
+          const joined = _M0MPC15array5Array4joinGsE(members, _M0FPC18argparse18group__usage__exprN6recordS4903);
           const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
           const _p$2 = "<";
           _string_builder.val = `${_string_builder.val}${_p$2}`;
@@ -11417,7 +11623,7 @@
       case 11: {
         const _InvalidArgument = self;
         const _arg$2 = _InvalidArgument._0;
-        if (_M0MPC16string6String11has__prefix(_arg$2, _M0MPC18argparse13ArgParseError26arg__parse__error__messageN6recordS4607)) {
+        if (_M0MPC16string6String11has__prefix(_arg$2, _M0MPC18argparse13ArgParseError26arg__parse__error__messageN6recordS4927)) {
           const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
           const _p = "error: unexpected argument '";
           _string_builder.val = `${_string_builder.val}${_p}`;
@@ -11863,7 +12069,7 @@
     }
     return _M0FPC18argparse22parse__command_2einner(cmd, argv, env, inherited_globals, inherited_version_long, inherited_version_short, command_path, seed_matches);
   }
-  function _M0FPC18argparse20parse__command__implN20dispatch__subcommandS4777(_env, sub, rest) {
+  function _M0FPC18argparse20parse__command__implN20dispatch__subcommandS5097(_env, sub, rest) {
     const positional_values = _env._11;
     const positionals = _env._10;
     const child_version_short = _env._9;
@@ -12064,7 +12270,7 @@
             const _bind$6 = i;
             const _bind$7 = argv.end - argv.start | 0;
             const _bind$8 = _bind$6 < 0 ? 0 : _bind$6 > _bind$7 ? _bind$7 : _bind$6;
-            const _bind$9 = _M0FPC18argparse20parse__command__implN20dispatch__subcommandS4777(_env, _sub, new _M0TPB9ArrayViewGsE(argv.buf, _bind$8 + argv.start | 0, argv.end));
+            const _bind$9 = _M0FPC18argparse20parse__command__implN20dispatch__subcommandS5097(_env, _sub, new _M0TPB9ArrayViewGsE(argv.buf, _bind$8 + argv.start | 0, argv.end));
             let _tmp$4;
             if (_bind$9.$tag === 1) {
               const _ok = _bind$9;
@@ -12182,8 +12388,8 @@
           const _x = _Some;
           const _rest = _x._0;
           const _name = _x._1;
-          const inline = _M0MPC16string10StringView13strip__prefix(_rest, _M0FPC18argparse20parse__command__implN6recordS4778);
-          if (builtin_help_long && _M0IPC16string10StringViewPB2Eq5equal(_name, _M0FPC18argparse20parse__command__implN6recordS4779)) {
+          const inline = _M0MPC16string10StringView13strip__prefix(_rest, _M0FPC18argparse20parse__command__implN6recordS5098);
+          if (builtin_help_long && _M0IPC16string10StringViewPB2Eq5equal(_name, _M0FPC18argparse20parse__command__implN6recordS5099)) {
             if (inline === undefined) {
             } else {
               return new _M0DTPC16result6ResultGRPC18argparse7MatchesRPC18argparse13ArgParseErrorE3Err(new _M0DTPC15error5Error63moonbitlang_2fcore_2fargparse_2eArgParseError_2eInvalidArgument(arg));
@@ -12196,7 +12402,7 @@
               return _bind$9;
             }
           }
-          if (builtin_version_long && _M0IPC16string10StringViewPB2Eq5equal(_name, _M0FPC18argparse20parse__command__implN6recordS4780)) {
+          if (builtin_version_long && _M0IPC16string10StringViewPB2Eq5equal(_name, _M0FPC18argparse20parse__command__implN6recordS5100)) {
             if (inline === undefined) {
             } else {
               return new _M0DTPC16result6ResultGRPC18argparse7MatchesRPC18argparse13ArgParseErrorE3Err(new _M0DTPC15error5Error63moonbitlang_2fcore_2fargparse_2eArgParseError_2eInvalidArgument(arg));
@@ -12258,7 +12464,7 @@
                 const _bind$10 = i;
                 const _bind$11 = argv.end - argv.start | 0;
                 const _bind$12 = _bind$10 < 0 ? 0 : _bind$10 > _bind$11 ? _bind$11 : _bind$10;
-                const _bind$13 = _M0FPC18argparse20parse__command__implN20dispatch__subcommandS4777(_env, _sub, new _M0TPB9ArrayViewGsE(argv.buf, _bind$12 + argv.start | 0, argv.end));
+                const _bind$13 = _M0FPC18argparse20parse__command__implN20dispatch__subcommandS5097(_env, _sub, new _M0TPB9ArrayViewGsE(argv.buf, _bind$12 + argv.start | 0, argv.end));
                 let _tmp$4;
                 if (_bind$13.$tag === 1) {
                   const _ok = _bind$13;
@@ -12389,7 +12595,7 @@
               const _x = arg.charCodeAt(0);
               if (_x === 45) {
                 const _x$2 = new _M0TPC16string10StringView(arg, 1, arg.length);
-                if (_M0IP016_24default__implPB2Eq10not__equalGRPC16string10StringViewE(_x$2, _M0FPC18argparse20parse__command__implN6recordS4781)) {
+                if (_M0IP016_24default__implPB2Eq10not__equalGRPC16string10StringViewE(_x$2, _M0FPC18argparse20parse__command__implN6recordS5101)) {
                   let consumed_next = false;
                   let _tmp$4 = _x$2;
                   while (true) {
@@ -12448,7 +12654,7 @@
                           const _bind$12 = argv.end - argv.start | 0;
                           const _bind$13 = _bind$11 < 0 ? 0 : _bind$11 > _bind$12 ? _bind$12 : _bind$11;
                           _M0MPC15array5Array6appendGsE(remaining, new _M0TPB9ArrayViewGsE(argv.buf, _bind$13 + argv.start | 0, argv.end));
-                          const _bind$14 = _M0FPC18argparse20parse__command__implN20dispatch__subcommandS4777(_env, _sub, new _M0TPB9ArrayViewGsE(remaining.buf, 0, remaining.len));
+                          const _bind$14 = _M0FPC18argparse20parse__command__implN20dispatch__subcommandS5097(_env, _sub, new _M0TPB9ArrayViewGsE(remaining.buf, 0, remaining.len));
                           let _tmp$7;
                           if (_bind$14.$tag === 1) {
                             const _ok = _bind$14;
@@ -12522,8 +12728,8 @@
                         } else {
                           return _bind$11;
                         }
-                        if (_M0IP016_24default__implPB2Eq10not__equalGRPC16string10StringViewE(_x$3, _M0FPC18argparse20parse__command__implN6recordS4782)) {
-                          const inline = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0MPC16string10StringView13strip__prefix(_x$3, _M0FPC18argparse20parse__command__implN6recordS4783), _x$3);
+                        if (_M0IP016_24default__implPB2Eq10not__equalGRPC16string10StringViewE(_x$3, _M0FPC18argparse20parse__command__implN6recordS5102)) {
+                          const inline = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0MPC16string10StringView13strip__prefix(_x$3, _M0FPC18argparse20parse__command__implN6recordS5103), _x$3);
                           const _bind$12 = _M0FPC18argparse13assign__value(seed_matches, spec, _M0MPC16string10StringView9to__owned(inline), 0);
                           if (_bind$12.$tag === 1) {
                             const _ok = _bind$12;
@@ -12634,7 +12840,7 @@
           const _bind$10 = i + 1 | 0;
           const _bind$11 = argv.end - argv.start | 0;
           const _bind$12 = _bind$10 < 0 ? 0 : _bind$10 > _bind$11 ? _bind$11 : _bind$10;
-          const _bind$13 = _M0FPC18argparse20parse__command__implN20dispatch__subcommandS4777(_env, _sub, new _M0TPB9ArrayViewGsE(argv.buf, _bind$12 + argv.start | 0, argv.end));
+          const _bind$13 = _M0FPC18argparse20parse__command__implN20dispatch__subcommandS5097(_env, _sub, new _M0TPB9ArrayViewGsE(argv.buf, _bind$12 + argv.start | 0, argv.end));
           let _tmp$4;
           if (_bind$13.$tag === 1) {
             const _ok = _bind$13;
@@ -12651,7 +12857,7 @@
           const _bind$10 = i;
           const _bind$11 = argv.end - argv.start | 0;
           const _bind$12 = _bind$10 < 0 ? 0 : _bind$10 > _bind$11 ? _bind$11 : _bind$10;
-          const _bind$13 = _M0FPC18argparse20parse__command__implN20dispatch__subcommandS4777(_env, _sub, new _M0TPB9ArrayViewGsE(argv.buf, _bind$12 + argv.start | 0, argv.end));
+          const _bind$13 = _M0FPC18argparse20parse__command__implN20dispatch__subcommandS5097(_env, _sub, new _M0TPB9ArrayViewGsE(argv.buf, _bind$12 + argv.start | 0, argv.end));
           let _tmp$4;
           if (_bind$13.$tag === 1) {
             const _ok = _bind$13;
@@ -12674,7 +12880,7 @@
       const _Some = default_subcommand;
       const _sub = _Some;
       const _bind$5 = [];
-      const _bind$6 = _M0FPC18argparse20parse__command__implN20dispatch__subcommandS4777(_env, _sub, new _M0TPB9ArrayViewGsE(_bind$5, 0, 0));
+      const _bind$6 = _M0FPC18argparse20parse__command__implN20dispatch__subcommandS5097(_env, _sub, new _M0TPB9ArrayViewGsE(_bind$5, 0, 0));
       let _tmp$4;
       if (_bind$6.$tag === 1) {
         const _ok = _bind$6;
@@ -13094,7 +13300,7 @@
   }
   function _M0MPC18argparse7FlagArg15FlagArg_2einner(name, short, long, about, action, env, requires, conflicts_with, required, global, negatable, hidden) {
     const name$2 = _M0MPC16string10StringView9to__owned(name);
-    const long$2 = _M0IPC16string10StringViewPB2Eq5equal(long, _M0MPC18argparse7FlagArg15FlagArg_2einnerN6recordS5159) ? undefined : _M0MPC16string10StringView9to__owned(long);
+    const long$2 = _M0IPC16string10StringViewPB2Eq5equal(long, _M0MPC18argparse7FlagArg15FlagArg_2einnerN6recordS5479) ? undefined : _M0MPC16string10StringView9to__owned(long);
     const about$2 = _M0MPC16option6Option3mapGRPC16string10StringViewsE(about, (v) => _M0MPC16string10StringView9to__owned(v));
     const env$2 = _M0MPC16option6Option3mapGRPC16string10StringViewsE(env, (v) => _M0MPC16string10StringView9to__owned(v));
     const _bind = _M0MPC15array9ArrayView9to__ownedGRPC18argparse7CommandE(requires);
@@ -13141,7 +13347,7 @@
   }
   function _M0MPC18argparse9OptionArg17OptionArg_2einner(name, short, long, about, action, env, default_values, allow_hyphen_values, requires, conflicts_with, required, global, hidden) {
     const name$2 = _M0MPC16string10StringView9to__owned(name);
-    const long$2 = _M0IPC16string10StringViewPB2Eq5equal(long, _M0MPC18argparse9OptionArg17OptionArg_2einnerN6recordS5211) ? undefined : _M0MPC16string10StringView9to__owned(long);
+    const long$2 = _M0IPC16string10StringViewPB2Eq5equal(long, _M0MPC18argparse9OptionArg17OptionArg_2einnerN6recordS5531) ? undefined : _M0MPC16string10StringView9to__owned(long);
     const about$2 = _M0MPC16option6Option3mapGRPC16string10StringViewsE(about, (v) => _M0MPC16string10StringView9to__owned(v));
     const env$2 = _M0MPC16option6Option3mapGRPC16string10StringViewsE(env, (v) => _M0MPC16string10StringView9to__owned(v));
     const _tmp = _M0MPC15array9ArrayView9to__ownedGRPC18argparse7CommandE(requires);
@@ -13242,34 +13448,31 @@
   function _M0FPC28encoding4utf821decode__lossy_2einner(bytes, ignore_bom) {
     return _M0FPC28encoding4utf823decode__utf8__lossy__js(bytes.buf, bytes.start, bytes.end - bytes.start | 0, !ignore_bom);
   }
-  function _M0IP26incluk8cronexpr8DateTimePB2Eq5equal(_x_2721, _x_2722) {
-    return _x_2721.year === _x_2722.year && _x_2721.month === _x_2722.month && _x_2721.day === _x_2722.day && _x_2721.hour === _x_2722.hour && _x_2721.minute === _x_2722.minute && _x_2721.second === _x_2722.second;
-  }
-  function _M0IP26incluk8cronexpr8RiskTierPB2Eq5equal(_x_2715, _x_2716) {
-    switch (_x_2715) {
+  function _M0IP26incluk8cronexpr8RiskTierPB2Eq5equal(_x_3202, _x_3203) {
+    switch (_x_3202) {
       case 0: {
-        if (_x_2716 === 0) {
+        if (_x_3203 === 0) {
           return true;
         } else {
           return false;
         }
       }
       case 1: {
-        if (_x_2716 === 1) {
+        if (_x_3203 === 1) {
           return true;
         } else {
           return false;
         }
       }
       case 2: {
-        if (_x_2716 === 2) {
+        if (_x_3203 === 2) {
           return true;
         } else {
           return false;
         }
       }
       default: {
-        if (_x_2716 === 3) {
+        if (_x_3203 === 3) {
           return true;
         } else {
           return false;
@@ -13277,24 +13480,24 @@
       }
     }
   }
-  function _M0IP26incluk8cronexpr12LintSeverityPB2Eq5equal(_x_2595, _x_2596) {
-    switch (_x_2595) {
+  function _M0IP26incluk8cronexpr12LintSeverityPB2Eq5equal(_x_3154, _x_3155) {
+    switch (_x_3154) {
       case 0: {
-        if (_x_2596 === 0) {
+        if (_x_3155 === 0) {
           return true;
         } else {
           return false;
         }
       }
       case 1: {
-        if (_x_2596 === 1) {
+        if (_x_3155 === 1) {
           return true;
         } else {
           return false;
         }
       }
       default: {
-        if (_x_2596 === 2) {
+        if (_x_3155 === 2) {
           return true;
         } else {
           return false;
@@ -13302,64 +13505,456 @@
       }
     }
   }
-  function _M0IP26incluk8cronexpr11SpecialRulePB2Eq5equal(_x_2389, _x_2390) {
-    switch (_x_2389.$tag) {
+  function _M0IP26incluk8cronexpr11SpecialRulePB2Eq5equal(_x_3098, _x_3099) {
+    switch (_x_3098.$tag) {
       case 0: {
-        if (_x_2390.$tag === 0) {
+        if (_x_3099.$tag === 0) {
           return true;
         } else {
           return false;
         }
       }
       case 1: {
-        const _LastDayOffset = _x_2389;
-        const _$42$x0_2391 = _LastDayOffset._0;
-        if (_x_2390.$tag === 1) {
-          const _LastDayOffset$2 = _x_2390;
-          const _$42$y0_2392 = _LastDayOffset$2._0;
-          return _$42$x0_2391 === _$42$y0_2392;
+        const _LastDayOffset = _x_3098;
+        const _$42$x0_3100 = _LastDayOffset._0;
+        if (_x_3099.$tag === 1) {
+          const _LastDayOffset$2 = _x_3099;
+          const _$42$y0_3101 = _LastDayOffset$2._0;
+          return _$42$x0_3100 === _$42$y0_3101;
         } else {
           return false;
         }
       }
       case 2: {
-        if (_x_2390.$tag === 2) {
+        if (_x_3099.$tag === 2) {
           return true;
         } else {
           return false;
         }
       }
       case 3: {
-        const _NearestWeekday = _x_2389;
-        const _$42$x0_2393 = _NearestWeekday._0;
-        if (_x_2390.$tag === 3) {
-          const _NearestWeekday$2 = _x_2390;
-          const _$42$y0_2394 = _NearestWeekday$2._0;
-          return _$42$x0_2393 === _$42$y0_2394;
+        const _NearestWeekday = _x_3098;
+        const _$42$x0_3102 = _NearestWeekday._0;
+        if (_x_3099.$tag === 3) {
+          const _NearestWeekday$2 = _x_3099;
+          const _$42$y0_3103 = _NearestWeekday$2._0;
+          return _$42$x0_3102 === _$42$y0_3103;
         } else {
           return false;
         }
       }
       case 4: {
-        const _LastDowOfMonth = _x_2389;
-        const _$42$x0_2395 = _LastDowOfMonth._0;
-        if (_x_2390.$tag === 4) {
-          const _LastDowOfMonth$2 = _x_2390;
-          const _$42$y0_2396 = _LastDowOfMonth$2._0;
-          return _$42$x0_2395 === _$42$y0_2396;
+        const _LastDowOfMonth = _x_3098;
+        const _$42$x0_3104 = _LastDowOfMonth._0;
+        if (_x_3099.$tag === 4) {
+          const _LastDowOfMonth$2 = _x_3099;
+          const _$42$y0_3105 = _LastDowOfMonth$2._0;
+          return _$42$x0_3104 === _$42$y0_3105;
         } else {
           return false;
         }
       }
       default: {
-        const _NthDowOfMonth = _x_2389;
-        const _$42$x0_2397 = _NthDowOfMonth._0;
-        const _$42$x1_2398 = _NthDowOfMonth._1;
-        if (_x_2390.$tag === 5) {
-          const _NthDowOfMonth$2 = _x_2390;
-          const _$42$y0_2399 = _NthDowOfMonth$2._0;
-          const _$42$y1_2400 = _NthDowOfMonth$2._1;
-          return _$42$x0_2397 === _$42$y0_2399 && _$42$x1_2398 === _$42$y1_2400;
+        const _NthDowOfMonth = _x_3098;
+        const _$42$x0_3106 = _NthDowOfMonth._0;
+        const _$42$x1_3107 = _NthDowOfMonth._1;
+        if (_x_3099.$tag === 5) {
+          const _NthDowOfMonth$2 = _x_3099;
+          const _$42$y0_3108 = _NthDowOfMonth$2._0;
+          const _$42$y1_3109 = _NthDowOfMonth$2._1;
+          return _$42$x0_3106 === _$42$y0_3108 && _$42$x1_3107 === _$42$y1_3109;
+        } else {
+          return false;
+        }
+      }
+    }
+  }
+  function _M0IP26incluk8cronexpr8DateTimePB2Eq5equal(_x_2992, _x_2993) {
+    return _x_2992.year === _x_2993.year && _x_2992.month === _x_2993.month && _x_2992.day === _x_2993.day && _x_2992.hour === _x_2993.hour && _x_2992.minute === _x_2993.minute && _x_2992.second === _x_2993.second;
+  }
+  function _M0IP26incluk8cronexpr9SolarTermPB2Eq5equal(_x_2920, _x_2921) {
+    switch (_x_2920) {
+      case 0: {
+        if (_x_2921 === 0) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 1: {
+        if (_x_2921 === 1) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 2: {
+        if (_x_2921 === 2) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 3: {
+        if (_x_2921 === 3) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 4: {
+        if (_x_2921 === 4) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 5: {
+        if (_x_2921 === 5) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 6: {
+        if (_x_2921 === 6) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 7: {
+        if (_x_2921 === 7) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 8: {
+        if (_x_2921 === 8) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 9: {
+        if (_x_2921 === 9) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 10: {
+        if (_x_2921 === 10) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 11: {
+        if (_x_2921 === 11) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 12: {
+        if (_x_2921 === 12) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 13: {
+        if (_x_2921 === 13) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 14: {
+        if (_x_2921 === 14) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 15: {
+        if (_x_2921 === 15) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 16: {
+        if (_x_2921 === 16) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 17: {
+        if (_x_2921 === 17) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 18: {
+        if (_x_2921 === 18) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 19: {
+        if (_x_2921 === 19) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 20: {
+        if (_x_2921 === 20) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 21: {
+        if (_x_2921 === 21) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 22: {
+        if (_x_2921 === 22) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      default: {
+        if (_x_2921 === 23) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+    }
+  }
+  function _M0IP26incluk8cronexpr9FieldExprPB2Eq5equal(_x_2874, _x_2875) {
+    switch (_x_2874.$tag) {
+      case 0: {
+        if (_x_2875.$tag === 0) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 1: {
+        if (_x_2875.$tag === 1) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 2: {
+        const _Literal = _x_2874;
+        const _$42$x0_2876 = _Literal._0;
+        if (_x_2875.$tag === 2) {
+          const _Literal$2 = _x_2875;
+          const _$42$y0_2877 = _Literal$2._0;
+          return _$42$x0_2876 === _$42$y0_2877;
+        } else {
+          return false;
+        }
+      }
+      case 3: {
+        const _Range = _x_2874;
+        const _$42$x0_2878 = _Range._0;
+        const _$42$x1_2879 = _Range._1;
+        if (_x_2875.$tag === 3) {
+          const _Range$2 = _x_2875;
+          const _$42$y0_2880 = _Range$2._0;
+          const _$42$y1_2881 = _Range$2._1;
+          return _$42$x0_2878 === _$42$y0_2880 && _$42$x1_2879 === _$42$y1_2881;
+        } else {
+          return false;
+        }
+      }
+      case 4: {
+        const _Step = _x_2874;
+        const _$42$x0_2882 = _Step._0;
+        const _$42$x1_2883 = _Step._1;
+        if (_x_2875.$tag === 4) {
+          const _Step$2 = _x_2875;
+          const _$42$y0_2884 = _Step$2._0;
+          const _$42$y1_2885 = _Step$2._1;
+          return _M0IP26incluk8cronexpr9FieldExprPB2Eq5equal(_$42$x0_2882, _$42$y0_2884) && _$42$x1_2883 === _$42$y1_2885;
+        } else {
+          return false;
+        }
+      }
+      case 5: {
+        if (_x_2875.$tag === 5) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 6: {
+        const _LastDayMinus = _x_2874;
+        const _$42$x0_2886 = _LastDayMinus._0;
+        if (_x_2875.$tag === 6) {
+          const _LastDayMinus$2 = _x_2875;
+          const _$42$y0_2887 = _LastDayMinus$2._0;
+          return _$42$x0_2886 === _$42$y0_2887;
+        } else {
+          return false;
+        }
+      }
+      case 7: {
+        if (_x_2875.$tag === 7) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 8: {
+        const _NearestWeekdayNode = _x_2874;
+        const _$42$x0_2888 = _NearestWeekdayNode._0;
+        if (_x_2875.$tag === 8) {
+          const _NearestWeekdayNode$2 = _x_2875;
+          const _$42$y0_2889 = _NearestWeekdayNode$2._0;
+          return _$42$x0_2888 === _$42$y0_2889;
+        } else {
+          return false;
+        }
+      }
+      case 9: {
+        const _LastDow = _x_2874;
+        const _$42$x0_2890 = _LastDow._0;
+        if (_x_2875.$tag === 9) {
+          const _LastDow$2 = _x_2875;
+          const _$42$y0_2891 = _LastDow$2._0;
+          return _$42$x0_2890 === _$42$y0_2891;
+        } else {
+          return false;
+        }
+      }
+      default: {
+        const _NthDow = _x_2874;
+        const _$42$x0_2892 = _NthDow._0;
+        const _$42$x1_2893 = _NthDow._1;
+        if (_x_2875.$tag === 10) {
+          const _NthDow$2 = _x_2875;
+          const _$42$y0_2894 = _NthDow$2._0;
+          const _$42$y1_2895 = _NthDow$2._1;
+          return _$42$x0_2892 === _$42$y0_2894 && _$42$x1_2893 === _$42$y1_2895;
+        } else {
+          return false;
+        }
+      }
+    }
+  }
+  function _M0IP26incluk8cronexpr8IanaZonePB2Eq5equal(_x_2674, _x_2675) {
+    switch (_x_2674) {
+      case 0: {
+        if (_x_2675 === 0) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 1: {
+        if (_x_2675 === 1) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 2: {
+        if (_x_2675 === 2) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 3: {
+        if (_x_2675 === 3) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 4: {
+        if (_x_2675 === 4) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 5: {
+        if (_x_2675 === 5) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 6: {
+        if (_x_2675 === 6) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 7: {
+        if (_x_2675 === 7) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 8: {
+        if (_x_2675 === 8) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 9: {
+        if (_x_2675 === 9) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 10: {
+        if (_x_2675 === 10) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 11: {
+        if (_x_2675 === 11) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      case 12: {
+        if (_x_2675 === 12) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+      default: {
+        if (_x_2675 === 13) {
+          return true;
         } else {
           return false;
         }
@@ -14100,38 +14695,38 @@
                     break _L$2;
                   }
                   case "IST": {
-                    return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5535;
+                    return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5895;
                   }
                   case "CET": {
-                    return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5537;
+                    return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5897;
                   }
                   case "CEST": {
-                    return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5539;
+                    return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5899;
                   }
                   case "EST": {
-                    return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5541;
+                    return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5901;
                   }
                   case "EDT": {
-                    return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5543;
+                    return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5903;
                   }
                   case "PST": {
-                    return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5545;
+                    return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5905;
                   }
                   case "PDT": {
-                    return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5547;
+                    return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5907;
                   }
                 }
                 break _L$5;
               }
-              return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5533;
+              return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5893;
             }
             break _L$3;
           }
-          return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5531;
+          return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5891;
         }
         break _L;
       }
-      return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5529;
+      return _M0MP26incluk8cronexpr8TimeZone5parseN6constrS5889;
     }
     const _bind = _M0FP26incluk8cronexpr18strip__prefix__str(upper, "UTC");
     let body;
@@ -14454,7 +15049,7 @@
     const _month = _bind._1;
     const _day = _bind._2;
     if (_year > 2999) {
-      return _M0MP26incluk8cronexpr8DateTime19from__unix__secondsN6constrS5629;
+      return _M0MP26incluk8cronexpr8DateTime19from__unix__secondsN6constrS5989;
     }
     return new _M0DTPB6ResultGRP26incluk8cronexpr8DateTimeRP26incluk8cronexpr9CronErrorE2Ok(new _M0TP26incluk8cronexpr8DateTime(_year, _month, _day, hour, minute, second));
   }
@@ -14979,25 +15574,25 @@
     const _bind = _M0FP26incluk8cronexpr16to__ascii__upper(token);
     switch (_bind) {
       case "SUN": {
-        return _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS5775;
+        return _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS6136;
       }
       case "MON": {
-        return _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS5776;
+        return _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS6137;
       }
       case "TUE": {
-        return _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS5777;
+        return _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS6138;
       }
       case "WED": {
-        return _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS5778;
+        return _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS6139;
       }
       case "THU": {
-        return _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS5779;
+        return _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS6140;
       }
       case "FRI": {
-        return _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS5780;
+        return _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS6141;
       }
       case "SAT": {
-        return _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS5781;
+        return _M0FP26incluk8cronexpr17parse__dow__aliasN6constrS6142;
       }
       default: {
         return undefined;
@@ -15008,40 +15603,40 @@
     const _bind = _M0FP26incluk8cronexpr16to__ascii__upper(token);
     switch (_bind) {
       case "JAN": {
-        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5784;
+        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6145;
       }
       case "FEB": {
-        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5785;
+        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6146;
       }
       case "MAR": {
-        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5786;
+        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6147;
       }
       case "APR": {
-        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5787;
+        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6148;
       }
       case "MAY": {
-        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5788;
+        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6149;
       }
       case "JUN": {
-        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5789;
+        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6150;
       }
       case "JUL": {
-        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5790;
+        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6151;
       }
       case "AUG": {
-        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5791;
+        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6152;
       }
       case "SEP": {
-        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5792;
+        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6153;
       }
       case "OCT": {
-        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5793;
+        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6154;
       }
       case "NOV": {
-        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5794;
+        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6155;
       }
       case "DEC": {
-        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS5795;
+        return _M0FP26incluk8cronexpr19parse__month__aliasN6constrS6156;
       }
       default: {
         return undefined;
@@ -16079,7 +16674,7 @@
       return new _M0DTPB6ResultGRP26incluk8cronexpr8CronExprRP26incluk8cronexpr9CronErrorE3Err(_M0DTP26incluk8cronexpr9CronError15EmptyExpression__);
     }
     let body;
-    if (_M0MPC16string6String11has__prefix(_M0FP26incluk8cronexpr16to__ascii__upper(trimmed), _M0FP26incluk8cronexpr28parse__systemd__on__calendarN6recordS6094)) {
+    if (_M0MPC16string6String11has__prefix(_M0FP26incluk8cronexpr16to__ascii__upper(trimmed), _M0FP26incluk8cronexpr28parse__systemd__on__calendarN6recordS6455)) {
       const chars = _M0MPC16string6String9to__array(trimmed);
       const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
       let _tmp = 11;
@@ -16171,7 +16766,7 @@
           if (1 >= tokens.len) {
             $panic();
           }
-          if (_M0MPC16string6String8contains(tokens.buf[1], _M0FP26incluk8cronexpr28parse__systemd__on__calendarN6recordS6095)) {
+          if (_M0MPC16string6String8contains(tokens.buf[1], _M0FP26incluk8cronexpr28parse__systemd__on__calendarN6recordS6456)) {
             if (0 >= tokens.len) {
               $panic();
             }
@@ -16211,7 +16806,7 @@
             if (0 >= tokens.len) {
               $panic();
             }
-            _tmp = _M0MPC16string6String8contains(tokens.buf[0], _M0FP26incluk8cronexpr28parse__systemd__on__calendarN6recordS6096);
+            _tmp = _M0MPC16string6String8contains(tokens.buf[0], _M0FP26incluk8cronexpr28parse__systemd__on__calendarN6recordS6457);
           } else {
             _tmp = false;
           }
@@ -16531,7 +17126,7 @@
   }
   function _M0MP26incluk8cronexpr8CronExpr25to__systemd__on__calendar(self) {
     if (self.day_of_month.specials.len > 0 || self.day_of_week.specials.len > 0) {
-      return _M0MP26incluk8cronexpr8CronExpr25to__systemd__on__calendarN6constrS6169;
+      return _M0MP26incluk8cronexpr8CronExpr25to__systemd__on__calendarN6constrS6530;
     }
     const dow_prefix = _M0FP26incluk8cronexpr20format__systemd__dow(self.day_of_week);
     const _bind = self.year;
@@ -17054,6 +17649,170 @@
     const parts = _p;
     return _M0FP26incluk8cronexpr13join__strings(parts, ",");
   }
+  function _M0FP26incluk8cronexpr19solar__term__params(term) {
+    switch (term) {
+      case 0: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6628;
+      }
+      case 1: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6629;
+      }
+      case 2: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6630;
+      }
+      case 3: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6631;
+      }
+      case 4: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6632;
+      }
+      case 5: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6633;
+      }
+      case 6: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6634;
+      }
+      case 7: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6635;
+      }
+      case 8: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6636;
+      }
+      case 9: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6637;
+      }
+      case 10: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6638;
+      }
+      case 11: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6639;
+      }
+      case 12: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6640;
+      }
+      case 13: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6641;
+      }
+      case 14: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6642;
+      }
+      case 15: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6643;
+      }
+      case 16: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6644;
+      }
+      case 17: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6645;
+      }
+      case 18: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6646;
+      }
+      case 19: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6647;
+      }
+      case 20: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6648;
+      }
+      case 21: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6649;
+      }
+      case 22: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6650;
+      }
+      default: {
+        return _M0FP26incluk8cronexpr19solar__term__paramsN5tupleS6651;
+      }
+    }
+  }
+  function _M0MP26incluk8cronexpr4Date3new(year, month, day) {
+    if (year < 1970 || year > 2999) {
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p = "year must be in 1970..2999, got ";
+      _string_builder.val = `${_string_builder.val}${_p}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, year);
+      return new _M0DTPB6ResultGRP26incluk8cronexpr4DateRP26incluk8cronexpr9CronErrorE3Err(new _M0DTP26incluk8cronexpr9CronError15InvalidDateTime(_string_builder.val));
+    }
+    if (month < 1 || month > 12) {
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p = "month must be in 1..12, got ";
+      _string_builder.val = `${_string_builder.val}${_p}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, month);
+      return new _M0DTPB6ResultGRP26incluk8cronexpr4DateRP26incluk8cronexpr9CronErrorE3Err(new _M0DTP26incluk8cronexpr9CronError15InvalidDateTime(_string_builder.val));
+    }
+    const dim = _M0FP26incluk8cronexpr15days__in__month(year, month);
+    if (day < 1 || day > dim) {
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p = "day must be in 1..";
+      _string_builder.val = `${_string_builder.val}${_p}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, dim);
+      const _p$2 = ", got ";
+      _string_builder.val = `${_string_builder.val}${_p$2}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, day);
+      return new _M0DTPB6ResultGRP26incluk8cronexpr4DateRP26incluk8cronexpr9CronErrorE3Err(new _M0DTP26incluk8cronexpr9CronError15InvalidDateTime(_string_builder.val));
+    }
+    return new _M0DTPB6ResultGRP26incluk8cronexpr4DateRP26incluk8cronexpr9CronErrorE2Ok(new _M0TP26incluk8cronexpr4Date(year, month, day));
+  }
+  function _M0FP26incluk8cronexpr17solar__term__date(year, term) {
+    if (year < 1970 || year > 2099) {
+      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+      const _p = "solar term calculation supports years 1970..2099, got ";
+      _string_builder.val = `${_string_builder.val}${_p}`;
+      _M0MPB13StringBuilder13write__objectGiE(_string_builder, year);
+      return new _M0DTPB6ResultGRP26incluk8cronexpr4DateRP26incluk8cronexpr9CronErrorE3Err(new _M0DTP26incluk8cronexpr9CronError15InvalidDateTime(_string_builder.val));
+    }
+    const _bind = _M0FP26incluk8cronexpr19solar__term__params(term);
+    const _month = _bind._0;
+    const _c20 = _bind._1;
+    const _c21 = _bind._2;
+    const _pre_leap = _bind._3;
+    let y;
+    let c;
+    _L: {
+      if (year <= 2000) {
+        y = year - 1900 | 0;
+        c = _c20;
+        break _L;
+      } else {
+        y = year - 2000 | 0;
+        c = _c21;
+        break _L;
+      }
+    }
+    const leap_sub = _pre_leap ? (y - 1 | 0) / 4 | 0 : y / 4 | 0;
+    let day = (((Math.imul(y, 2422) | 0) + c | 0) / 10000 | 0) - leap_sub | 0;
+    if (year === 2026 && _M0IP26incluk8cronexpr9SolarTermPB2Eq5equal(term, 3)) {
+      day = day - 1 | 0;
+    }
+    if (year === 2084 && _M0IP26incluk8cronexpr9SolarTermPB2Eq5equal(term, 5)) {
+      day = day + 1 | 0;
+    }
+    if (year === 2019 && _M0IP26incluk8cronexpr9SolarTermPB2Eq5equal(term, 0)) {
+      day = day - 1 | 0;
+    }
+    if (year === 2021 && _M0IP26incluk8cronexpr9SolarTermPB2Eq5equal(term, 23)) {
+      day = day - 1 | 0;
+    }
+    return _M0MP26incluk8cronexpr4Date3new(year, _month, day);
+  }
+  function _M0MP26incluk8cronexpr15HolidayCalendar9add__date(self, date) {
+    _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(self.specific_dates, date);
+    return self;
+  }
+  function _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixed() {
+    return new _M0TP26incluk8cronexpr15HolidayCalendar("CN Fixed Holidays", true, new _M0TPB5ArrayGUiiEE([_M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS6675, _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS6676, _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS6677, _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS6678, _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS6679], 5), new _M0TPB5ArrayGRP26incluk8cronexpr4DateE([], 0), new _M0TPB5ArrayGRP26incluk8cronexpr19FloatingHolidayRuleE([], 0), new _M0TPB5ArrayGRP26incluk8cronexpr4DateE([], 0));
+  }
+  function _M0MP26incluk8cronexpr15HolidayCalendar18cn__with__qingming(year) {
+    const cal = _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixed();
+    const _bind = _M0FP26incluk8cronexpr17solar__term__date(year, 6);
+    if (_bind.$tag === 1) {
+      const _Ok = _bind;
+      const _qm = _Ok._0;
+      return _M0MP26incluk8cronexpr15HolidayCalendar9add__date(cal, _qm);
+    } else {
+      return cal;
+    }
+  }
   function _M0MP26incluk8cronexpr8CronExpr13year__matches(self, y) {
     const _bind = self.year;
     if (_bind === undefined) {
@@ -17157,7 +17916,7 @@
         break;
       }
     }
-    _M0MPC15array5Array8sort__byGRP26incluk8cronexpr14ScheduledEventE(all, (a, b) => {
+    _M0MPC15array5Array8sort__byGUiiEE(all, (a, b) => {
       const cmp = _M0IP26incluk8cronexpr8DateTimePB7Compare7compare(a.at, b.at);
       return cmp !== 0 ? cmp : _M0IPC16string6StringPB7Compare7compare(a.job_name, b.job_name);
     });
@@ -17716,7 +18475,7 @@
   function _M0FP26incluk8cronexpr30parse__rrule__bymonthday__item(item) {
     const t = _M0FP26incluk8cronexpr11trim__ascii(item);
     if (t === "-1") {
-      return _M0FP26incluk8cronexpr30parse__rrule__bymonthday__itemN6constrS6433;
+      return _M0FP26incluk8cronexpr30parse__rrule__bymonthday__itemN6constrS6851;
     }
     const _bind = _M0FP26incluk8cronexpr18strip__prefix__str(t, "-");
     if (_bind === undefined) {
@@ -17767,7 +18526,7 @@
       return new _M0DTPB6ResultGRP26incluk8cronexpr8CronExprRP26incluk8cronexpr9CronErrorE3Err(_M0DTP26incluk8cronexpr9CronError15EmptyExpression__);
     }
     let body;
-    if (_M0MPC16string6String11has__prefix(_M0FP26incluk8cronexpr16to__ascii__upper(trimmed), _M0FP26incluk8cronexpr12parse__rruleN6recordS6449)) {
+    if (_M0MPC16string6String11has__prefix(_M0FP26incluk8cronexpr16to__ascii__upper(trimmed), _M0FP26incluk8cronexpr12parse__rruleN6recordS6867)) {
       const chars = _M0MPC16string6String9to__array(trimmed);
       const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
       let _tmp = 6;
@@ -17943,7 +18702,7 @@
       }
     }
     if (freq.length === 0) {
-      return _M0FP26incluk8cronexpr12parse__rruleN6constrS6451;
+      return _M0FP26incluk8cronexpr12parse__rruleN6constrS6869;
     }
     const _bind$3 = bysecond;
     let sec;
@@ -18084,7 +18843,7 @@
       }
       case "WEEKLY": {
         if (interval > 1) {
-          return _M0FP26incluk8cronexpr12parse__rruleN6constrS6453;
+          return _M0FP26incluk8cronexpr12parse__rruleN6constrS6871;
         }
         break;
       }
@@ -18110,7 +18869,7 @@
       }
       case "YEARLY": {
         if (interval > 1) {
-          return _M0FP26incluk8cronexpr12parse__rruleN6constrS6455;
+          return _M0FP26incluk8cronexpr12parse__rruleN6constrS6873;
         }
         const _bind$18 = bymonth;
         if (_bind$18 === undefined) {
@@ -18173,7 +18932,7 @@
     }
   }
   function _M0FP26incluk8cronexpr24is__impossible__schedule(expr) {
-    const _bind = _M0MP26incluk8cronexpr8CronExpr4next(expr, _M0FP26incluk8cronexpr24is__impossible__scheduleN5probeS6555);
+    const _bind = _M0MP26incluk8cronexpr8CronExpr4next(expr, _M0FP26incluk8cronexpr24is__impossible__scheduleN5probeS6973);
     return _bind === undefined;
   }
   function _M0MP26incluk8cronexpr8CronExpr14suggest__macro(self) {
@@ -18185,25 +18944,25 @@
     const canonical = _M0MP26incluk8cronexpr8CronExpr21to__canonical__string(self);
     switch (canonical) {
       case "0 0 1 1 *": {
-        return _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6558;
+        return _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6976;
       }
       case "0 0 1 * *": {
-        return _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6559;
+        return _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6977;
       }
       case "0 0 * * 0": {
-        return _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6560;
+        return _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6978;
       }
       case "0 0 * * *": {
-        return _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6561;
+        return _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6979;
       }
       case "0 * * * *": {
-        return _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6562;
+        return _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6980;
       }
       case "0 0 L * *": {
-        return _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6563;
+        return _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6981;
       }
       case "0 9-17 * * 1-5": {
-        return _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6564;
+        return _M0MP26incluk8cronexpr8CronExpr14suggest__macroN6constrS6982;
       }
       default: {
         return undefined;
@@ -18213,7 +18972,7 @@
   function _M0MP26incluk8cronexpr8CronExpr4lint(self) {
     const diags = new _M0TPB5ArrayGRP26incluk8cronexpr14LintDiagnosticE([], 0);
     if (_M0FP26incluk8cronexpr24is__impossible__schedule(self)) {
-      _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(diags, _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6568);
+      _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(diags, _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6986);
     }
     if (self.has_seconds && self.second.values.len > 1) {
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
@@ -18225,10 +18984,10 @@
       _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(diags, new _M0TP26incluk8cronexpr14LintDiagnostic("W001", 1, _string_builder.val, "ensure downstream systems can handle high-frequency bursts or add jitter"));
     }
     if (!self.day_of_month.is_wildcard && !self.day_of_week.is_wildcard) {
-      _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(diags, _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6569);
+      _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(diags, _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6987);
     }
     if (_M0IPC15array5ArrayPB2Eq5equalGiE(self.month.values, new _M0TPB5ArrayGiE([2], 1)) && (_M0IPC15array5ArrayPB2Eq5equalGiE(self.day_of_month.values, new _M0TPB5ArrayGiE([29], 1)) && (self.day_of_month.specials.len === 0 && self.day_of_week.is_wildcard))) {
-      _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(diags, _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6570);
+      _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(diags, _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6988);
     }
     const _bind = _M0MP26incluk8cronexpr8CronExpr14suggest__macro(self);
     if (_bind === undefined) {
@@ -18256,7 +19015,7 @@
     }
     const canonical = _M0MP26incluk8cronexpr8CronExpr21to__canonical__string(self);
     let _tmp;
-    if (!_M0MPC16string6String11has__prefix(self.raw, _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6571)) {
+    if (!_M0MPC16string6String11has__prefix(self.raw, _M0MP26incluk8cronexpr8CronExpr4lintN6recordS6989)) {
       const _p = self.raw;
       _tmp = !(_p === canonical);
     } else {
@@ -18337,7 +19096,7 @@
         break;
       }
     }
-    _M0MPC15array5Array8sort__byGRP26incluk8cronexpr14ScheduledEventE(ranked, (a, b) => a.runs_in_window !== b.runs_in_window ? $compare_int(b.runs_in_window, a.runs_in_window) : _M0IPC16string6StringPB7Compare7compare(a.name, b.name));
+    _M0MPC15array5Array8sort__byGUiiEE(ranked, (a, b) => a.runs_in_window !== b.runs_in_window ? $compare_int(b.runs_in_window, a.runs_in_window) : _M0IPC16string6StringPB7Compare7compare(a.name, b.name));
     return ranked;
   }
   function _M0FP26incluk8cronexpr21result__str__to__json(res) {
@@ -18354,6 +19113,515 @@
       _M0MPB13StringBuilder13write__objectGRP26incluk8cronexpr9CronErrorE(_string_builder, _e);
       return _M0FP26incluk8cronexpr12json__escape(_string_builder.val);
     }
+  }
+  function _M0FP26incluk8cronexpr29field__name__to__token__index(field_name, token_count) {
+    const has_sec = token_count >= 6;
+    const off = has_sec ? 1 : 0;
+    switch (field_name) {
+      case "second": {
+        return 0;
+      }
+      case "minute": {
+        return off;
+      }
+      case "hour": {
+        return off + 1 | 0;
+      }
+      case "day_of_month": {
+        return off + 2 | 0;
+      }
+      case "month": {
+        return off + 3 | 0;
+      }
+      case "day_of_week": {
+        return off + 4 | 0;
+      }
+      case "year": {
+        return 6;
+      }
+      default: {
+        return 0;
+      }
+    }
+  }
+  function _M0FP26incluk8cronexpr22lex__whitespace__spans(line) {
+    const out = new _M0TPB5ArrayGUsiiEE([], 0);
+    const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    let in_tok = false;
+    let tok_start = 1;
+    let col = 1;
+    const _bind = line.length;
+    let _tmp = 0;
+    while (true) {
+      const _string_index = _tmp;
+      if (_string_index < _bind) {
+        let _decoded_next_string_index;
+        let _decoded_char;
+        _L: {
+          const _bind$2 = line.charCodeAt(_string_index);
+          if (_bind$2 >= 55296 && _bind$2 <= 56319 && (_string_index + 1 | 0) < _bind) {
+            const _bind$3 = line.charCodeAt(_string_index + 1 | 0);
+            if (_bind$3 >= 56320 && _bind$3 <= 57343) {
+              const _tmp$2 = _string_index + 2 | 0;
+              const _p = (((Math.imul(_bind$2 - 55296 | 0, 1024) | 0) + _bind$3 | 0) - 56320 | 0) + 65536 | 0;
+              _decoded_next_string_index = _tmp$2;
+              _decoded_char = _p;
+              break _L;
+            } else {
+              const _tmp$2 = _string_index + 1 | 0;
+              const _p = _bind$2;
+              _decoded_next_string_index = _tmp$2;
+              _decoded_char = _p;
+              break _L;
+            }
+          } else {
+            const _tmp$2 = _string_index + 1 | 0;
+            const _p = _bind$2;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          }
+        }
+        if (_decoded_char === 32 || (_decoded_char === 9 || (_decoded_char === 13 || _decoded_char === 10))) {
+          if (in_tok) {
+            _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(out, { _0: sb.val, _1: tok_start, _2: col - 1 | 0 });
+            sb.val = "";
+            in_tok = false;
+          }
+        } else {
+          if (!in_tok) {
+            tok_start = col;
+            in_tok = true;
+          }
+          _M0IPB13StringBuilderPB6Logger11write__char(sb, _decoded_char);
+        }
+        col = col + 1 | 0;
+        _tmp = _decoded_next_string_index;
+        continue;
+      } else {
+        break;
+      }
+    }
+    if (in_tok) {
+      _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(out, { _0: sb.val, _1: tok_start, _2: col - 1 | 0 });
+    }
+    return out;
+  }
+  function _M0FP26incluk8cronexpr22locate__error__columns(raw_line, err) {
+    const spans = _M0FP26incluk8cronexpr22lex__whitespace__spans(raw_line);
+    if (spans.len === 0) {
+      return _M0FP26incluk8cronexpr22locate__error__columnsN5tupleS7049;
+    }
+    let target_field;
+    switch (err.$tag) {
+      case 2: {
+        const _InvalidFieldValue = err;
+        const _f = _InvalidFieldValue._0;
+        target_field = _f;
+        break;
+      }
+      case 3: {
+        const _OutOfRange = err;
+        const _f$2 = _OutOfRange._0;
+        target_field = _f$2;
+        break;
+      }
+      case 4: {
+        const _InvalidStep = err;
+        const _f$3 = _InvalidStep._0;
+        target_field = _f$3;
+        break;
+      }
+      case 5: {
+        const _InvalidRange = err;
+        const _f$4 = _InvalidRange._0;
+        target_field = _f$4;
+        break;
+      }
+      default: {
+        target_field = undefined;
+      }
+    }
+    if (target_field === undefined) {
+    } else {
+      const _Some = target_field;
+      const _fname = _Some;
+      const idx = _M0FP26incluk8cronexpr29field__name__to__token__index(_fname, spans.len);
+      if (idx >= 0 && idx < spans.len) {
+        if (idx < 0 || idx >= spans.len) {
+          $panic();
+        }
+        const _bind = spans.buf[idx];
+        const _cs = _bind._1;
+        const _ce = _bind._2;
+        return { _0: _cs, _1: _ce };
+      }
+    }
+    if (0 >= spans.len) {
+      $panic();
+    }
+    const _bind = spans.buf[0];
+    const _first_s = _bind._1;
+    const _bind$2 = spans.len - 1 | 0;
+    if (_bind$2 < 0 || _bind$2 >= spans.len) {
+      $panic();
+    }
+    const _bind$3 = spans.buf[_bind$2];
+    const _last_e = _bind$3._2;
+    return { _0: _first_s, _1: _last_e };
+  }
+  function _M0FP26incluk8cronexpr23parse__field__ast__item(field_name, item, min, max, allow_month_alias, allow_dow_alias, allow_dom_special) {
+    if (item.length === 0) {
+      return new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err(new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue(field_name, item));
+    }
+    if (allow_dom_special) {
+      const _bind = _M0FP26incluk8cronexpr24try__parse__dom__special(field_name, item);
+      if (_bind.$tag === 1) {
+        const _Ok = _bind;
+        const _x = _Ok._0;
+        if (_x === undefined) {
+        } else {
+          const _Some = _x;
+          const _rule = _Some;
+          let _tmp;
+          switch (_rule.$tag) {
+            case 0: {
+              _tmp = new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE2Ok(_M0DTP26incluk8cronexpr9FieldExpr7LastDay__);
+              break;
+            }
+            case 1: {
+              const _LastDayOffset = _rule;
+              const _n = _LastDayOffset._0;
+              _tmp = new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE2Ok(new _M0DTP26incluk8cronexpr9FieldExpr12LastDayMinus(_n));
+              break;
+            }
+            case 2: {
+              _tmp = new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE2Ok(_M0DTP26incluk8cronexpr9FieldExpr11LastWeekday__);
+              break;
+            }
+            case 3: {
+              const _NearestWeekday = _rule;
+              const _d = _NearestWeekday._0;
+              _tmp = new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE2Ok(new _M0DTP26incluk8cronexpr9FieldExpr18NearestWeekdayNode(_d));
+              break;
+            }
+            default: {
+              _tmp = new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err(new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue(field_name, item));
+            }
+          }
+          return _tmp;
+        }
+      } else {
+        const _Err = _bind;
+        const _e = _Err._0;
+        return new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err(_e);
+      }
+    }
+    if (allow_dow_alias) {
+      const _bind = _M0FP26incluk8cronexpr24try__parse__dow__special(field_name, item);
+      if (_bind.$tag === 1) {
+        const _Ok = _bind;
+        const _x = _Ok._0;
+        if (_x === undefined) {
+        } else {
+          const _Some = _x;
+          const _rule = _Some;
+          let _tmp;
+          switch (_rule.$tag) {
+            case 4: {
+              const _LastDowOfMonth = _rule;
+              const _d = _LastDowOfMonth._0;
+              _tmp = new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE2Ok(new _M0DTP26incluk8cronexpr9FieldExpr7LastDow(_d));
+              break;
+            }
+            case 5: {
+              const _NthDowOfMonth = _rule;
+              const _d$2 = _NthDowOfMonth._0;
+              const _n = _NthDowOfMonth._1;
+              _tmp = new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE2Ok(new _M0DTP26incluk8cronexpr9FieldExpr6NthDow(_d$2, _n));
+              break;
+            }
+            default: {
+              _tmp = new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err(new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue(field_name, item));
+            }
+          }
+          return _tmp;
+        }
+      } else {
+        const _Err = _bind;
+        const _e = _Err._0;
+        return new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err(_e);
+      }
+    }
+    const slash_parts = _M0FP26incluk8cronexpr15split__by__char(item, 47);
+    if (slash_parts.len > 2) {
+      return new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err(new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue(field_name, item));
+    }
+    if (0 >= slash_parts.len) {
+      $panic();
+    }
+    const base_str = slash_parts.buf[0];
+    let base_node;
+    if (base_str === "*") {
+      base_node = _M0DTP26incluk8cronexpr9FieldExpr8Wildcard__;
+    } else {
+      if (base_str === "?") {
+        base_node = _M0DTP26incluk8cronexpr9FieldExpr10NoSpecific__;
+      } else {
+        const dash_parts = _M0FP26incluk8cronexpr15split__by__char(base_str, 45);
+        if (dash_parts.len > 2) {
+          return new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err(new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue(field_name, item));
+        } else {
+          if (dash_parts.len === 2) {
+            if (0 >= dash_parts.len) {
+              $panic();
+            }
+            const _bind = _M0FP26incluk8cronexpr11parse__atom(field_name, dash_parts.buf[0], min, max, allow_month_alias, allow_dow_alias);
+            let s_val;
+            if (_bind.$tag === 1) {
+              const _Ok = _bind;
+              s_val = _Ok._0;
+            } else {
+              const _Err = _bind;
+              const _e = _Err._0;
+              return new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err(_e);
+            }
+            if (1 >= dash_parts.len) {
+              $panic();
+            }
+            const e_raw = dash_parts.buf[1];
+            let e_val;
+            if (allow_dow_alias && e_raw === "7") {
+              e_val = 7;
+            } else {
+              const _bind$2 = _M0FP26incluk8cronexpr11parse__atom(field_name, e_raw, min, max, allow_month_alias, allow_dow_alias);
+              if (_bind$2.$tag === 1) {
+                const _Ok = _bind$2;
+                e_val = _Ok._0;
+              } else {
+                const _Err = _bind$2;
+                const _e = _Err._0;
+                return new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err(_e);
+              }
+            }
+            if (s_val > e_val) {
+              return new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err(new _M0DTP26incluk8cronexpr9CronError12InvalidRange(field_name, s_val, e_val));
+            }
+            base_node = new _M0DTP26incluk8cronexpr9FieldExpr5Range(s_val, e_val);
+          } else {
+            const _bind = _M0FP26incluk8cronexpr11parse__atom(field_name, base_str, min, max, allow_month_alias, allow_dow_alias);
+            if (_bind.$tag === 1) {
+              const _Ok = _bind;
+              const _v = _Ok._0;
+              base_node = new _M0DTP26incluk8cronexpr9FieldExpr7Literal(_v);
+            } else {
+              const _Err = _bind;
+              const _e = _Err._0;
+              return new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err(_e);
+            }
+          }
+        }
+      }
+    }
+    if (slash_parts.len === 2) {
+      if (1 >= slash_parts.len) {
+        $panic();
+      }
+      const _bind = _M0FP26incluk8cronexpr18parse__nonneg__int(slash_parts.buf[1]);
+      if (_bind === undefined) {
+        return new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err(new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue(field_name, item));
+      } else {
+        const _Some = _bind;
+        const _step = _Some;
+        return _step <= 0 ? new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE3Err(new _M0DTP26incluk8cronexpr9CronError11InvalidStep(field_name, _step)) : new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE2Ok(new _M0DTP26incluk8cronexpr9FieldExpr4Step(base_node, _step));
+      }
+    } else {
+      return new _M0DTPB6ResultGRP26incluk8cronexpr9FieldExprRP26incluk8cronexpr9CronErrorE2Ok(base_node);
+    }
+  }
+  function _M0FP26incluk8cronexpr17parse__field__ast(field_name, raw, min, max, allow_month_alias, allow_dow_alias, allow_dom_special) {
+    if (raw.length === 0) {
+      return new _M0DTPB6ResultGRP26incluk8cronexpr8FieldAstRP26incluk8cronexpr9CronErrorE3Err(new _M0DTP26incluk8cronexpr9CronError17InvalidFieldValue(field_name, raw));
+    }
+    const nodes = new _M0TPB5ArrayGRP26incluk8cronexpr9FieldExprE([], 0);
+    const _bind = _M0FP26incluk8cronexpr15split__by__char(raw, 44);
+    const _bind$2 = _bind.len;
+    const _bind$3 = _bind.buf;
+    let _tmp = 0;
+    while (true) {
+      const _ = _tmp;
+      if (_ < _bind$2) {
+        const item = _bind$3[_];
+        const _bind$4 = _M0FP26incluk8cronexpr23parse__field__ast__item(field_name, item, min, max, allow_month_alias, allow_dow_alias, allow_dom_special);
+        if (_bind$4.$tag === 1) {
+          const _Ok = _bind$4;
+          const _n = _Ok._0;
+          _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(nodes, _n);
+        } else {
+          const _Err = _bind$4;
+          const _e = _Err._0;
+          return new _M0DTPB6ResultGRP26incluk8cronexpr8FieldAstRP26incluk8cronexpr9CronErrorE3Err(_e);
+        }
+        _tmp = _ + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    return new _M0DTPB6ResultGRP26incluk8cronexpr8FieldAstRP26incluk8cronexpr9CronErrorE2Ok(new _M0TP26incluk8cronexpr8FieldAst(field_name, min, max, nodes));
+  }
+  function _M0FP26incluk8cronexpr18parse__ast_2einnerN10make__spanS7145(expr, source_name, line, err) {
+    const _bind = _M0FP26incluk8cronexpr22locate__error__columns(expr, err);
+    const _cs = _bind._0;
+    const _ce = _bind._1;
+    return new _M0TP26incluk8cronexpr14DiagnosticSpan(source_name, line, _cs, _ce, expr, err);
+  }
+  function _M0FP26incluk8cronexpr18parse__ast_2einner(expr, source_name, line) {
+    const tokens = _M0FP26incluk8cronexpr17split__whitespace(expr);
+    if (tokens.len === 0) {
+      return new _M0DTPB6ResultGRP26incluk8cronexpr7CronAstRP26incluk8cronexpr14DiagnosticSpanE3Err(_M0FP26incluk8cronexpr18parse__ast_2einnerN10make__spanS7145(expr, source_name, line, _M0DTP26incluk8cronexpr9CronError15EmptyExpression__));
+    }
+    let normalized;
+    if (tokens.len === 1) {
+      if (0 >= tokens.len) {
+        $panic();
+      }
+      normalized = _M0FP26incluk8cronexpr17split__whitespace(_M0FP26incluk8cronexpr13expand__macro(tokens.buf[0]));
+    } else {
+      normalized = tokens;
+    }
+    let has_seconds;
+    let has_year;
+    _L: {
+      const _bind = normalized.len;
+      switch (_bind) {
+        case 5: {
+          has_seconds = false;
+          has_year = false;
+          break _L;
+        }
+        case 6: {
+          has_seconds = true;
+          has_year = false;
+          break _L;
+        }
+        case 7: {
+          has_seconds = true;
+          has_year = true;
+          break _L;
+        }
+        default: {
+          return new _M0DTPB6ResultGRP26incluk8cronexpr7CronAstRP26incluk8cronexpr14DiagnosticSpanE3Err(_M0FP26incluk8cronexpr18parse__ast_2einnerN10make__spanS7145(expr, source_name, line, new _M0DTP26incluk8cronexpr9CronError17InvalidFieldCount(_bind)));
+        }
+      }
+    }
+    const off = has_seconds ? 1 : 0;
+    let second;
+    if (has_seconds) {
+      if (0 >= normalized.len) {
+        $panic();
+      }
+      const _bind = _M0FP26incluk8cronexpr17parse__field__ast("second", normalized.buf[0], 0, 59, false, false, false);
+      if (_bind.$tag === 1) {
+        const _Ok = _bind;
+        const _f = _Ok._0;
+        second = _f;
+      } else {
+        const _Err = _bind;
+        const _e = _Err._0;
+        return new _M0DTPB6ResultGRP26incluk8cronexpr7CronAstRP26incluk8cronexpr14DiagnosticSpanE3Err(_M0FP26incluk8cronexpr18parse__ast_2einnerN10make__spanS7145(expr, source_name, line, _e));
+      }
+    } else {
+      second = undefined;
+    }
+    if (off < 0 || off >= normalized.len) {
+      $panic();
+    }
+    const _bind = _M0FP26incluk8cronexpr17parse__field__ast("minute", normalized.buf[off], 0, 59, false, false, false);
+    let minute;
+    if (_bind.$tag === 1) {
+      const _Ok = _bind;
+      minute = _Ok._0;
+    } else {
+      const _Err = _bind;
+      const _e = _Err._0;
+      return new _M0DTPB6ResultGRP26incluk8cronexpr7CronAstRP26incluk8cronexpr14DiagnosticSpanE3Err(_M0FP26incluk8cronexpr18parse__ast_2einnerN10make__spanS7145(expr, source_name, line, _e));
+    }
+    const _bind$2 = off + 1 | 0;
+    if (_bind$2 < 0 || _bind$2 >= normalized.len) {
+      $panic();
+    }
+    const _bind$3 = _M0FP26incluk8cronexpr17parse__field__ast("hour", normalized.buf[_bind$2], 0, 23, false, false, false);
+    let hour;
+    if (_bind$3.$tag === 1) {
+      const _Ok = _bind$3;
+      hour = _Ok._0;
+    } else {
+      const _Err = _bind$3;
+      const _e = _Err._0;
+      return new _M0DTPB6ResultGRP26incluk8cronexpr7CronAstRP26incluk8cronexpr14DiagnosticSpanE3Err(_M0FP26incluk8cronexpr18parse__ast_2einnerN10make__spanS7145(expr, source_name, line, _e));
+    }
+    const _bind$4 = off + 2 | 0;
+    if (_bind$4 < 0 || _bind$4 >= normalized.len) {
+      $panic();
+    }
+    const _bind$5 = _M0FP26incluk8cronexpr17parse__field__ast("day_of_month", normalized.buf[_bind$4], 1, 31, false, false, true);
+    let day_of_month;
+    if (_bind$5.$tag === 1) {
+      const _Ok = _bind$5;
+      day_of_month = _Ok._0;
+    } else {
+      const _Err = _bind$5;
+      const _e = _Err._0;
+      return new _M0DTPB6ResultGRP26incluk8cronexpr7CronAstRP26incluk8cronexpr14DiagnosticSpanE3Err(_M0FP26incluk8cronexpr18parse__ast_2einnerN10make__spanS7145(expr, source_name, line, _e));
+    }
+    const _bind$6 = off + 3 | 0;
+    if (_bind$6 < 0 || _bind$6 >= normalized.len) {
+      $panic();
+    }
+    const _bind$7 = _M0FP26incluk8cronexpr17parse__field__ast("month", normalized.buf[_bind$6], 1, 12, true, false, false);
+    let month;
+    if (_bind$7.$tag === 1) {
+      const _Ok = _bind$7;
+      month = _Ok._0;
+    } else {
+      const _Err = _bind$7;
+      const _e = _Err._0;
+      return new _M0DTPB6ResultGRP26incluk8cronexpr7CronAstRP26incluk8cronexpr14DiagnosticSpanE3Err(_M0FP26incluk8cronexpr18parse__ast_2einnerN10make__spanS7145(expr, source_name, line, _e));
+    }
+    const _bind$8 = off + 4 | 0;
+    if (_bind$8 < 0 || _bind$8 >= normalized.len) {
+      $panic();
+    }
+    const _bind$9 = _M0FP26incluk8cronexpr17parse__field__ast("day_of_week", normalized.buf[_bind$8], 0, 6, false, true, false);
+    let day_of_week;
+    if (_bind$9.$tag === 1) {
+      const _Ok = _bind$9;
+      day_of_week = _Ok._0;
+    } else {
+      const _Err = _bind$9;
+      const _e = _Err._0;
+      return new _M0DTPB6ResultGRP26incluk8cronexpr7CronAstRP26incluk8cronexpr14DiagnosticSpanE3Err(_M0FP26incluk8cronexpr18parse__ast_2einnerN10make__spanS7145(expr, source_name, line, _e));
+    }
+    let year;
+    if (has_year) {
+      if (6 >= normalized.len) {
+        $panic();
+      }
+      const _bind$10 = _M0FP26incluk8cronexpr17parse__field__ast("year", normalized.buf[6], 1970, 2999, false, false, false);
+      if (_bind$10.$tag === 1) {
+        const _Ok = _bind$10;
+        const _f = _Ok._0;
+        year = _f;
+      } else {
+        const _Err = _bind$10;
+        const _e = _Err._0;
+        return new _M0DTPB6ResultGRP26incluk8cronexpr7CronAstRP26incluk8cronexpr14DiagnosticSpanE3Err(_M0FP26incluk8cronexpr18parse__ast_2einnerN10make__spanS7145(expr, source_name, line, _e));
+      }
+    } else {
+      year = undefined;
+    }
+    return new _M0DTPB6ResultGRP26incluk8cronexpr7CronAstRP26incluk8cronexpr14DiagnosticSpanE2Ok(new _M0TP26incluk8cronexpr7CronAst(has_seconds, second, minute, hour, day_of_month, month, day_of_week, year));
   }
   function _M0FP26incluk8cronexpr18fnv1a__range__pick(seed_key, salt, low, high) {
     if (high <= low) {
@@ -18397,7 +19665,7 @@
         const _tmp$2 = hash;
         const _p$2 = _decoded_char;
         hash = BigInt.asUintN(64, _tmp$2 ^ BigInt.asUintN(64, BigInt(_p$2)));
-        hash = BigInt.asUintN(64, hash * _M0FP26incluk8cronexpr18fnv1a__range__pickN5primeS6613);
+        hash = BigInt.asUintN(64, hash * _M0FP26incluk8cronexpr18fnv1a__range__pickN5primeS7204);
         _tmp = _decoded_next_string_index;
         continue;
       } else {
@@ -18405,7 +19673,7 @@
       }
     }
     hash = BigInt.asUintN(64, hash ^ 58n);
-    hash = BigInt.asUintN(64, hash * _M0FP26incluk8cronexpr18fnv1a__range__pickN5primeS6613);
+    hash = BigInt.asUintN(64, hash * _M0FP26incluk8cronexpr18fnv1a__range__pickN5primeS7204);
     const _bind$2 = salt.length;
     let _tmp$2 = 0;
     while (true) {
@@ -18441,7 +19709,7 @@
         const _tmp$3 = hash;
         const _p$2 = _decoded_char;
         hash = BigInt.asUintN(64, _tmp$3 ^ BigInt.asUintN(64, BigInt(_p$2)));
-        hash = BigInt.asUintN(64, hash * _M0FP26incluk8cronexpr18fnv1a__range__pickN5primeS6613);
+        hash = BigInt.asUintN(64, hash * _M0FP26incluk8cronexpr18fnv1a__range__pickN5primeS7204);
         _tmp$2 = _decoded_next_string_index;
         continue;
       } else {
@@ -18456,7 +19724,7 @@
   }
   function _M0FP26incluk8cronexpr21expand__hashed__token(field_name, token, min, max, seed_key) {
     const upper = _M0FP26incluk8cronexpr16to__ascii__upper(token);
-    if (!_M0MPC16string6String11has__prefix(upper, _M0FP26incluk8cronexpr21expand__hashed__tokenN6recordS6636)) {
+    if (!_M0MPC16string6String11has__prefix(upper, _M0FP26incluk8cronexpr21expand__hashed__tokenN6recordS7227)) {
       return new _M0DTPB6ResultGsRP26incluk8cronexpr9CronErrorE2Ok(token);
     }
     const slash_parts = _M0FP26incluk8cronexpr15split__by__char(upper, 47);
@@ -18582,11 +19850,11 @@
     let specs;
     switch (_bind) {
       case 5: {
-        specs = new _M0TPB5ArrayGUsiiEE([_M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6672, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6673, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6674, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6675, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6676], 5);
+        specs = new _M0TPB5ArrayGUsiiEE([_M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7263, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7264, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7265, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7266, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7267], 5);
         break;
       }
       case 6: {
-        specs = new _M0TPB5ArrayGUsiiEE([_M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6677, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6678, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6679, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6680, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6681, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS6682], 6);
+        specs = new _M0TPB5ArrayGUsiiEE([_M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7268, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7269, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7270, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7271, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7272, _M0FP26incluk8cronexpr20expand__hashed__cronN5tupleS7273], 6);
         break;
       }
       default: {
@@ -18701,19 +19969,19 @@
                     }
                   }
                 }
-                return _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS6713;
+                return _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS7304;
               }
-              return _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS6712;
+              return _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS7303;
             }
-            return _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS6711;
+            return _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS7302;
           }
-          return _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS6710;
+          return _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS7301;
         }
-        return _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS6709;
+        return _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS7300;
       }
-      return _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS6708;
+      return _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS7299;
     }
-    return _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS6707;
+    return _M0FP26incluk8cronexpr23parse__chinese__weekdayN6constrS7298;
   }
   function _M0FP26incluk8cronexpr23parse__english__weekday(word) {
     _L: {
@@ -18772,19 +20040,19 @@
                     }
                   }
                 }
-                return _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS6728;
+                return _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS7319;
               }
-              return _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS6727;
+              return _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS7318;
             }
-            return _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS6726;
+            return _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS7317;
           }
-          return _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS6725;
+          return _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS7316;
         }
-        return _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS6724;
+        return _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS7315;
       }
-      return _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS6723;
+      return _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS7314;
     }
-    return _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS6722;
+    return _M0FP26incluk8cronexpr23parse__english__weekdayN6constrS7313;
   }
   function _M0FP26incluk8cronexpr11parse__hhmm(token) {
     const parts = _M0FP26incluk8cronexpr15split__by__char(token, 58);
@@ -19546,7 +20814,7 @@
       return new _M0DTPB6ResultGURP26incluk8cronexpr14DetectedFormatRP26incluk8cronexpr8CronExprERP26incluk8cronexpr9CronErrorE3Err(_M0DTP26incluk8cronexpr9CronError15EmptyExpression__);
     }
     const upper = _M0FP26incluk8cronexpr16to__ascii__upper(trimmed);
-    if (_M0MPC16string6String11has__prefix(upper, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6863)) {
+    if (_M0MPC16string6String11has__prefix(upper, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7454)) {
       const _bind = _M0FP26incluk8cronexpr23parse__aws__eventbridge(trimmed);
       if (_bind.$tag === 1) {
         const _Ok = _bind;
@@ -19558,7 +20826,7 @@
         return new _M0DTPB6ResultGURP26incluk8cronexpr14DetectedFormatRP26incluk8cronexpr8CronExprERP26incluk8cronexpr9CronErrorE3Err(_err);
       }
     }
-    if (_M0MPC16string6String11has__prefix(upper, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6864) || _M0MPC16string6String11has__prefix(upper, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6865)) {
+    if (_M0MPC16string6String11has__prefix(upper, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7455) || _M0MPC16string6String11has__prefix(upper, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7456)) {
       const _bind = _M0FP26incluk8cronexpr12parse__rrule(trimmed);
       if (_bind.$tag === 1) {
         const _Ok = _bind;
@@ -19570,7 +20838,7 @@
         return new _M0DTPB6ResultGURP26incluk8cronexpr14DetectedFormatRP26incluk8cronexpr8CronExprERP26incluk8cronexpr9CronErrorE3Err(_err);
       }
     }
-    if (_M0MPC16string6String11has__prefix(upper, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6866) || (_M0MPC16string6String8contains(trimmed, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6867) || _M0MPC16string6String8contains(trimmed, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6868))) {
+    if (_M0MPC16string6String11has__prefix(upper, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7457) || (_M0MPC16string6String8contains(trimmed, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7458) || _M0MPC16string6String8contains(trimmed, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7459))) {
       const _bind = _M0FP26incluk8cronexpr28parse__systemd__on__calendar(trimmed);
       if (_bind.$tag === 1) {
         const _Ok = _bind;
@@ -19582,7 +20850,7 @@
         return new _M0DTPB6ResultGURP26incluk8cronexpr14DetectedFormatRP26incluk8cronexpr8CronExprERP26incluk8cronexpr9CronErrorE3Err(_err);
       }
     }
-    if (_M0MPC16string6String11has__prefix(trimmed, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6869)) {
+    if (_M0MPC16string6String11has__prefix(trimmed, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7460)) {
       const _bind = _M0FP26incluk8cronexpr5parse(trimmed);
       if (_bind.$tag === 1) {
         const _Ok = _bind;
@@ -19604,7 +20872,7 @@
       if (_ < _bind) {
         const tok = _bind$2[_];
         const tu = _M0FP26incluk8cronexpr16to__ascii__upper(tok);
-        if (tu === "H" || (_M0MPC16string6String11has__prefix(tu, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6870) || _M0MPC16string6String11has__prefix(tu, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS6871))) {
+        if (tu === "H" || (_M0MPC16string6String11has__prefix(tu, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7461) || _M0MPC16string6String11has__prefix(tu, _M0FP26incluk8cronexpr19parse__auto_2einnerN6recordS7462))) {
           has_h = true;
           break;
         }
@@ -19660,162 +20928,6 @@
       return new _M0DTPB6ResultGURP26incluk8cronexpr14DetectedFormatRP26incluk8cronexpr8CronExprERP26incluk8cronexpr9CronErrorE3Err(_err);
     }
   }
-  function _M0FP26incluk8cronexpr29field__name__to__token__index(field_name, token_count) {
-    const has_sec = token_count >= 6;
-    const off = has_sec ? 1 : 0;
-    switch (field_name) {
-      case "second": {
-        return 0;
-      }
-      case "minute": {
-        return off;
-      }
-      case "hour": {
-        return off + 1 | 0;
-      }
-      case "day_of_month": {
-        return off + 2 | 0;
-      }
-      case "month": {
-        return off + 3 | 0;
-      }
-      case "day_of_week": {
-        return off + 4 | 0;
-      }
-      case "year": {
-        return 6;
-      }
-      default: {
-        return 0;
-      }
-    }
-  }
-  function _M0FP26incluk8cronexpr22lex__whitespace__spans(line) {
-    const out = new _M0TPB5ArrayGUsiiEE([], 0);
-    const sb = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-    let in_tok = false;
-    let tok_start = 1;
-    let col = 1;
-    const _bind = line.length;
-    let _tmp = 0;
-    while (true) {
-      const _string_index = _tmp;
-      if (_string_index < _bind) {
-        let _decoded_next_string_index;
-        let _decoded_char;
-        _L: {
-          const _bind$2 = line.charCodeAt(_string_index);
-          if (_bind$2 >= 55296 && _bind$2 <= 56319 && (_string_index + 1 | 0) < _bind) {
-            const _bind$3 = line.charCodeAt(_string_index + 1 | 0);
-            if (_bind$3 >= 56320 && _bind$3 <= 57343) {
-              const _tmp$2 = _string_index + 2 | 0;
-              const _p = (((Math.imul(_bind$2 - 55296 | 0, 1024) | 0) + _bind$3 | 0) - 56320 | 0) + 65536 | 0;
-              _decoded_next_string_index = _tmp$2;
-              _decoded_char = _p;
-              break _L;
-            } else {
-              const _tmp$2 = _string_index + 1 | 0;
-              const _p = _bind$2;
-              _decoded_next_string_index = _tmp$2;
-              _decoded_char = _p;
-              break _L;
-            }
-          } else {
-            const _tmp$2 = _string_index + 1 | 0;
-            const _p = _bind$2;
-            _decoded_next_string_index = _tmp$2;
-            _decoded_char = _p;
-            break _L;
-          }
-        }
-        if (_decoded_char === 32 || (_decoded_char === 9 || (_decoded_char === 13 || _decoded_char === 10))) {
-          if (in_tok) {
-            _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(out, { _0: sb.val, _1: tok_start, _2: col - 1 | 0 });
-            sb.val = "";
-            in_tok = false;
-          }
-        } else {
-          if (!in_tok) {
-            tok_start = col;
-            in_tok = true;
-          }
-          _M0IPB13StringBuilderPB6Logger11write__char(sb, _decoded_char);
-        }
-        col = col + 1 | 0;
-        _tmp = _decoded_next_string_index;
-        continue;
-      } else {
-        break;
-      }
-    }
-    if (in_tok) {
-      _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(out, { _0: sb.val, _1: tok_start, _2: col - 1 | 0 });
-    }
-    return out;
-  }
-  function _M0FP26incluk8cronexpr22locate__error__columns(raw_line, err) {
-    const spans = _M0FP26incluk8cronexpr22lex__whitespace__spans(raw_line);
-    if (spans.len === 0) {
-      return _M0FP26incluk8cronexpr22locate__error__columnsN5tupleS6937;
-    }
-    let target_field;
-    switch (err.$tag) {
-      case 2: {
-        const _InvalidFieldValue = err;
-        const _f = _InvalidFieldValue._0;
-        target_field = _f;
-        break;
-      }
-      case 3: {
-        const _OutOfRange = err;
-        const _f$2 = _OutOfRange._0;
-        target_field = _f$2;
-        break;
-      }
-      case 4: {
-        const _InvalidStep = err;
-        const _f$3 = _InvalidStep._0;
-        target_field = _f$3;
-        break;
-      }
-      case 5: {
-        const _InvalidRange = err;
-        const _f$4 = _InvalidRange._0;
-        target_field = _f$4;
-        break;
-      }
-      default: {
-        target_field = undefined;
-      }
-    }
-    if (target_field === undefined) {
-    } else {
-      const _Some = target_field;
-      const _fname = _Some;
-      const idx = _M0FP26incluk8cronexpr29field__name__to__token__index(_fname, spans.len);
-      if (idx >= 0 && idx < spans.len) {
-        if (idx < 0 || idx >= spans.len) {
-          $panic();
-        }
-        const _bind = spans.buf[idx];
-        const _cs = _bind._1;
-        const _ce = _bind._2;
-        return { _0: _cs, _1: _ce };
-      }
-    }
-    if (0 >= spans.len) {
-      $panic();
-    }
-    const _bind = spans.buf[0];
-    const _first_s = _bind._1;
-    const _bind$2 = spans.len - 1 | 0;
-    if (_bind$2 < 0 || _bind$2 >= spans.len) {
-      $panic();
-    }
-    const _bind$3 = spans.buf[_bind$2];
-    const _last_e = _bind$3._2;
-    return { _0: _first_s, _1: _last_e };
-  }
   function _M0FP26incluk8cronexpr25parse__with__span_2einner(expr, source_name, line) {
     const _bind = _M0FP26incluk8cronexpr5parse(expr);
     if (_bind.$tag === 1) {
@@ -19830,6 +20942,463 @@
       const _ce = _bind$2._1;
       return new _M0DTPB6ResultGRP26incluk8cronexpr8CronExprRP26incluk8cronexpr14DiagnosticSpanE3Err(new _M0TP26incluk8cronexpr14DiagnosticSpan(source_name, line, _cs, _ce, expr, _err));
     }
+  }
+  function _M0FP26incluk8cronexpr17fold__field__node(node, min, max) {
+    switch (node.$tag) {
+      case 3: {
+        const _Range = node;
+        const _a = _Range._0;
+        const _b = _Range._1;
+        return _a === _b ? new _M0DTP26incluk8cronexpr9FieldExpr7Literal(_a) : _a === min && _b === max ? _M0DTP26incluk8cronexpr9FieldExpr8Wildcard__ : new _M0DTP26incluk8cronexpr9FieldExpr5Range(_a, _b);
+      }
+      case 4: {
+        const _Step = node;
+        const _inner = _Step._0;
+        const _step = _Step._1;
+        const folded_inner = _M0FP26incluk8cronexpr17fold__field__node(_inner, min, max);
+        if (_step === 1) {
+          if (folded_inner.$tag === 2) {
+            const _Literal = folded_inner;
+            const _v = _Literal._0;
+            return _v === min ? _M0DTP26incluk8cronexpr9FieldExpr8Wildcard__ : new _M0DTP26incluk8cronexpr9FieldExpr5Range(_v, max);
+          } else {
+            return folded_inner;
+          }
+        } else {
+          return new _M0DTP26incluk8cronexpr9FieldExpr4Step(folded_inner, _step);
+        }
+      }
+      default: {
+        return node;
+      }
+    }
+  }
+  function _M0MP26incluk8cronexpr8FieldAst15fold__constants(self) {
+    const intervals = new _M0TPB5ArrayGUiiEE([], 0);
+    const others = new _M0TPB5ArrayGRP26incluk8cronexpr9FieldExprE([], 0);
+    const _bind = self.nodes;
+    const _bind$2 = _bind.len;
+    const _bind$3 = _bind.buf;
+    let _tmp = 0;
+    while (true) {
+      const _ = _tmp;
+      if (_ < _bind$2) {
+        const raw_n = _bind$3[_];
+        const n = _M0FP26incluk8cronexpr17fold__field__node(raw_n, self.min, self.max);
+        switch (n.$tag) {
+          case 0: {
+            return new _M0TP26incluk8cronexpr8FieldAst(self.field_name, self.min, self.max, new _M0TPB5ArrayGRP26incluk8cronexpr9FieldExprE([_M0DTP26incluk8cronexpr9FieldExpr8Wildcard__], 1));
+          }
+          case 1: {
+            return new _M0TP26incluk8cronexpr8FieldAst(self.field_name, self.min, self.max, new _M0TPB5ArrayGRP26incluk8cronexpr9FieldExprE([_M0DTP26incluk8cronexpr9FieldExpr10NoSpecific__], 1));
+          }
+          case 2: {
+            const _Literal = n;
+            const _v = _Literal._0;
+            _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(intervals, { _0: _v, _1: _v });
+            break;
+          }
+          case 3: {
+            const _Range = n;
+            const _a = _Range._0;
+            const _b = _Range._1;
+            if (self.field_name === "day_of_week" && _b === 7) {
+              _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(intervals, _M0MP26incluk8cronexpr8FieldAst15fold__constantsN5tupleS7533);
+              if (_a <= 6) {
+                _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(intervals, { _0: _a, _1: 6 });
+              }
+            } else {
+              _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(intervals, { _0: _a, _1: _b });
+            }
+            break;
+          }
+          default: {
+            if (!_M0MPC15array5Array8containsGRP26incluk8cronexpr9FieldExprE(others, n)) {
+              _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(others, n);
+            }
+          }
+        }
+        _tmp = _ + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    _M0MPC15array5Array8sort__byGUiiEE(intervals, (x, y) => x._0 !== y._0 ? $compare_int(x._0, y._0) : $compare_int(x._1, y._1));
+    const merged = new _M0TPB5ArrayGUiiEE([], 0);
+    const _bind$4 = intervals.len;
+    const _bind$5 = intervals.buf;
+    let _tmp$2 = 0;
+    while (true) {
+      const _ = _tmp$2;
+      if (_ < _bind$4) {
+        const iv = _bind$5[_];
+        if (merged.len === 0) {
+          _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(merged, iv);
+        } else {
+          const last_idx = merged.len - 1 | 0;
+          if (last_idx < 0 || last_idx >= merged.len) {
+            $panic();
+          }
+          const prev = merged.buf[last_idx];
+          if (iv._0 <= (prev._1 + 1 | 0)) {
+            const new_end = iv._1 > prev._1 ? iv._1 : prev._1;
+            const _bind$6 = { _0: prev._0, _1: new_end };
+            if (last_idx < 0 || last_idx >= merged.len) {
+              $panic();
+            }
+            merged.buf[last_idx] = _bind$6;
+          } else {
+            _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(merged, iv);
+          }
+        }
+        _tmp$2 = _ + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    let _tmp$3;
+    if (merged.len === 1) {
+      let _tmp$4;
+      if (0 >= merged.len) {
+        $panic();
+      }
+      if (merged.buf[0]._0 === self.min) {
+        let _tmp$5;
+        if (0 >= merged.len) {
+          $panic();
+        }
+        if (merged.buf[0]._1 === self.max) {
+          _tmp$5 = others.len === 0;
+        } else {
+          _tmp$5 = false;
+        }
+        _tmp$4 = _tmp$5;
+      } else {
+        _tmp$4 = false;
+      }
+      _tmp$3 = _tmp$4;
+    } else {
+      _tmp$3 = false;
+    }
+    if (_tmp$3) {
+      return new _M0TP26incluk8cronexpr8FieldAst(self.field_name, self.min, self.max, new _M0TPB5ArrayGRP26incluk8cronexpr9FieldExprE([_M0DTP26incluk8cronexpr9FieldExpr8Wildcard__], 1));
+    }
+    const out_nodes = new _M0TPB5ArrayGRP26incluk8cronexpr9FieldExprE([], 0);
+    const _bind$6 = merged.len;
+    const _bind$7 = merged.buf;
+    let _tmp$4 = 0;
+    while (true) {
+      const _ = _tmp$4;
+      if (_ < _bind$6) {
+        const iv = _bind$7[_];
+        if (iv._0 === iv._1) {
+          _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(out_nodes, new _M0DTP26incluk8cronexpr9FieldExpr7Literal(iv._0));
+        } else {
+          _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(out_nodes, new _M0DTP26incluk8cronexpr9FieldExpr5Range(iv._0, iv._1));
+        }
+        _tmp$4 = _ + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    const _bind$8 = others.len;
+    const _bind$9 = others.buf;
+    let _tmp$5 = 0;
+    while (true) {
+      const _ = _tmp$5;
+      if (_ < _bind$8) {
+        const o = _bind$9[_];
+        _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(out_nodes, o);
+        _tmp$5 = _ + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    return new _M0TP26incluk8cronexpr8FieldAst(self.field_name, self.min, self.max, out_nodes);
+  }
+  function _M0MP26incluk8cronexpr7CronAst15fold__constants(self) {
+    return new _M0TP26incluk8cronexpr7CronAst(self.has_seconds, _M0MPC16option6Option3mapGRP26incluk8cronexpr8FieldAstRP26incluk8cronexpr8FieldAstE(self.second, (f) => _M0MP26incluk8cronexpr8FieldAst15fold__constants(f)), _M0MP26incluk8cronexpr8FieldAst15fold__constants(self.minute), _M0MP26incluk8cronexpr8FieldAst15fold__constants(self.hour), _M0MP26incluk8cronexpr8FieldAst15fold__constants(self.day_of_month), _M0MP26incluk8cronexpr8FieldAst15fold__constants(self.month), _M0MP26incluk8cronexpr8FieldAst15fold__constants(self.day_of_week), _M0MPC16option6Option3mapGRP26incluk8cronexpr8FieldAstRP26incluk8cronexpr8FieldAstE(self.year, (f) => _M0MP26incluk8cronexpr8FieldAst15fold__constants(f)));
+  }
+  function _M0MP26incluk8cronexpr9FieldExpr13pretty__print(self) {
+    switch (self.$tag) {
+      case 0: {
+        return "*";
+      }
+      case 1: {
+        return "?";
+      }
+      case 2: {
+        const _Literal = self;
+        const _v = _Literal._0;
+        const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder, _v);
+        return _string_builder.val;
+      }
+      case 3: {
+        const _Range = self;
+        const _a = _Range._0;
+        const _b = _Range._1;
+        const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _a);
+        const _p = "-";
+        _string_builder$2.val = `${_string_builder$2.val}${_p}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _b);
+        return _string_builder$2.val;
+      }
+      case 4: {
+        const _Step = self;
+        const _base = _Step._0;
+        const _s = _Step._1;
+        const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$3, _M0MP26incluk8cronexpr9FieldExpr13pretty__print(_base));
+        const _p$2 = "/";
+        _string_builder$3.val = `${_string_builder$3.val}${_p$2}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, _s);
+        return _string_builder$3.val;
+      }
+      case 5: {
+        return "L";
+      }
+      case 6: {
+        const _LastDayMinus = self;
+        const _n = _LastDayMinus._0;
+        const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$3 = "L-";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$3}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, _n);
+        return _string_builder$4.val;
+      }
+      case 7: {
+        return "LW";
+      }
+      case 8: {
+        const _NearestWeekdayNode = self;
+        const _d = _NearestWeekdayNode._0;
+        const _string_builder$5 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$5, _d);
+        const _p$4 = "W";
+        _string_builder$5.val = `${_string_builder$5.val}${_p$4}`;
+        return _string_builder$5.val;
+      }
+      case 9: {
+        const _LastDow = self;
+        const _d$2 = _LastDow._0;
+        const _string_builder$6 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$6, _d$2);
+        const _p$5 = "L";
+        _string_builder$6.val = `${_string_builder$6.val}${_p$5}`;
+        return _string_builder$6.val;
+      }
+      default: {
+        const _NthDow = self;
+        const _d$3 = _NthDow._0;
+        const _n$2 = _NthDow._1;
+        const _string_builder$7 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$7, _d$3);
+        const _p$6 = "#";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$6}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$7, _n$2);
+        return _string_builder$7.val;
+      }
+    }
+  }
+  function _M0MP26incluk8cronexpr8FieldAst13pretty__print(self) {
+    const _p = self.nodes;
+    const _p$2 = _M0MPC15array5Array20unsafe__make__uninitGRP26incluk8cronexpr13ZonedDateTimeE(_p.len);
+    const _p$3 = _p.len;
+    const _p$4 = _p.buf;
+    let _tmp = 0;
+    while (true) {
+      const _p$5 = _tmp;
+      if (_p$5 < _p$3) {
+        const _p$6 = _p$4[_p$5];
+        const _p$7 = _M0MP26incluk8cronexpr9FieldExpr13pretty__print(_p$6);
+        _p$2.buf[_p$5] = _p$7;
+        _tmp = _p$5 + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    return _M0FP26incluk8cronexpr13join__strings(_p$2, ",");
+  }
+  function _M0MP26incluk8cronexpr7CronAst13pretty__print(self) {
+    const parts = new _M0TPB5ArrayGsE([], 0);
+    const _bind = self.second;
+    if (_bind === undefined) {
+    } else {
+      const _Some = _bind;
+      const _sf = _Some;
+      _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _M0MP26incluk8cronexpr8FieldAst13pretty__print(_sf));
+    }
+    _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _M0MP26incluk8cronexpr8FieldAst13pretty__print(self.minute));
+    _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _M0MP26incluk8cronexpr8FieldAst13pretty__print(self.hour));
+    _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _M0MP26incluk8cronexpr8FieldAst13pretty__print(self.day_of_month));
+    _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _M0MP26incluk8cronexpr8FieldAst13pretty__print(self.month));
+    _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _M0MP26incluk8cronexpr8FieldAst13pretty__print(self.day_of_week));
+    const _bind$2 = self.year;
+    if (_bind$2 === undefined) {
+    } else {
+      const _Some = _bind$2;
+      const _yf = _Some;
+      _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _M0MP26incluk8cronexpr8FieldAst13pretty__print(_yf));
+    }
+    return _M0FP26incluk8cronexpr13join__strings(parts, " ");
+  }
+  function _M0MP26incluk8cronexpr9FieldExpr9to__sexpr(self) {
+    switch (self.$tag) {
+      case 0: {
+        return "*";
+      }
+      case 1: {
+        return "?";
+      }
+      case 2: {
+        const _Literal = self;
+        const _v = _Literal._0;
+        const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder, _v);
+        return _string_builder.val;
+      }
+      case 3: {
+        const _Range = self;
+        const _a = _Range._0;
+        const _b = _Range._1;
+        const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p = "(range ";
+        _string_builder$2.val = `${_string_builder$2.val}${_p}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _a);
+        const _p$2 = " ";
+        _string_builder$2.val = `${_string_builder$2.val}${_p$2}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$2, _b);
+        const _p$3 = ")";
+        _string_builder$2.val = `${_string_builder$2.val}${_p$3}`;
+        return _string_builder$2.val;
+      }
+      case 4: {
+        const _Step = self;
+        const _base = _Step._0;
+        const _s = _Step._1;
+        const _string_builder$3 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$4 = "(step ";
+        _string_builder$3.val = `${_string_builder$3.val}${_p$4}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$3, _M0MP26incluk8cronexpr9FieldExpr9to__sexpr(_base));
+        const _p$5 = " ";
+        _string_builder$3.val = `${_string_builder$3.val}${_p$5}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$3, _s);
+        const _p$6 = ")";
+        _string_builder$3.val = `${_string_builder$3.val}${_p$6}`;
+        return _string_builder$3.val;
+      }
+      case 5: {
+        return "(last-day)";
+      }
+      case 6: {
+        const _LastDayMinus = self;
+        const _n = _LastDayMinus._0;
+        const _string_builder$4 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$7 = "(last-day-minus ";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$7}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$4, _n);
+        const _p$8 = ")";
+        _string_builder$4.val = `${_string_builder$4.val}${_p$8}`;
+        return _string_builder$4.val;
+      }
+      case 7: {
+        return "(last-weekday)";
+      }
+      case 8: {
+        const _NearestWeekdayNode = self;
+        const _d = _NearestWeekdayNode._0;
+        const _string_builder$5 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$9 = "(nearest-weekday ";
+        _string_builder$5.val = `${_string_builder$5.val}${_p$9}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$5, _d);
+        const _p$10 = ")";
+        _string_builder$5.val = `${_string_builder$5.val}${_p$10}`;
+        return _string_builder$5.val;
+      }
+      case 9: {
+        const _LastDow = self;
+        const _d$2 = _LastDow._0;
+        const _string_builder$6 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$11 = "(last-dow ";
+        _string_builder$6.val = `${_string_builder$6.val}${_p$11}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$6, _d$2);
+        const _p$12 = ")";
+        _string_builder$6.val = `${_string_builder$6.val}${_p$12}`;
+        return _string_builder$6.val;
+      }
+      default: {
+        const _NthDow = self;
+        const _d$3 = _NthDow._0;
+        const _n$2 = _NthDow._1;
+        const _string_builder$7 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$13 = "(nth-dow ";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$13}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$7, _d$3);
+        const _p$14 = " ";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$14}`;
+        _M0MPB13StringBuilder13write__objectGiE(_string_builder$7, _n$2);
+        const _p$15 = ")";
+        _string_builder$7.val = `${_string_builder$7.val}${_p$15}`;
+        return _string_builder$7.val;
+      }
+    }
+  }
+  function _M0MP26incluk8cronexpr8FieldAst9to__sexpr(self) {
+    const _p = self.nodes;
+    const _p$2 = _M0MPC15array5Array20unsafe__make__uninitGRP26incluk8cronexpr13ZonedDateTimeE(_p.len);
+    const _p$3 = _p.len;
+    const _p$4 = _p.buf;
+    let _tmp = 0;
+    while (true) {
+      const _p$5 = _tmp;
+      if (_p$5 < _p$3) {
+        const _p$6 = _p$4[_p$5];
+        const _p$7 = _M0MP26incluk8cronexpr9FieldExpr9to__sexpr(_p$6);
+        _p$2.buf[_p$5] = _p$7;
+        _tmp = _p$5 + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    const items = _p$2;
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p$5 = "(";
+    _string_builder.val = `${_string_builder.val}${_p$5}`;
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder, self.field_name);
+    const _p$6 = " ";
+    _string_builder.val = `${_string_builder.val}${_p$6}`;
+    return `${_string_builder.val}${_M0FP26incluk8cronexpr13join__strings(items, " ")})`;
+  }
+  function _M0MP26incluk8cronexpr7CronAst9to__sexpr(self) {
+    const parts = new _M0TPB5ArrayGsE([], 0);
+    const _bind = self.second;
+    if (_bind === undefined) {
+    } else {
+      const _Some = _bind;
+      const _sf = _Some;
+      _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _M0MP26incluk8cronexpr8FieldAst9to__sexpr(_sf));
+    }
+    _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _M0MP26incluk8cronexpr8FieldAst9to__sexpr(self.minute));
+    _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _M0MP26incluk8cronexpr8FieldAst9to__sexpr(self.hour));
+    _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _M0MP26incluk8cronexpr8FieldAst9to__sexpr(self.day_of_month));
+    _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _M0MP26incluk8cronexpr8FieldAst9to__sexpr(self.month));
+    _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _M0MP26incluk8cronexpr8FieldAst9to__sexpr(self.day_of_week));
+    const _bind$2 = self.year;
+    if (_bind$2 === undefined) {
+    } else {
+      const _Some = _bind$2;
+      const _yf = _Some;
+      _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(parts, _M0MP26incluk8cronexpr8FieldAst9to__sexpr(_yf));
+    }
+    return `(cron ${_M0FP26incluk8cronexpr13join__strings(parts, " ")})`;
   }
   function _M0FP26incluk8cronexpr10pad__right(s, width) {
     const len = s.length;
@@ -21179,6 +22748,346 @@
     const _p = self.year;
     return new _M0TP26incluk8cronexpr15CronExplanation(_tmp, _tmp$2, _tmp$3, !(_p === undefined), _M0MP26incluk8cronexpr8CronExpr12describe__zh(self), _M0MP26incluk8cronexpr8CronExpr12describe__en(self), _M0MP26incluk8cronexpr8CronExpr13health__score(self), fields);
   }
+  function _M0FP26incluk8cronexpr29last__weekday__day__in__month(year, month, dow) {
+    const dim = _M0FP26incluk8cronexpr15days__in__month(year, month);
+    const last = new _M0TP26incluk8cronexpr8DateTime(year, month, dim, 0, 0, 0);
+    const last_dow = _M0MP26incluk8cronexpr8DateTime13day__of__week(last);
+    const delta = ((last_dow - dow | 0) + 7 | 0) % 7 | 0;
+    return dim - delta | 0;
+  }
+  function _M0FP26incluk8cronexpr28nth__weekday__day__in__month(year, month, dow, nth) {
+    const first = new _M0TP26incluk8cronexpr8DateTime(year, month, 1, 0, 0, 0);
+    const first_dow = _M0MP26incluk8cronexpr8DateTime13day__of__week(first);
+    const delta = ((dow - first_dow | 0) + 7 | 0) % 7 | 0;
+    return (1 + delta | 0) + (Math.imul(nth - 1 | 0, 7) | 0) | 0;
+  }
+  function _M0FP26incluk8cronexpr24iana__zone__year__params(zone, year) {
+    _L: {
+      _L$2: {
+        _L$3: {
+          switch (zone) {
+            case 0: {
+              return { _0: 0, _1: 0, _2: undefined };
+            }
+            case 1: {
+              break _L$3;
+            }
+            case 3: {
+              break _L$3;
+            }
+            case 2: {
+              return { _0: 540, _1: 540, _2: undefined };
+            }
+            case 4: {
+              return { _0: 330, _1: 330, _2: undefined };
+            }
+            case 8: {
+              break _L$2;
+            }
+            case 9: {
+              break _L$2;
+            }
+            case 10: {
+              break _L$2;
+            }
+            case 11: {
+              break _L$2;
+            }
+            case 5: {
+              break _L;
+            }
+            case 6: {
+              break _L;
+            }
+            case 7: {
+              break _L;
+            }
+            case 12: {
+              const apr_d = _M0FP26incluk8cronexpr28nth__weekday__day__in__month(year, 4, 0, 1);
+              const oct_d = _M0FP26incluk8cronexpr28nth__weekday__day__in__month(year, 10, 0, 1);
+              const end_local = new _M0TP26incluk8cronexpr8DateTime(year, 4, apr_d, 3, 0, 0);
+              const start_local = new _M0TP26incluk8cronexpr8DateTime(year, 10, oct_d, 2, 0, 0);
+              const end_utc = BigInt.asUintN(64, _M0MP26incluk8cronexpr8DateTime17to__unix__seconds(end_local) - 39600n);
+              const start_utc = BigInt.asUintN(64, _M0MP26incluk8cronexpr8DateTime17to__unix__seconds(start_local) - 36000n);
+              return { _0: 600, _1: 660, _2: { _0: start_utc, _1: end_utc } };
+            }
+            default: {
+              const apr_d$2 = _M0FP26incluk8cronexpr28nth__weekday__day__in__month(year, 4, 0, 1);
+              const sep_d = _M0FP26incluk8cronexpr29last__weekday__day__in__month(year, 9, 0);
+              const end_local$2 = new _M0TP26incluk8cronexpr8DateTime(year, 4, apr_d$2, 3, 0, 0);
+              const start_local$2 = new _M0TP26incluk8cronexpr8DateTime(year, 9, sep_d, 2, 0, 0);
+              const end_utc$2 = BigInt.asUintN(64, _M0MP26incluk8cronexpr8DateTime17to__unix__seconds(end_local$2) - 46800n);
+              const start_utc$2 = BigInt.asUintN(64, _M0MP26incluk8cronexpr8DateTime17to__unix__seconds(start_local$2) - 43200n);
+              return { _0: 720, _1: 780, _2: { _0: start_utc$2, _1: end_utc$2 } };
+            }
+          }
+        }
+        return { _0: 480, _1: 480, _2: undefined };
+      }
+      let std_off;
+      switch (zone) {
+        case 8: {
+          std_off = -300;
+          break;
+        }
+        case 9: {
+          std_off = -360;
+          break;
+        }
+        case 10: {
+          std_off = -420;
+          break;
+        }
+        default: {
+          std_off = -480;
+        }
+      }
+      const dst_off = std_off + 60 | 0;
+      const mar_d = _M0FP26incluk8cronexpr28nth__weekday__day__in__month(year, 3, 0, 2);
+      const nov_d = _M0FP26incluk8cronexpr28nth__weekday__day__in__month(year, 11, 0, 1);
+      const start_local = new _M0TP26incluk8cronexpr8DateTime(year, 3, mar_d, 2, 0, 0);
+      const end_local = new _M0TP26incluk8cronexpr8DateTime(year, 11, nov_d, 2, 0, 0);
+      const start_utc = BigInt.asUintN(64, _M0MP26incluk8cronexpr8DateTime17to__unix__seconds(start_local) - BigInt.asUintN(64, BigInt.asUintN(64, BigInt(std_off)) * 60n));
+      const end_utc = BigInt.asUintN(64, _M0MP26incluk8cronexpr8DateTime17to__unix__seconds(end_local) - BigInt.asUintN(64, BigInt.asUintN(64, BigInt(dst_off)) * 60n));
+      return { _0: std_off, _1: dst_off, _2: { _0: start_utc, _1: end_utc } };
+    }
+    const std_off = _M0IP26incluk8cronexpr8IanaZonePB2Eq5equal(zone, 5) ? 0 : 60;
+    const dst_off = std_off + 60 | 0;
+    const mar_d = _M0FP26incluk8cronexpr29last__weekday__day__in__month(year, 3, 0);
+    const oct_d = _M0FP26incluk8cronexpr29last__weekday__day__in__month(year, 10, 0);
+    const start_dt = new _M0TP26incluk8cronexpr8DateTime(year, 3, mar_d, 1, 0, 0);
+    const end_dt = new _M0TP26incluk8cronexpr8DateTime(year, 10, oct_d, 1, 0, 0);
+    return { _0: std_off, _1: dst_off, _2: { _0: _M0MP26incluk8cronexpr8DateTime17to__unix__seconds(start_dt), _1: _M0MP26incluk8cronexpr8DateTime17to__unix__seconds(end_dt) } };
+  }
+  function _M0MP26incluk8cronexpr8IanaZone15offset__at__utc(self, utc_seconds) {
+    let days;
+    if (BigInt.asIntN(64, utc_seconds) >= BigInt.asIntN(64, 0n)) {
+      if (86400n === 0n) {
+        $panic();
+      }
+      days = BigInt.asUintN(64, BigInt.asIntN(64, utc_seconds) / BigInt.asIntN(64, 86400n));
+    } else {
+      days = 0n;
+    }
+    const _bind = _M0FP26incluk8cronexpr17civil__from__days(days);
+    const _utc_year = _bind._0;
+    const _bind$2 = _M0FP26incluk8cronexpr24iana__zone__year__params(self, _utc_year);
+    const _std_off = _bind$2._0;
+    const _dst_off = _bind$2._1;
+    const _trans = _bind$2._2;
+    if (_trans === undefined) {
+      return { _0: _std_off, _1: false };
+    } else {
+      const _Some = _trans;
+      const _x = _Some;
+      const _start_utc = _x._0;
+      const _end_utc = _x._1;
+      const in_dst = BigInt.asIntN(64, _start_utc) < BigInt.asIntN(64, _end_utc) ? BigInt.asIntN(64, utc_seconds) >= BigInt.asIntN(64, _start_utc) && BigInt.asIntN(64, utc_seconds) < BigInt.asIntN(64, _end_utc) : BigInt.asIntN(64, utc_seconds) < BigInt.asIntN(64, _end_utc) || BigInt.asIntN(64, utc_seconds) >= BigInt.asIntN(64, _start_utc);
+      return in_dst ? { _0: _dst_off, _1: true } : { _0: _std_off, _1: false };
+    }
+  }
+  function _M0MP26incluk8cronexpr8IanaZone14resolve__local(self, local_dt) {
+    const _bind = _M0FP26incluk8cronexpr24iana__zone__year__params(self, local_dt.year);
+    const _std_off = _bind._0;
+    const _dst_off = _bind._1;
+    const _trans = _bind._2;
+    const wall_secs = _M0MP26incluk8cronexpr8DateTime17to__unix__seconds(local_dt);
+    const cand_std_utc = BigInt.asUintN(64, wall_secs - BigInt.asUintN(64, BigInt.asUintN(64, BigInt(_std_off)) * 60n));
+    if (_trans === undefined) {
+      return new _M0DTP26incluk8cronexpr18WallTimeResolution11Unambiguous(cand_std_utc, _std_off, false);
+    } else {
+      const cand_dst_utc = BigInt.asUintN(64, wall_secs - BigInt.asUintN(64, BigInt.asUintN(64, BigInt(_dst_off)) * 60n));
+      const _bind$2 = _M0MP26incluk8cronexpr8IanaZone15offset__at__utc(self, cand_dst_utc);
+      const _dst_at_dst = _bind$2._1;
+      const _bind$3 = _M0MP26incluk8cronexpr8IanaZone15offset__at__utc(self, cand_std_utc);
+      const _dst_at_std = _bind$3._1;
+      if (_dst_at_dst === false) {
+        if (_dst_at_std === false) {
+          return new _M0DTP26incluk8cronexpr18WallTimeResolution11Unambiguous(cand_std_utc, _std_off, false);
+        } else {
+          const _bind$4 = _M0FP26incluk8cronexpr24iana__zone__year__params(self, local_dt.year);
+          const _tr_opt = _bind$4._2;
+          let post_gap_utc;
+          if (_tr_opt === undefined) {
+            post_gap_utc = cand_std_utc;
+          } else {
+            const _Some = _tr_opt;
+            const _x = _Some;
+            post_gap_utc = _x._0;
+          }
+          return new _M0DTP26incluk8cronexpr18WallTimeResolution16SpringForwardGap(post_gap_utc, _dst_off);
+        }
+      } else {
+        if (_dst_at_std === true) {
+          return new _M0DTP26incluk8cronexpr18WallTimeResolution11Unambiguous(cand_dst_utc, _dst_off, true);
+        } else {
+          return new _M0DTP26incluk8cronexpr18WallTimeResolution12FallBackFold(cand_dst_utc, _dst_off, cand_std_utc, _std_off);
+        }
+      }
+    }
+  }
+  function _M0MP26incluk8cronexpr8IanaZone14utc__to__local(self, utc_dt) {
+    const utc_ts = _M0MP26incluk8cronexpr8DateTime17to__unix__seconds(utc_dt);
+    const _bind = _M0MP26incluk8cronexpr8IanaZone15offset__at__utc(self, utc_ts);
+    const _off_mins = _bind._0;
+    const local_ts = BigInt.asUintN(64, utc_ts + BigInt.asUintN(64, BigInt.asUintN(64, BigInt(_off_mins)) * 60n));
+    const _bind$2 = _M0MP26incluk8cronexpr8DateTime19from__unix__seconds(local_ts);
+    if (_bind$2.$tag === 1) {
+      const _Ok = _bind$2;
+      const _local_dt = _Ok._0;
+      return new _M0DTPB6ResultGRP26incluk8cronexpr13ZonedDateTimeRP26incluk8cronexpr9CronErrorE2Ok(new _M0TP26incluk8cronexpr13ZonedDateTime(_local_dt, new _M0TP26incluk8cronexpr8TimeZone(_off_mins)));
+    } else {
+      const _Err = _bind$2;
+      const _e = _Err._0;
+      return new _M0DTPB6ResultGRP26incluk8cronexpr13ZonedDateTimeRP26incluk8cronexpr9CronErrorE3Err(_e);
+    }
+  }
+  function _M0MP26incluk8cronexpr8CronExpr22next__in__iana_2einner(self, after_utc, zone, gap_policy) {
+    const after_ts = _M0MP26incluk8cronexpr8DateTime17to__unix__seconds(after_utc);
+    const seed_utc_ts = BigInt.asIntN(64, after_ts) >= BigInt.asIntN(64, 7200n) ? BigInt.asUintN(64, after_ts - 7200n) : 0n;
+    const _bind = _M0MP26incluk8cronexpr8DateTime19from__unix__seconds(seed_utc_ts);
+    let seed_utc;
+    if (_bind.$tag === 1) {
+      const _Ok = _bind;
+      seed_utc = _Ok._0;
+    } else {
+      seed_utc = after_utc;
+    }
+    const _bind$2 = _M0MP26incluk8cronexpr8IanaZone14utc__to__local(zone, seed_utc);
+    let cursor_wall;
+    if (_bind$2.$tag === 1) {
+      const _Ok = _bind$2;
+      const _z = _Ok._0;
+      cursor_wall = _z.local_time;
+    } else {
+      cursor_wall = after_utc;
+    }
+    let _tmp = 0;
+    while (true) {
+      const iter = _tmp;
+      if (iter < 5000) {
+        _L: {
+          const _bind$3 = _M0MP26incluk8cronexpr8CronExpr4next(self, cursor_wall);
+          let cand_wall;
+          if (_bind$3 === undefined) {
+            return undefined;
+          } else {
+            const _Some = _bind$3;
+            cand_wall = _Some;
+          }
+          cursor_wall = cand_wall;
+          const _bind$4 = _M0MP26incluk8cronexpr8IanaZone14resolve__local(zone, cand_wall);
+          switch (_bind$4.$tag) {
+            case 0: {
+              const _Unambiguous = _bind$4;
+              const _u_ts = _Unambiguous._0;
+              const _off = _Unambiguous._1;
+              if (BigInt.asIntN(64, _u_ts) > BigInt.asIntN(64, after_ts)) {
+                const _bind$5 = _M0MP26incluk8cronexpr8DateTime19from__unix__seconds(_u_ts);
+                const _bind$6 = _M0MP26incluk8cronexpr8DateTime19from__unix__seconds(BigInt.asUintN(64, _u_ts + BigInt.asUintN(64, BigInt.asUintN(64, BigInt(_off)) * 60n)));
+                if (_bind$5.$tag === 1) {
+                  const _Ok = _bind$5;
+                  const _u_dt = _Ok._0;
+                  if (_bind$6.$tag === 1) {
+                    const _Ok$2 = _bind$6;
+                    const _loc_dt = _Ok$2._0;
+                    return { _0: _u_dt, _1: new _M0TP26incluk8cronexpr13ZonedDateTime(_loc_dt, new _M0TP26incluk8cronexpr8TimeZone(_off)) };
+                  }
+                }
+              }
+              break;
+            }
+            case 1: {
+              const _SpringForwardGap = _bind$4;
+              const _post_gap_utc = _SpringForwardGap._0;
+              const _dst_off = _SpringForwardGap._1;
+              if (gap_policy === 0) {
+                break _L;
+              } else {
+                if (BigInt.asIntN(64, _post_gap_utc) > BigInt.asIntN(64, after_ts)) {
+                  const _bind$5 = _M0MP26incluk8cronexpr8DateTime19from__unix__seconds(_post_gap_utc);
+                  const _bind$6 = _M0MP26incluk8cronexpr8DateTime19from__unix__seconds(BigInt.asUintN(64, _post_gap_utc + BigInt.asUintN(64, BigInt.asUintN(64, BigInt(_dst_off)) * 60n)));
+                  if (_bind$5.$tag === 1) {
+                    const _Ok = _bind$5;
+                    const _u_dt = _Ok._0;
+                    if (_bind$6.$tag === 1) {
+                      const _Ok$2 = _bind$6;
+                      const _loc_dt = _Ok$2._0;
+                      return { _0: _u_dt, _1: new _M0TP26incluk8cronexpr13ZonedDateTime(_loc_dt, new _M0TP26incluk8cronexpr8TimeZone(_dst_off)) };
+                    }
+                  }
+                }
+              }
+              break;
+            }
+            default: {
+              const _FallBackFold = _bind$4;
+              const _first_utc = _FallBackFold._0;
+              const _dst_off$2 = _FallBackFold._1;
+              if (BigInt.asIntN(64, _first_utc) > BigInt.asIntN(64, after_ts)) {
+                const _bind$5 = _M0MP26incluk8cronexpr8DateTime19from__unix__seconds(_first_utc);
+                const _bind$6 = _M0MP26incluk8cronexpr8DateTime19from__unix__seconds(BigInt.asUintN(64, _first_utc + BigInt.asUintN(64, BigInt.asUintN(64, BigInt(_dst_off$2)) * 60n)));
+                if (_bind$5.$tag === 1) {
+                  const _Ok = _bind$5;
+                  const _u_dt = _Ok._0;
+                  if (_bind$6.$tag === 1) {
+                    const _Ok$2 = _bind$6;
+                    const _loc_dt = _Ok$2._0;
+                    return { _0: _u_dt, _1: new _M0TP26incluk8cronexpr13ZonedDateTime(_loc_dt, new _M0TP26incluk8cronexpr8TimeZone(_dst_off$2)) };
+                  }
+                }
+              }
+            }
+          }
+          break _L;
+        }
+        _tmp = iter + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    return undefined;
+  }
+  function _M0MP26incluk8cronexpr8CronExpr25next__n__in__iana_2einner(self, after_utc, zone, count, gap_policy) {
+    const out = new _M0TPB5ArrayGURP26incluk8cronexpr8DateTimeRP26incluk8cronexpr13ZonedDateTimeEE([], 0);
+    if (count <= 0) {
+      return out;
+    }
+    let cur = after_utc;
+    let _tmp = 0;
+    while (true) {
+      const i = _tmp;
+      if (i < count) {
+        const _bind = _M0MP26incluk8cronexpr8CronExpr22next__in__iana_2einner(self, cur, zone, gap_policy);
+        if (_bind === undefined) {
+          break;
+        } else {
+          const _Some = _bind;
+          const _x = _Some;
+          const _u_dt = _x._0;
+          const _z_dt = _x._1;
+          _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(out, { _0: _u_dt, _1: _z_dt });
+          cur = _u_dt;
+        }
+        _tmp = i + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    return out;
+  }
+  function _M0MP26incluk8cronexpr8CronExpr17next__n__in__iana(self, after_utc, zone, count, gap_policy$46$opt) {
+    let gap_policy;
+    if (gap_policy$46$opt === undefined) {
+      gap_policy = 0;
+    } else {
+      const _Some = gap_policy$46$opt;
+      gap_policy = _Some;
+    }
+    return _M0MP26incluk8cronexpr8CronExpr25next__n__in__iana_2einner(self, after_utc, zone, count, gap_policy);
+  }
   function _M0MP26incluk8cronexpr8CronExpr23to__five__field__string(self) {
     const _bind = self.year;
     if (_bind === undefined) {
@@ -21392,14 +23301,14 @@
   function _M0MP26incluk8cronexpr4Date9add__days(self, delta_days) {
     const days = BigInt.asUintN(64, _M0FP26incluk8cronexpr17days__from__civil(self.year, self.month, self.day) + BigInt.asUintN(64, BigInt(delta_days)));
     if (BigInt.asIntN(64, days) < BigInt.asIntN(64, 0n)) {
-      return _M0MP26incluk8cronexpr4Date9add__daysN6constrS7312;
+      return _M0MP26incluk8cronexpr4Date9add__daysN6constrS8143;
     }
     const _bind = _M0FP26incluk8cronexpr17civil__from__days(days);
     const _y = _bind._0;
     const _m = _bind._1;
     const _d = _bind._2;
     if (_y > 2999) {
-      return _M0MP26incluk8cronexpr4Date9add__daysN6constrS7314;
+      return _M0MP26incluk8cronexpr4Date9add__daysN6constrS8145;
     }
     return new _M0DTPB6ResultGRP26incluk8cronexpr4DateRP26incluk8cronexpr9CronErrorE2Ok(new _M0TP26incluk8cronexpr4Date(_y, _m, _d));
   }
@@ -21658,7 +23567,7 @@
   }
   function _M0MP26incluk8cronexpr8CronExpr9to__rrule(self) {
     if (!self.day_of_month.is_wildcard && !self.day_of_week.is_wildcard) {
-      return _M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS7383;
+      return _M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS8214;
     }
     const parts = new _M0TPB5ArrayGsE([], 0);
     const freq = !self.month.is_wildcard ? "YEARLY" : !self.day_of_month.is_wildcard ? "MONTHLY" : !self.day_of_week.is_wildcard ? "WEEKLY" : !self.hour.is_wildcard ? "DAILY" : !self.minute.is_wildcard ? "HOURLY" : "MINUTELY";
@@ -21715,7 +23624,7 @@
               break;
             }
             default: {
-              return _M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS7385;
+              return _M0MP26incluk8cronexpr8CronExpr9to__rruleN6constrS8216;
             }
           }
           _tmp$2 = _ + 1 | 0;
@@ -21896,6 +23805,98 @@
     sb.val = `${sb.val}${_p$19}`;
     return sb.val;
   }
+  function _M0MP26incluk8cronexpr8IanaZone5parse(name) {
+    _L: {
+      _L$2: {
+        _L$3: {
+          _L$4: {
+            const _bind = _M0FP26incluk8cronexpr16to__ascii__upper(_M0FP26incluk8cronexpr11trim__ascii(name));
+            switch (_bind) {
+              case "UTC": {
+                break _L$4;
+              }
+              case "ETC/UTC": {
+                break _L$4;
+              }
+              case "ETC/GMT": {
+                break _L$4;
+              }
+              case "Z": {
+                break _L$4;
+              }
+              case "ASIA/SHANGHAI": {
+                break _L$3;
+              }
+              case "ASIA/CHONGQING": {
+                break _L$3;
+              }
+              case "ASIA/HONG_KONG": {
+                break _L$3;
+              }
+              case "ASIA/TAIPEI": {
+                break _L$3;
+              }
+              case "ASIA/TOKYO": {
+                return _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8273;
+              }
+              case "ASIA/SINGAPORE": {
+                return _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8274;
+              }
+              case "ASIA/KOLKATA": {
+                break _L$2;
+              }
+              case "ASIA/CALCUTTA": {
+                break _L$2;
+              }
+              case "EUROPE/LONDON": {
+                return _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8275;
+              }
+              case "EUROPE/BERLIN": {
+                return _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8276;
+              }
+              case "EUROPE/PARIS": {
+                return _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8277;
+              }
+              case "AMERICA/NEW_YORK": {
+                return _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8278;
+              }
+              case "AMERICA/CHICAGO": {
+                return _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8279;
+              }
+              case "AMERICA/DENVER": {
+                return _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8280;
+              }
+              case "AMERICA/LOS_ANGELES": {
+                return _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8281;
+              }
+              case "AUSTRALIA/SYDNEY": {
+                break _L;
+              }
+              case "AUSTRALIA/MELBOURNE": {
+                break _L;
+              }
+              case "PACIFIC/AUCKLAND": {
+                return _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8282;
+              }
+              default: {
+                const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+                const _p = "unsupported IANA timezone '";
+                _string_builder.val = `${_string_builder.val}${_p}`;
+                _M0MPB13StringBuilder13write__objectGsE(_string_builder, name);
+                const _p$2 = "'";
+                _string_builder.val = `${_string_builder.val}${_p$2}`;
+                return new _M0DTPB6ResultGRP26incluk8cronexpr8IanaZoneRP26incluk8cronexpr9CronErrorE3Err(new _M0DTP26incluk8cronexpr9CronError15InvalidTimeZone(_string_builder.val));
+              }
+            }
+          }
+          return _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8272;
+        }
+        return _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8271;
+      }
+      return _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8270;
+    }
+    return _M0MP26incluk8cronexpr8IanaZone5parseN6constrS8269;
+  }
   function _M0MP26incluk8cronexpr14LintDiagnostic8to__json(self) {
     const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
     _M0MPB13StringBuilder13write__objectGRP26incluk8cronexpr12LintSeverityE(_string_builder, self.severity);
@@ -21938,41 +23939,21 @@
       _string_builder.val = `${_string_builder.val}${_p$3}`;
       return _string_builder.val;
     }
-    const _bind$2 = _M0MP26incluk8cronexpr8TimeZone5parse(tz_str);
-    let tz;
+    const _bind$2 = _M0FP26incluk8cronexpr19parse__auto_2einner(input, seed_key);
+    let _bind$3;
     if (_bind$2.$tag === 1) {
       const _Ok = _bind$2;
-      tz = _Ok._0;
+      _bind$3 = _Ok._0;
     } else {
       const _Err = _bind$2;
       const _e = _Err._0;
       const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p = "{\"ok\":false,\"error\":";
-      _string_builder.val = `${_string_builder.val}${_p}`;
-      const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-      const _p$2 = "invalid timezone: ";
-      _string_builder$2.val = `${_string_builder$2.val}${_p$2}`;
-      _M0MPB13StringBuilder13write__objectGRP26incluk8cronexpr9CronErrorE(_string_builder$2, _e);
-      _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP26incluk8cronexpr12json__escape(_string_builder$2.val));
-      const _p$3 = "}";
-      _string_builder.val = `${_string_builder.val}${_p$3}`;
-      return _string_builder.val;
-    }
-    const _bind$3 = _M0FP26incluk8cronexpr19parse__auto_2einner(input, seed_key);
-    let _bind$4;
-    if (_bind$3.$tag === 1) {
-      const _Ok = _bind$3;
-      _bind$4 = _Ok._0;
-    } else {
-      const _Err = _bind$3;
-      const _e = _Err._0;
-      const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
       _M0MPB13StringBuilder13write__objectGRP26incluk8cronexpr9CronErrorE(_string_builder, _e);
       const err_s = _string_builder.val;
-      const _bind$5 = _M0FP26incluk8cronexpr25parse__with__span_2einner(input, "expression", 1);
+      const _bind$4 = _M0FP26incluk8cronexpr25parse__with__span_2einner(input, "expression", 1);
       let caret;
-      if (_bind$5.$tag === 0) {
-        const _Err$2 = _bind$5;
+      if (_bind$4.$tag === 0) {
+        const _Err$2 = _bind$4;
         const _sp = _Err$2._0;
         caret = _M0MP26incluk8cronexpr14DiagnosticSpan13render__caret(_sp);
       } else {
@@ -21993,55 +23974,135 @@
       _string_builder$2.val = `${_string_builder$2.val}${_p$3}`;
       return _string_builder$2.val;
     }
-    const _fmt = _bind$4._0;
-    const _expr = _bind$4._1;
-    const base_zdt = _M0MP26incluk8cronexpr13ZonedDateTime3new(base_dt, tz);
-    const next_z = _M0MP26incluk8cronexpr8CronExpr15next__n__in__tz(_expr, base_zdt, 8);
+    const _fmt = _bind$3._0;
+    const _expr = _bind$3._1;
     const next_json_items = new _M0TPB5ArrayGsE([], 0);
-    const _bind$5 = next_z.len;
-    const _bind$6 = next_z.buf;
-    let _tmp = 0;
-    while (true) {
-      const _ = _tmp;
-      if (_ < _bind$5) {
-        const z = _bind$6[_];
-        const _bind$7 = _M0MP26incluk8cronexpr13ZonedDateTime7to__utc(z);
-        let utc_s;
-        if (_bind$7.$tag === 1) {
-          const _Ok = _bind$7;
-          const _u = _Ok._0;
-          utc_s = `${_M0MP26incluk8cronexpr8DateTime6format(_u)} UTC`;
-        } else {
-          utc_s = "";
+    const _bind$4 = _M0MP26incluk8cronexpr8IanaZone5parse(tz_str);
+    if (_bind$4.$tag === 1) {
+      const _Ok = _bind$4;
+      const _iana = _Ok._0;
+      const _bind$5 = _M0MP26incluk8cronexpr8IanaZone14resolve__local(_iana, base_dt);
+      let base_utc_ts;
+      switch (_bind$5.$tag) {
+        case 0: {
+          const _Unambiguous = _bind$5;
+          base_utc_ts = _Unambiguous._0;
+          break;
         }
-        const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-        const _p = "{\"local\":";
-        _string_builder.val = `${_string_builder.val}${_p}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP26incluk8cronexpr12json__escape(_M0MP26incluk8cronexpr13ZonedDateTime6format(z)));
-        const _p$2 = ",\"utc\":";
-        _string_builder.val = `${_string_builder.val}${_p$2}`;
-        _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP26incluk8cronexpr12json__escape(utc_s));
-        const _p$3 = "}";
-        _string_builder.val = `${_string_builder.val}${_p$3}`;
-        _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(next_json_items, _string_builder.val);
-        _tmp = _ + 1 | 0;
-        continue;
+        case 1: {
+          const _SpringForwardGap = _bind$5;
+          base_utc_ts = _SpringForwardGap._0;
+          break;
+        }
+        default: {
+          const _FallBackFold = _bind$5;
+          base_utc_ts = _FallBackFold._0;
+        }
+      }
+      const _bind$6 = _M0MP26incluk8cronexpr8DateTime19from__unix__seconds(base_utc_ts);
+      let base_utc;
+      if (_bind$6.$tag === 1) {
+        const _Ok$2 = _bind$6;
+        base_utc = _Ok$2._0;
       } else {
-        break;
+        base_utc = base_dt;
+      }
+      const _bind$7 = _M0MP26incluk8cronexpr8CronExpr17next__n__in__iana(_expr, base_utc, _iana, 8, undefined);
+      const _bind$8 = _bind$7.len;
+      const _bind$9 = _bind$7.buf;
+      let _tmp = 0;
+      while (true) {
+        const _ = _tmp;
+        if (_ < _bind$8) {
+          const pair = _bind$9[_];
+          const _u_dt = pair._0;
+          const _z_dt = pair._1;
+          const u_s = `${_M0MP26incluk8cronexpr8DateTime6format(_u_dt)} UTC`;
+          const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          const _p = "{\"local\":";
+          _string_builder.val = `${_string_builder.val}${_p}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP26incluk8cronexpr12json__escape(_M0MP26incluk8cronexpr13ZonedDateTime6format(_z_dt)));
+          const _p$2 = ",\"utc\":";
+          _string_builder.val = `${_string_builder.val}${_p$2}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP26incluk8cronexpr12json__escape(u_s));
+          const _p$3 = "}";
+          _string_builder.val = `${_string_builder.val}${_p$3}`;
+          _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(next_json_items, _string_builder.val);
+          _tmp = _ + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+    } else {
+      const _bind$5 = _M0MP26incluk8cronexpr8TimeZone5parse(tz_str);
+      let tz;
+      if (_bind$5.$tag === 1) {
+        const _Ok = _bind$5;
+        tz = _Ok._0;
+      } else {
+        const _Err = _bind$5;
+        const _e = _Err._0;
+        const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p = "invalid timezone: ";
+        _string_builder.val = `${_string_builder.val}${_p}`;
+        _M0MPB13StringBuilder13write__objectGRP26incluk8cronexpr9CronErrorE(_string_builder, _e);
+        const msg = _string_builder.val;
+        const _string_builder$2 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+        const _p$2 = "{\"ok\":false,\"error\":";
+        _string_builder$2.val = `${_string_builder$2.val}${_p$2}`;
+        _M0MPB13StringBuilder13write__objectGsE(_string_builder$2, _M0FP26incluk8cronexpr12json__escape(msg));
+        const _p$3 = "}";
+        _string_builder$2.val = `${_string_builder$2.val}${_p$3}`;
+        return _string_builder$2.val;
+      }
+      const base_zdt = _M0MP26incluk8cronexpr13ZonedDateTime3new(base_dt, tz);
+      const _bind$6 = _M0MP26incluk8cronexpr8CronExpr15next__n__in__tz(_expr, base_zdt, 8);
+      const _bind$7 = _bind$6.len;
+      const _bind$8 = _bind$6.buf;
+      let _tmp = 0;
+      while (true) {
+        const _ = _tmp;
+        if (_ < _bind$7) {
+          const z = _bind$8[_];
+          const _bind$9 = _M0MP26incluk8cronexpr13ZonedDateTime7to__utc(z);
+          let utc_s;
+          if (_bind$9.$tag === 1) {
+            const _Ok = _bind$9;
+            const _u = _Ok._0;
+            utc_s = `${_M0MP26incluk8cronexpr8DateTime6format(_u)} UTC`;
+          } else {
+            utc_s = "";
+          }
+          const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+          const _p = "{\"local\":";
+          _string_builder.val = `${_string_builder.val}${_p}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP26incluk8cronexpr12json__escape(_M0MP26incluk8cronexpr13ZonedDateTime6format(z)));
+          const _p$2 = ",\"utc\":";
+          _string_builder.val = `${_string_builder.val}${_p$2}`;
+          _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0FP26incluk8cronexpr12json__escape(utc_s));
+          const _p$3 = "}";
+          _string_builder.val = `${_string_builder.val}${_p$3}`;
+          _M0MPC15array5Array4pushGRP26incluk8cronexpr16FieldExplanationE(next_json_items, _string_builder.val);
+          _tmp = _ + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
       }
     }
     const _p = _M0MP26incluk8cronexpr8CronExpr7prev__n(_expr, base_dt, 5);
     const _p$2 = _M0MPC15array5Array20unsafe__make__uninitGRP26incluk8cronexpr13ZonedDateTimeE(_p.len);
     const _p$3 = _p.len;
     const _p$4 = _p.buf;
-    let _tmp$2 = 0;
+    let _tmp = 0;
     while (true) {
-      const _p$5 = _tmp$2;
+      const _p$5 = _tmp;
       if (_p$5 < _p$3) {
         const _p$6 = _p$4[_p$5];
         const _p$7 = _M0FP26incluk8cronexpr12json__escape(_M0MP26incluk8cronexpr8DateTime6format(_p$6));
         _p$2.buf[_p$5] = _p$7;
-        _tmp$2 = _p$5 + 1 | 0;
+        _tmp = _p$5 + 1 | 0;
         continue;
       } else {
         break;
@@ -22052,14 +24113,14 @@
     const _p$6 = _M0MPC15array5Array20unsafe__make__uninitGRP26incluk8cronexpr13ZonedDateTimeE(_p$5.len);
     const _p$7 = _p$5.len;
     const _p$8 = _p$5.buf;
-    let _tmp$3 = 0;
+    let _tmp$2 = 0;
     while (true) {
-      const _p$9 = _tmp$3;
+      const _p$9 = _tmp$2;
       if (_p$9 < _p$7) {
         const _p$10 = _p$8[_p$9];
         const _p$11 = _M0MP26incluk8cronexpr14LintDiagnostic8to__json(_p$10);
         _p$6.buf[_p$9] = _p$11;
-        _tmp$3 = _p$9 + 1 | 0;
+        _tmp$2 = _p$9 + 1 | 0;
         continue;
       } else {
         break;
@@ -22069,21 +24130,21 @@
     const risk = _M0MP26incluk8cronexpr8CronExpr20assess__risk_2einner(_expr, base_dt.year);
     const dst = _M0MP26incluk8cronexpr8CronExpr18check__dst__safety(_expr);
     const opt = _M0MP26incluk8cronexpr8CronExpr16optimize_2einner(_expr, false);
-    const _bind$7 = _M0MP26incluk8cronexpr8CronExpr13countdown__zh(_expr, base_dt);
+    const _bind$5 = _M0MP26incluk8cronexpr8CronExpr13countdown__zh(_expr, base_dt);
     let countdown_zh;
-    if (_bind$7 === undefined) {
+    if (_bind$5 === undefined) {
       countdown_zh = "null";
     } else {
-      const _Some = _bind$7;
+      const _Some = _bind$5;
       const _s = _Some;
       countdown_zh = _M0FP26incluk8cronexpr12json__escape(_s);
     }
-    const _bind$8 = _M0MP26incluk8cronexpr8CronExpr13countdown__en(_expr, base_dt);
+    const _bind$6 = _M0MP26incluk8cronexpr8CronExpr13countdown__en(_expr, base_dt);
     let countdown_en;
-    if (_bind$8 === undefined) {
+    if (_bind$6 === undefined) {
       countdown_en = "null";
     } else {
-      const _Some = _bind$8;
+      const _Some = _bind$6;
       const _s = _Some;
       countdown_en = _M0FP26incluk8cronexpr12json__escape(_s);
     }
@@ -22098,11 +24159,38 @@
     const start_date = _M0MP26incluk8cronexpr4Date14from__datetime(base_dt);
     const heatmap = _M0MP26incluk8cronexpr8CronExpr23render__weekly__heatmap(_expr, start_date);
     const explain_tbl = _M0MP26incluk8cronexpr15CronExplanation13render__table(_M0MP26incluk8cronexpr8CronExpr7explain(_expr));
+    let ast_raw_s;
+    let ast_fold_s;
+    _L: {
+      const _bind$7 = _M0FP26incluk8cronexpr18parse__ast_2einner(_expr.raw, "expression", 1);
+      if (_bind$7.$tag === 1) {
+        const _Ok = _bind$7;
+        const _a = _Ok._0;
+        const f = _M0MP26incluk8cronexpr7CronAst15fold__constants(_a);
+        ast_raw_s = _M0MP26incluk8cronexpr7CronAst9to__sexpr(_a);
+        ast_fold_s = `${_M0MP26incluk8cronexpr7CronAst9to__sexpr(f)}\n=> ${_M0MP26incluk8cronexpr7CronAst13pretty__print(f)}`;
+        break _L;
+      } else {
+        const _bind$8 = _M0FP26incluk8cronexpr18parse__ast_2einner(_M0MP26incluk8cronexpr8CronExpr21to__canonical__string(_expr), "expression", 1);
+        if (_bind$8.$tag === 1) {
+          const _Ok = _bind$8;
+          const _a = _Ok._0;
+          const f = _M0MP26incluk8cronexpr7CronAst15fold__constants(_a);
+          ast_raw_s = _M0MP26incluk8cronexpr7CronAst9to__sexpr(_a);
+          ast_fold_s = `${_M0MP26incluk8cronexpr7CronAst9to__sexpr(f)}\n=> ${_M0MP26incluk8cronexpr7CronAst13pretty__print(f)}`;
+          break _L;
+        } else {
+          ast_raw_s = "";
+          ast_fold_s = "";
+          break _L;
+        }
+      }
+    }
     const ics_doc = _M0MP26incluk8cronexpr8CronExpr25to__ics__calendar_2einner(_expr, "Scheduled Task", base_dt, 10, 30);
-    const _bind$9 = _M0MP26incluk8cronexpr8DateTime12add__seconds(base_dt, 604799n);
+    const _bind$7 = _M0MP26incluk8cronexpr8DateTime12add__seconds(base_dt, 604799n);
     let week_end;
-    if (_bind$9.$tag === 1) {
-      const _Ok = _bind$9;
+    if (_bind$7.$tag === 1) {
+      const _Ok = _bind$7;
       week_end = _Ok._0;
     } else {
       week_end = base_dt;
@@ -22112,16 +24200,16 @@
     const _p$10 = _M0MPC15array5Array20unsafe__make__uninitGRP26incluk8cronexpr13ZonedDateTimeE(_p$9.len);
     const _p$11 = _p$9.len;
     const _p$12 = _p$9.buf;
-    let _tmp$4 = 0;
+    let _tmp$3 = 0;
     while (true) {
-      const _p$13 = _tmp$4;
+      const _p$13 = _tmp$3;
       if (_p$13 < _p$11) {
         const _p$14 = _p$12[_p$13];
         const _p$15 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
         _M0MPB13StringBuilder13write__objectGiE(_p$15, _p$14);
         const _p$16 = _p$15.val;
         _p$10.buf[_p$13] = _p$16;
-        _tmp$4 = _p$13 + 1 | 0;
+        _tmp$3 = _p$13 + 1 | 0;
         continue;
       } else {
         break;
@@ -22289,15 +24377,27 @@
     const _p$64 = _string_builder$26.val;
     sb.val = `${sb.val}${_p$64}`;
     const _string_builder$27 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-    const _p$65 = ",\"ics_calendar\":";
+    const _p$65 = ",\"ast_sexpr\":";
     _string_builder$27.val = `${_string_builder$27.val}${_p$65}`;
-    _M0MPB13StringBuilder13write__objectGsE(_string_builder$27, _M0FP26incluk8cronexpr12json__escape(ics_doc));
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder$27, _M0FP26incluk8cronexpr12json__escape(ast_raw_s));
     const _p$66 = _string_builder$27.val;
     sb.val = `${sb.val}${_p$66}`;
-    const _p$67 = `,\"hourly_counts\":[${hourly_csv}]`;
-    sb.val = `${sb.val}${_p$67}`;
-    const _p$68 = "}";
+    const _string_builder$28 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p$67 = ",\"ast_folded\":";
+    _string_builder$28.val = `${_string_builder$28.val}${_p$67}`;
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder$28, _M0FP26incluk8cronexpr12json__escape(ast_fold_s));
+    const _p$68 = _string_builder$28.val;
     sb.val = `${sb.val}${_p$68}`;
+    const _string_builder$29 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p$69 = ",\"ics_calendar\":";
+    _string_builder$29.val = `${_string_builder$29.val}${_p$69}`;
+    _M0MPB13StringBuilder13write__objectGsE(_string_builder$29, _M0FP26incluk8cronexpr12json__escape(ics_doc));
+    const _p$70 = _string_builder$29.val;
+    sb.val = `${sb.val}${_p$70}`;
+    const _p$71 = `,\"hourly_counts\":[${hourly_csv}]`;
+    sb.val = `${sb.val}${_p$71}`;
+    const _p$72 = "}";
+    sb.val = `${sb.val}${_p$72}`;
     return sb.val;
   }
   function _M0FP26incluk8cronexpr26export__timeline__markdown(events) {
@@ -22409,7 +24509,7 @@
           }
           const raw_line = lines.buf[idx];
           const trimmed = _M0FP26incluk8cronexpr11trim__ascii(raw_line);
-          if (trimmed.length === 0 || _M0MPC16string6String11has__prefix(trimmed, _M0FP26incluk8cronexpr35lint__crontab__with__carets_2einnerN6recordS7571)) {
+          if (trimmed.length === 0 || _M0MPC16string6String11has__prefix(trimmed, _M0FP26incluk8cronexpr35lint__crontab__with__carets_2einnerN6recordS8458)) {
             break _L;
           }
           const _bind = _M0FP26incluk8cronexpr22split__env__assignment(trimmed);
@@ -22423,7 +24523,7 @@
             if (0 >= spans.len) {
               $panic();
             }
-            _tmp$2 = _M0MPC16string6String11has__prefix(spans.buf[0]._0, _M0FP26incluk8cronexpr35lint__crontab__with__carets_2einnerN6recordS7572);
+            _tmp$2 = _M0MPC16string6String11has__prefix(spans.buf[0]._0, _M0FP26incluk8cronexpr35lint__crontab__with__carets_2einnerN6recordS8459);
           } else {
             _tmp$2 = false;
           }
@@ -22631,7 +24731,7 @@
             pending_comment = "";
             break _L;
           }
-          if (_M0MPC16string6String11has__prefix(trimmed, _M0FP26incluk8cronexpr14parse__crontabN6recordS7621)) {
+          if (_M0MPC16string6String11has__prefix(trimmed, _M0FP26incluk8cronexpr14parse__crontabN6recordS8508)) {
             const _bind = _M0FP26incluk8cronexpr18strip__prefix__str(trimmed, "#");
             let body;
             if (_bind === undefined) {
@@ -22659,7 +24759,7 @@
             if (0 >= tokens.len) {
               $panic();
             }
-            _tmp$2 = _M0MPC16string6String11has__prefix(tokens.buf[0], _M0FP26incluk8cronexpr14parse__crontabN6recordS7622);
+            _tmp$2 = _M0MPC16string6String11has__prefix(tokens.buf[0], _M0FP26incluk8cronexpr14parse__crontabN6recordS8509);
           } else {
             _tmp$2 = false;
           }
@@ -22785,6 +24885,9 @@
   function _M0FP26incluk8cronexpr26field__semantically__equal(a, b) {
     return _M0IPC15array5ArrayPB2Eq5equalGiE(a.values, b.values) && (_M0IPC15array5ArrayPB2Eq5equalGRP26incluk8cronexpr11SpecialRuleE(a.specials, b.specials) && a.is_wildcard === b.is_wildcard);
   }
+  function _M0FP26incluk8cronexpr20field__values__equal(a, b) {
+    return _M0IPC15array5ArrayPB2Eq5equalGiE(a.values, b.values) && _M0IPC15array5ArrayPB2Eq5equalGRP26incluk8cronexpr11SpecialRuleE(a.specials, b.specials);
+  }
   function _M0MP26incluk8cronexpr8CronExpr10equivalent(self, other) {
     const _bind = self.year;
     const _bind$2 = other.year;
@@ -22795,20 +24898,20 @@
       } else {
         const _Some = _bind$2;
         const _yb = _Some;
-        year_eq = _yb.is_wildcard;
+        year_eq = _yb.is_wildcard || _yb.values.len === 1030;
       }
     } else {
       const _Some = _bind;
       const _ya = _Some;
       if (_bind$2 === undefined) {
-        year_eq = _ya.is_wildcard;
+        year_eq = _ya.is_wildcard || _ya.values.len === 1030;
       } else {
         const _Some$2 = _bind$2;
         const _yb = _Some$2;
-        year_eq = _M0FP26incluk8cronexpr26field__semantically__equal(_ya, _yb);
+        year_eq = _M0FP26incluk8cronexpr20field__values__equal(_ya, _yb);
       }
     }
-    return _M0FP26incluk8cronexpr26field__semantically__equal(self.second, other.second) && (_M0FP26incluk8cronexpr26field__semantically__equal(self.minute, other.minute) && (_M0FP26incluk8cronexpr26field__semantically__equal(self.hour, other.hour) && (_M0FP26incluk8cronexpr26field__semantically__equal(self.day_of_month, other.day_of_month) && (_M0FP26incluk8cronexpr26field__semantically__equal(self.month, other.month) && (_M0FP26incluk8cronexpr26field__semantically__equal(self.day_of_week, other.day_of_week) && year_eq)))));
+    return _M0FP26incluk8cronexpr20field__values__equal(self.second, other.second) && (_M0FP26incluk8cronexpr20field__values__equal(self.minute, other.minute) && (_M0FP26incluk8cronexpr20field__values__equal(self.hour, other.hour) && (_M0FP26incluk8cronexpr26field__semantically__equal(self.day_of_month, other.day_of_month) && (_M0FP26incluk8cronexpr20field__values__equal(self.month, other.month) && (_M0FP26incluk8cronexpr26field__semantically__equal(self.day_of_week, other.day_of_week) && year_eq)))));
   }
   function _M0MP26incluk8cronexpr9Scheduler26find__duplicate__schedules(self) {
     const groups = new _M0TPB5ArrayGRP26incluk8cronexpr22DuplicateScheduleGroupE([], 0);
@@ -23049,7 +25152,7 @@
       const _p$11 = _tmp$3;
       if (_p$11 < _p$9) {
         const _p$12 = _p$10[_p$11];
-        const _p$13 = _M0MPC15array5Array4joinGsE(_p$12.job_names, _M0FP26incluk8cronexpr20audit__crontab__jsonN6recordS7715);
+        const _p$13 = _M0MPC15array5Array4joinGsE(_p$12.job_names, _M0FP26incluk8cronexpr20audit__crontab__jsonN6recordS8604);
         const _p$14 = _M0MPB13StringBuilder21StringBuilder_2einner(8);
         const _p$15 = "`";
         _p$14.val = `${_p$14.val}${_p$15}`;
@@ -23853,45 +25956,47 @@
     }
   }
   function _M0FP26incluk8cronexpr19build__cli__command() {
-    const _bind = [_M0MPC18argparse7FlagArg7FlagArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7934, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7936, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7938, undefined, undefined, undefined, undefined, -1, -1, -1, -1)];
+    const _bind = [_M0MPC18argparse7FlagArg7FlagArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8823, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8825, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8827, undefined, undefined, undefined, undefined, -1, -1, -1, -1)];
     const _tmp = new _M0TPB9ArrayViewGRPC18argparse7FlagArgE(_bind, 0, 1);
-    const _bind$2 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7939, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7941, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
-    const _tmp$2 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7933, _tmp, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$2, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7943, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
-    const _bind$3 = [_M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7945, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7947, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7949, undefined, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS7950, 0, 1), -1, undefined, undefined, -1, -1, -1)];
+    const _bind$2 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8828, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8830, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
+    const _tmp$2 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8822, _tmp, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$2, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8832, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
+    const _bind$3 = [_M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8834, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8836, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8838, undefined, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8839, 0, 1), -1, undefined, undefined, -1, -1, -1)];
     const _tmp$3 = new _M0TPB9ArrayViewGRPC18argparse9OptionArgE(_bind$3, 0, 1);
-    const _bind$4 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7951, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7953, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
-    const _tmp$4 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7944, undefined, _tmp$3, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$4, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7955, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
-    const _bind$5 = [_M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7957, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7959, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7961, undefined, undefined, undefined, -1, undefined, undefined, -1, -1, -1), _M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7962, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7964, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7966, undefined, undefined, undefined, -1, undefined, undefined, -1, -1, -1)];
+    const _bind$4 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8840, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8842, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
+    const _tmp$4 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8833, undefined, _tmp$3, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$4, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8844, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
+    const _bind$5 = [_M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8846, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8848, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8850, undefined, undefined, undefined, -1, undefined, undefined, -1, -1, -1), _M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8851, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8853, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8855, undefined, undefined, undefined, -1, undefined, undefined, -1, -1, -1)];
     const _tmp$5 = new _M0TPB9ArrayViewGRPC18argparse9OptionArgE(_bind$5, 0, 2);
-    const _bind$6 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7967, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7969, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7970, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7972, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7973, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7975, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS7976, 0, 1), undefined, -1, undefined, undefined, -1, -1)];
-    const _tmp$6 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7956, undefined, _tmp$5, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$6, 0, 3), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7978, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
-    const _bind$7 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7980, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7982, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7983, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7985, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7986, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7988, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS7989, 0, 1), undefined, -1, undefined, undefined, -1, -1)];
-    const _tmp$7 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7979, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$7, 0, 3), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7991, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
-    const _bind$8 = [_M0MPC18argparse7FlagArg7FlagArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7993, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7994, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7996, _M0FP26incluk8cronexpr19build__cli__commandN6constrS7998, undefined, undefined, undefined, undefined, -1, -1, -1, -1)];
+    const _bind$6 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8856, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8858, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8859, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8861, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8862, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8864, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8865, 0, 1), undefined, -1, undefined, undefined, -1, -1)];
+    const _tmp$6 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8845, undefined, _tmp$5, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$6, 0, 3), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8867, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
+    const _bind$7 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8869, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8871, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8872, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8874, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8875, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8877, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8878, 0, 1), undefined, -1, undefined, undefined, -1, -1)];
+    const _tmp$7 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8868, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$7, 0, 3), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8880, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
+    const _bind$8 = [_M0MPC18argparse7FlagArg7FlagArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8882, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8883, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8885, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8887, undefined, undefined, undefined, undefined, -1, -1, -1, -1)];
     const _tmp$8 = new _M0TPB9ArrayViewGRPC18argparse7FlagArgE(_bind$8, 0, 1);
-    const _bind$9 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7999, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8001, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
-    const _tmp$9 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7992, _tmp$8, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$9, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8003, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
-    const _bind$10 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8005, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8007, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8008, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8010, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
-    const _tmp$10 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8004, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$10, 0, 2), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8012, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
-    const _bind$11 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8014, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8016, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
-    const _tmp$11 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8013, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$11, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8018, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
-    const _bind$12 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8020, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8022, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8023, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8025, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
-    const _tmp$12 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8019, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$12, 0, 2), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8027, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
-    const _bind$13 = [_M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8029, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8030, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8032, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8034, undefined, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8035, 0, 1), -1, undefined, undefined, -1, -1, -1), _M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8036, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8038, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8040, undefined, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8041, 0, 1), -1, undefined, undefined, -1, -1, -1), _M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8042, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8044, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8046, undefined, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8047, 0, 1), -1, undefined, undefined, -1, -1, -1), _M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8048, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8050, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8052, undefined, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8053, 0, 1), -1, undefined, undefined, -1, -1, -1), _M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8054, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8055, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8057, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8059, undefined, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8060, 0, 1), -1, undefined, undefined, -1, -1, -1)];
+    const _bind$9 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8888, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8890, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
+    const _tmp$9 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8881, _tmp$8, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$9, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8892, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
+    const _bind$10 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8894, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8896, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8897, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8899, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
+    const _tmp$10 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8893, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$10, 0, 2), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8901, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
+    const _bind$11 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8903, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8905, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
+    const _tmp$11 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8902, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$11, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8907, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
+    const _bind$12 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8909, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8911, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8912, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8914, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
+    const _tmp$12 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8908, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$12, 0, 2), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8916, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
+    const _bind$13 = [_M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8918, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8919, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8921, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8923, undefined, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8924, 0, 1), -1, undefined, undefined, -1, -1, -1), _M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8925, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8927, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8929, undefined, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8930, 0, 1), -1, undefined, undefined, -1, -1, -1), _M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8931, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8933, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8935, undefined, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8936, 0, 1), -1, undefined, undefined, -1, -1, -1), _M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8937, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8939, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8941, undefined, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8942, 0, 1), -1, undefined, undefined, -1, -1, -1), _M0MPC18argparse9OptionArg9OptionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8943, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8944, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8946, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8948, undefined, undefined, new _M0TPB9ArrayViewGsE(_M0FP26incluk8cronexpr19build__cli__commandN7_2abindS8949, 0, 1), -1, undefined, undefined, -1, -1, -1)];
     const _tmp$13 = new _M0TPB9ArrayViewGRPC18argparse9OptionArgE(_bind$13, 0, 5);
-    const _bind$14 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8061, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8063, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
-    const _tmp$14 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8028, undefined, _tmp$13, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$14, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8065, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
-    const _bind$15 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8067, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8069, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
-    const _tmp$15 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8066, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$15, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8071, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
-    const _bind$16 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8073, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8075, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8076, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8078, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8079, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8081, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
-    const _tmp$16 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8072, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$16, 0, 3), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8083, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
-    const _bind$17 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8085, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8087, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8088, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8090, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
-    const _tmp$17 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8084, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$17, 0, 2), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8092, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
-    const _bind$18 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8094, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8096, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
-    const _tmp$18 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8093, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$18, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8098, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
-    const _bind$19 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8100, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8102, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
-    const _bind$20 = [_tmp$2, _tmp$4, _tmp$6, _tmp$7, _tmp$9, _tmp$10, _tmp$11, _tmp$12, _tmp$14, _tmp$15, _tmp$16, _tmp$17, _tmp$18, _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8099, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$19, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8104, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined)];
-    return _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS7932, undefined, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse7CommandE(_bind$20, 0, 14), _M0FP26incluk8cronexpr19build__cli__commandN6constrS8106, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8108, -1, -1, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8109, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8110, -1, undefined, undefined);
+    const _bind$14 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8950, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8952, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
+    const _tmp$14 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8917, undefined, _tmp$13, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$14, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8954, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
+    const _bind$15 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8956, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8958, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
+    const _tmp$15 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8955, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$15, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8960, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
+    const _bind$16 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8962, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8964, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
+    const _tmp$16 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8961, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$16, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8966, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
+    const _bind$17 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8968, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8970, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8971, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8973, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8974, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8976, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
+    const _tmp$17 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8967, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$17, 0, 3), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8978, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
+    const _bind$18 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8980, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8982, undefined, undefined, undefined, -1, undefined, undefined, -1, -1), _M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8983, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8985, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
+    const _tmp$18 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8979, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$18, 0, 2), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8987, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
+    const _bind$19 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8989, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8991, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
+    const _tmp$19 = _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8988, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$19, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8993, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined);
+    const _bind$20 = [_M0MPC18argparse11PositionArg11PositionArg(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8995, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8997, undefined, undefined, undefined, -1, undefined, undefined, -1, -1)];
+    const _bind$21 = [_tmp$2, _tmp$4, _tmp$6, _tmp$7, _tmp$9, _tmp$10, _tmp$11, _tmp$12, _tmp$14, _tmp$15, _tmp$16, _tmp$17, _tmp$18, _tmp$19, _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8994, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse11PositionArgE(_bind$20, 0, 1), undefined, _M0FP26incluk8cronexpr19build__cli__commandN6constrS8999, undefined, -1, -1, -1, -1, -1, -1, undefined, undefined)];
+    return _M0MPC18argparse7Command7Command(_M0FP26incluk8cronexpr19build__cli__commandN6recordS8821, undefined, undefined, undefined, new _M0TPB9ArrayViewGRPC18argparse7CommandE(_bind$21, 0, 15), _M0FP26incluk8cronexpr19build__cli__commandN6constrS9001, _M0FP26incluk8cronexpr19build__cli__commandN6constrS9003, -1, -1, -1, _M0FP26incluk8cronexpr19build__cli__commandN6constrS9004, _M0FP26incluk8cronexpr19build__cli__commandN6constrS9005, -1, undefined, undefined);
   }
   function _M0FP26incluk8cronexpr13get__arg__val(m, key) {
     const _bind = _M0MPB3Map3getGsRPB5ArrayGsEE(m.values, key);
@@ -23941,14 +26046,11 @@
     }
     return result;
   }
-  function _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixed() {
-    return new _M0TP26incluk8cronexpr15HolidayCalendar("CN Fixed Holidays", true, new _M0TPB5ArrayGUiiEE([_M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS8152, _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS8153, _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS8154, _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS8155, _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixedN5tupleS8156], 5), new _M0TPB5ArrayGRP26incluk8cronexpr4DateE([], 0), new _M0TPB5ArrayGRP26incluk8cronexpr19FloatingHolidayRuleE([], 0), new _M0TPB5ArrayGRP26incluk8cronexpr4DateE([], 0));
-  }
   function _M0MP26incluk8cronexpr15HolidayCalendar11us__federal() {
-    return new _M0TP26incluk8cronexpr15HolidayCalendar("US Federal Holidays", true, new _M0TPB5ArrayGUiiEE([_M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS8157, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS8158, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS8159, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS8160, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS8161], 5), new _M0TPB5ArrayGRP26incluk8cronexpr4DateE([], 0), new _M0TPB5ArrayGRP26incluk8cronexpr19FloatingHolidayRuleE([_M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS8162, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS8163, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS8164, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS8165, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS8166, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS8167], 6), new _M0TPB5ArrayGRP26incluk8cronexpr4DateE([], 0));
+    return new _M0TP26incluk8cronexpr15HolidayCalendar("US Federal Holidays", true, new _M0TPB5ArrayGUiiEE([_M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS9048, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS9049, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS9050, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS9051, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN5tupleS9052], 5), new _M0TPB5ArrayGRP26incluk8cronexpr4DateE([], 0), new _M0TPB5ArrayGRP26incluk8cronexpr19FloatingHolidayRuleE([_M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS9053, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS9054, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS9055, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS9056, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS9057, _M0MP26incluk8cronexpr15HolidayCalendar11us__federalN6constrS9058], 6), new _M0TPB5ArrayGRP26incluk8cronexpr4DateE([], 0));
   }
   function _M0MP26incluk8cronexpr15HolidayCalendar9us__fixed() {
-    return new _M0TP26incluk8cronexpr15HolidayCalendar("US Fixed Holidays", true, new _M0TPB5ArrayGUiiEE([_M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS8168, _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS8169, _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS8170, _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS8171, _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS8172], 5), new _M0TPB5ArrayGRP26incluk8cronexpr4DateE([], 0), new _M0TPB5ArrayGRP26incluk8cronexpr19FloatingHolidayRuleE([], 0), new _M0TPB5ArrayGRP26incluk8cronexpr4DateE([], 0));
+    return new _M0TP26incluk8cronexpr15HolidayCalendar("US Fixed Holidays", true, new _M0TPB5ArrayGUiiEE([_M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS9059, _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS9060, _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS9061, _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS9062, _M0MP26incluk8cronexpr15HolidayCalendar9us__fixedN5tupleS9063], 5), new _M0TPB5ArrayGRP26incluk8cronexpr4DateE([], 0), new _M0TPB5ArrayGRP26incluk8cronexpr19FloatingHolidayRuleE([], 0), new _M0TPB5ArrayGRP26incluk8cronexpr4DateE([], 0));
   }
   function _M0MP26incluk8cronexpr15HolidayCalendar11new_2einner(name, skip_weekends) {
     return new _M0TP26incluk8cronexpr15HolidayCalendar(name, skip_weekends, new _M0TPB5ArrayGUiiEE([], 0), new _M0TPB5ArrayGRP26incluk8cronexpr4DateE([], 0), new _M0TPB5ArrayGRP26incluk8cronexpr19FloatingHolidayRuleE([], 0), new _M0TPB5ArrayGRP26incluk8cronexpr4DateE([], 0));
@@ -23963,7 +26065,7 @@
           const _bind = _M0FP26incluk8cronexpr13get__arg__val(sub, "expr");
           let raw;
           if (_bind === undefined) {
-            return _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS8175;
+            return _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS9066;
           } else {
             const _Some = _bind;
             raw = _Some;
@@ -24016,7 +26118,7 @@
           const _bind$2 = _M0FP26incluk8cronexpr13get__arg__val(sub, "input");
           let raw$2;
           if (_bind$2 === undefined) {
-            return _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS8176;
+            return _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS9067;
           } else {
             const _Some = _bind$2;
             raw$2 = _Some;
@@ -24059,7 +26161,7 @@
           const _bind$4 = _M0FP26incluk8cronexpr13get__arg__val(sub, "expr");
           let raw$3;
           if (_bind$4 === undefined) {
-            return _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS8177;
+            return _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS9068;
           } else {
             const _Some = _bind$4;
             raw$3 = _Some;
@@ -24384,73 +26486,97 @@
             return { _0: 1, _1: _string_builder.val };
           }
         }
-        case "explain": {
+        case "ast": {
           const raw$6 = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0FP26incluk8cronexpr13get__arg__val(sub, "expr"), "");
-          const _bind$13 = _M0FP26incluk8cronexpr25parse__with__span_2einner(raw$6, "expression", 1);
+          const _bind$13 = _M0FP26incluk8cronexpr18parse__ast_2einner(raw$6, "expression", 1);
           if (_bind$13.$tag === 1) {
             const _Ok = _bind$13;
-            const _e = _Ok._0;
-            return { _0: 0, _1: _M0MP26incluk8cronexpr15CronExplanation13render__table(_M0MP26incluk8cronexpr8CronExpr7explain(_e)) };
+            const _a = _Ok._0;
+            const folded = _M0MP26incluk8cronexpr7CronAst15fold__constants(_a);
+            const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p = "raw_ast   : ";
+            _string_builder.val = `${_string_builder.val}${_p}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0MP26incluk8cronexpr7CronAst9to__sexpr(_a));
+            const _p$2 = "\nfolded_ast: ";
+            _string_builder.val = `${_string_builder.val}${_p$2}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0MP26incluk8cronexpr7CronAst9to__sexpr(folded));
+            const _p$3 = "\nfolded    : ";
+            _string_builder.val = `${_string_builder.val}${_p$3}`;
+            _M0MPB13StringBuilder13write__objectGsE(_string_builder, _M0MP26incluk8cronexpr7CronAst13pretty__print(folded));
+            return { _0: 0, _1: _string_builder.val };
           } else {
             const _Err = _bind$13;
             const _span = _Err._0;
             return { _0: 1, _1: _M0MP26incluk8cronexpr14DiagnosticSpan13render__caret(_span) };
           }
         }
-        case "calendar": {
+        case "explain": {
           const raw$7 = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0FP26incluk8cronexpr13get__arg__val(sub, "expr"), "");
-          const ys = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0FP26incluk8cronexpr13get__arg__val(sub, "year"), "");
-          const ms = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0FP26incluk8cronexpr13get__arg__val(sub, "month"), "");
           const _bind$14 = _M0FP26incluk8cronexpr25parse__with__span_2einner(raw$7, "expression", 1);
-          let expr$2;
           if (_bind$14.$tag === 1) {
             const _Ok = _bind$14;
-            expr$2 = _Ok._0;
+            const _e = _Ok._0;
+            return { _0: 0, _1: _M0MP26incluk8cronexpr15CronExplanation13render__table(_M0MP26incluk8cronexpr8CronExpr7explain(_e)) };
           } else {
             const _Err = _bind$14;
             const _span = _Err._0;
             return { _0: 1, _1: _M0MP26incluk8cronexpr14DiagnosticSpan13render__caret(_span) };
           }
-          _L$4: {
-            const _bind$15 = _M0FP26incluk8cronexpr18parse__nonneg__int(ys);
-            const _bind$16 = _M0FP26incluk8cronexpr18parse__nonneg__int(ms);
-            if (_bind$15 === undefined) {
-              break _L$4;
-            } else {
-              const _Some = _bind$15;
-              const _y = _Some;
-              if (_bind$16 === undefined) {
-                break _L$4;
-              } else {
-                const _Some$2 = _bind$16;
-                const _m = _Some$2;
-                return { _0: 0, _1: _M0MP26incluk8cronexpr8CronExpr23render__month__calendar(expr$2, _y, _m) };
-              }
-            }
-          }
-          return _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS8178;
         }
-        case "heatmap": {
+        case "calendar": {
           const raw$8 = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0FP26incluk8cronexpr13get__arg__val(sub, "expr"), "");
-          const ds = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0FP26incluk8cronexpr13get__arg__val(sub, "start_date"), "");
+          const ys = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0FP26incluk8cronexpr13get__arg__val(sub, "year"), "");
+          const ms = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0FP26incluk8cronexpr13get__arg__val(sub, "month"), "");
           const _bind$15 = _M0FP26incluk8cronexpr25parse__with__span_2einner(raw$8, "expression", 1);
-          let expr$3;
+          let expr$2;
           if (_bind$15.$tag === 1) {
             const _Ok = _bind$15;
-            expr$3 = _Ok._0;
+            expr$2 = _Ok._0;
           } else {
             const _Err = _bind$15;
             const _span = _Err._0;
             return { _0: 1, _1: _M0MP26incluk8cronexpr14DiagnosticSpan13render__caret(_span) };
           }
-          const _bind$16 = _M0MP26incluk8cronexpr8DateTime14parse__iso8601(ds);
-          let dt;
+          _L$4: {
+            const _bind$16 = _M0FP26incluk8cronexpr18parse__nonneg__int(ys);
+            const _bind$17 = _M0FP26incluk8cronexpr18parse__nonneg__int(ms);
+            if (_bind$16 === undefined) {
+              break _L$4;
+            } else {
+              const _Some = _bind$16;
+              const _y = _Some;
+              if (_bind$17 === undefined) {
+                break _L$4;
+              } else {
+                const _Some$2 = _bind$17;
+                const _m = _Some$2;
+                return { _0: 0, _1: _M0MP26incluk8cronexpr8CronExpr23render__month__calendar(expr$2, _y, _m) };
+              }
+            }
+          }
+          return _M0FP26incluk8cronexpr20dispatch__subcommandN5tupleS9069;
+        }
+        case "heatmap": {
+          const raw$9 = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0FP26incluk8cronexpr13get__arg__val(sub, "expr"), "");
+          const ds = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0FP26incluk8cronexpr13get__arg__val(sub, "start_date"), "");
+          const _bind$16 = _M0FP26incluk8cronexpr25parse__with__span_2einner(raw$9, "expression", 1);
+          let expr$3;
           if (_bind$16.$tag === 1) {
             const _Ok = _bind$16;
+            expr$3 = _Ok._0;
+          } else {
+            const _Err = _bind$16;
+            const _span = _Err._0;
+            return { _0: 1, _1: _M0MP26incluk8cronexpr14DiagnosticSpan13render__caret(_span) };
+          }
+          const _bind$17 = _M0MP26incluk8cronexpr8DateTime14parse__iso8601(ds);
+          let dt;
+          if (_bind$17.$tag === 1) {
+            const _Ok = _bind$17;
             const _d = _Ok._0;
             dt = _M0MP26incluk8cronexpr4Date14from__datetime(_d);
           } else {
-            const _Err = _bind$16;
+            const _Err = _bind$17;
             const _err = _Err._0;
             const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
             const _p = "error: ";
@@ -24461,18 +26587,18 @@
           return { _0: 0, _1: _M0MP26incluk8cronexpr8CronExpr23render__weekly__heatmap(expr$3, dt) };
         }
         case "rrule": {
-          const raw$9 = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0FP26incluk8cronexpr13get__arg__val(sub, "expr"), "");
-          const _bind$17 = _M0FP26incluk8cronexpr25parse__with__span_2einner(raw$9, "expression", 1);
-          if (_bind$17.$tag === 1) {
-            const _Ok = _bind$17;
+          const raw$10 = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0FP26incluk8cronexpr13get__arg__val(sub, "expr"), "");
+          const _bind$18 = _M0FP26incluk8cronexpr25parse__with__span_2einner(raw$10, "expression", 1);
+          if (_bind$18.$tag === 1) {
+            const _Ok = _bind$18;
             const _e = _Ok._0;
-            const _bind$18 = _M0MP26incluk8cronexpr8CronExpr9to__rrule(_e);
-            if (_bind$18.$tag === 1) {
-              const _Ok$2 = _bind$18;
+            const _bind$19 = _M0MP26incluk8cronexpr8CronExpr9to__rrule(_e);
+            if (_bind$19.$tag === 1) {
+              const _Ok$2 = _bind$19;
               const _rr = _Ok$2._0;
               return { _0: 0, _1: _rr };
             } else {
-              const _Err = _bind$18;
+              const _Err = _bind$19;
               const _err = _Err._0;
               const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
               const _p = "error: ";
@@ -24481,20 +26607,20 @@
               return { _0: 1, _1: _string_builder.val };
             }
           } else {
-            const _Err = _bind$17;
+            const _Err = _bind$18;
             const _span = _Err._0;
             return { _0: 1, _1: _M0MP26incluk8cronexpr14DiagnosticSpan13render__caret(_span) };
           }
         }
         case "json": {
-          const raw$10 = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0FP26incluk8cronexpr13get__arg__val(sub, "expr"), "");
-          const _bind$18 = _M0FP26incluk8cronexpr25parse__with__span_2einner(raw$10, "expression", 1);
-          if (_bind$18.$tag === 1) {
-            const _Ok = _bind$18;
+          const raw$11 = _M0MPC16option6Option10unwrap__orGRPC16string10StringViewE(_M0FP26incluk8cronexpr13get__arg__val(sub, "expr"), "");
+          const _bind$19 = _M0FP26incluk8cronexpr25parse__with__span_2einner(raw$11, "expression", 1);
+          if (_bind$19.$tag === 1) {
+            const _Ok = _bind$19;
             const _e = _Ok._0;
             return { _0: 0, _1: _M0MP26incluk8cronexpr8CronExpr8to__json(_e) };
           } else {
-            const _Err = _bind$18;
+            const _Err = _bind$19;
             const _span = _Err._0;
             return { _0: 1, _1: _M0MP26incluk8cronexpr14DiagnosticSpan13render__caret(_span) };
           }
@@ -24584,40 +26710,84 @@
       } else {
         const _Some = _bind$6;
         const _tz_raw = _Some;
-        const _bind$7 = _M0MP26incluk8cronexpr8TimeZone5parse(_tz_raw);
-        let tz;
+        const _bind$7 = _M0MP26incluk8cronexpr8IanaZone5parse(_tz_raw);
         if (_bind$7.$tag === 1) {
           const _Ok = _bind$7;
-          tz = _Ok._0;
-        } else {
-          const _Err = _bind$7;
-          const _err = _Err._0;
-          const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
-          const _p = "error: ";
-          _string_builder.val = `${_string_builder.val}${_p}`;
-          _M0MPB13StringBuilder13write__objectGRP26incluk8cronexpr9CronErrorE(_string_builder, _err);
-          return { _0: 1, _1: _string_builder.val };
-        }
-        const zdt = _M0MP26incluk8cronexpr13ZonedDateTime3new(base, tz);
-        const _p = _M0MP26incluk8cronexpr8CronExpr15next__n__in__tz(expr, zdt, count);
-        const _p$2 = _M0MPC15array5Array20unsafe__make__uninitGRP26incluk8cronexpr13ZonedDateTimeE(_p.len);
-        const _p$3 = _p.len;
-        const _p$4 = _p.buf;
-        let _tmp = 0;
-        while (true) {
-          const _p$5 = _tmp;
-          if (_p$5 < _p$3) {
-            const _p$6 = _p$4[_p$5];
-            const _p$7 = _M0MP26incluk8cronexpr13ZonedDateTime6format(_p$6);
-            _p$2.buf[_p$5] = _p$7;
-            _tmp = _p$5 + 1 | 0;
-            continue;
-          } else {
-            break;
+          const _iana = _Ok._0;
+          const _bind$8 = _M0MP26incluk8cronexpr8IanaZone14resolve__local(_iana, base);
+          let u_ts;
+          switch (_bind$8.$tag) {
+            case 0: {
+              const _Unambiguous = _bind$8;
+              u_ts = _Unambiguous._0;
+              break;
+            }
+            case 1: {
+              const _SpringForwardGap = _bind$8;
+              u_ts = _SpringForwardGap._0;
+              break;
+            }
+            default: {
+              const _FallBackFold = _bind$8;
+              u_ts = _FallBackFold._0;
+            }
           }
+          const base_u = _M0MPB6Result10unwrap__orGRP26incluk8cronexpr8DateTimeRP26incluk8cronexpr9CronErrorE(_M0MP26incluk8cronexpr8DateTime19from__unix__seconds(u_ts), base);
+          const _p = _M0MP26incluk8cronexpr8CronExpr17next__n__in__iana(expr, base_u, _iana, count, undefined);
+          const _p$2 = _M0MPC15array5Array20unsafe__make__uninitGRP26incluk8cronexpr13ZonedDateTimeE(_p.len);
+          const _p$3 = _p.len;
+          const _p$4 = _p.buf;
+          let _tmp = 0;
+          while (true) {
+            const _p$5 = _tmp;
+            if (_p$5 < _p$3) {
+              const _p$6 = _p$4[_p$5];
+              const _p$7 = _M0MP26incluk8cronexpr13ZonedDateTime6format(_p$6._1);
+              _p$2.buf[_p$5] = _p$7;
+              _tmp = _p$5 + 1 | 0;
+              continue;
+            } else {
+              break;
+            }
+          }
+          const z_runs = _p$2;
+          return { _0: 0, _1: _M0FP26incluk8cronexpr13join__strings(z_runs, "\n") };
+        } else {
+          const _bind$8 = _M0MP26incluk8cronexpr8TimeZone5parse(_tz_raw);
+          let tz;
+          if (_bind$8.$tag === 1) {
+            const _Ok = _bind$8;
+            tz = _Ok._0;
+          } else {
+            const _Err = _bind$8;
+            const _err = _Err._0;
+            const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+            const _p = "error: ";
+            _string_builder.val = `${_string_builder.val}${_p}`;
+            _M0MPB13StringBuilder13write__objectGRP26incluk8cronexpr9CronErrorE(_string_builder, _err);
+            return { _0: 1, _1: _string_builder.val };
+          }
+          const zdt = _M0MP26incluk8cronexpr13ZonedDateTime3new(base, tz);
+          const _p = _M0MP26incluk8cronexpr8CronExpr15next__n__in__tz(expr, zdt, count);
+          const _p$2 = _M0MPC15array5Array20unsafe__make__uninitGRP26incluk8cronexpr13ZonedDateTimeE(_p.len);
+          const _p$3 = _p.len;
+          const _p$4 = _p.buf;
+          let _tmp = 0;
+          while (true) {
+            const _p$5 = _tmp;
+            if (_p$5 < _p$3) {
+              const _p$6 = _p$4[_p$5];
+              const _p$7 = _M0MP26incluk8cronexpr13ZonedDateTime6format(_p$6);
+              _p$2.buf[_p$5] = _p$7;
+              _tmp = _p$5 + 1 | 0;
+              continue;
+            } else {
+              break;
+            }
+          }
+          const z_runs = _p$2;
+          return { _0: 0, _1: _M0FP26incluk8cronexpr13join__strings(z_runs, "\n") };
         }
-        const z_runs = _p$2;
-        return { _0: 0, _1: _M0FP26incluk8cronexpr13join__strings(z_runs, "\n") };
       }
       const _bind$7 = _M0FP26incluk8cronexpr13get__arg__val(sub, "holiday");
       if (_bind$7 === undefined) {
@@ -24629,6 +26799,10 @@
         switch (_bind$8) {
           case "CN": {
             cal = _M0MP26incluk8cronexpr15HolidayCalendar9cn__fixed();
+            break;
+          }
+          case "CN_QINGMING": {
+            cal = _M0MP26incluk8cronexpr15HolidayCalendar18cn__with__qingming(base.year);
             break;
           }
           case "US": {
