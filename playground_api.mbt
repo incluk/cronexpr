@@ -33,7 +33,14 @@ pub fn inspect_schedule_json(
   }
   let (fmt, expr) = match parse_auto(input, seed_key~) {
     Ok(pair) => pair
-    Err(e) => return "{\"ok\":false,\"error\":\{json_escape("\{e}")}}"
+    Err(e) => {
+      let err_s = "\{e}"
+      let caret = match parse_with_span(input) {
+        Err(sp) => sp.render_caret()
+        Ok(_) => "error: \{err_s}"
+      }
+      return "{\"ok\":false,\"error\":\{json_escape(err_s)},\"caret\":\{json_escape(caret)}}"
+    }
   }
   let base_zdt = ZonedDateTime::new(base_dt, tz)
   let next_z = expr.next_n_in_tz(base_zdt, 8)
@@ -75,6 +82,17 @@ pub fn inspect_schedule_json(
   let start_date = Date::from_datetime(base_dt)
   let heatmap = expr.render_weekly_heatmap(start_date)
   let explain_tbl = expr.explain().render_table()
+  let ics_doc = expr.to_ics_calendar("Scheduled Task", base_dt, 10)
+  // 24-hour distribution over 7 days starting at base_dt for SVG visual chart
+  let week_end = match base_dt.add_seconds(7L * 86400L - 1L) {
+    Ok(d) => d
+    Err(_) => base_dt
+  }
+  let stats = expr.analyze_window(base_dt, week_end)
+  let hourly_csv = join_strings(
+    stats.hourly_distribution.map(fn(v) { "\{v}" }),
+    ",",
+  )
   let fmt_s = "\{fmt}"
   let risk_s = "\{risk.tier}"
   let dst_s = "\{dst.risk}"
@@ -108,6 +126,8 @@ pub fn inspect_schedule_json(
   sb.write_string(",\"month_calendar\":\{json_escape(cal_grid)}")
   sb.write_string(",\"weekly_heatmap\":\{json_escape(heatmap)}")
   sb.write_string(",\"explain_table\":\{json_escape(explain_tbl)}")
+  sb.write_string(",\"ics_calendar\":\{json_escape(ics_doc)}")
+  sb.write_string(",\"hourly_counts\":[" + hourly_csv + "]")
   sb.write_string("}")
   sb.to_string()
 }
@@ -146,6 +166,14 @@ pub fn audit_crontab_json(crontab_text : String, base_iso : String) -> String {
   let rank_items = ranked.map(fn(r) {
     "{\"name\":\{json_escape(r.name)},\"canonical\":\{json_escape(r.canonical)},\"runs_24h\":\{r.runs_in_window},\"health\":\{r.health_score}}"
   })
+  let caret_errors = lint_crontab_with_carets(crontab_text).map(fn(sp) {
+    json_escape(sp.render_caret())
+  })
+  let all_events = sched.timeline(win_start, win_end, limit=240)
+  let lane_items = all_events.map(fn(ev) {
+    let min_of_day = ev.at.hour * 60 + ev.at.minute
+    "{\"job\":\{json_escape(ev.job_name)},\"at\":\{json_escape(ev.at.format())},\"minute\":\{min_of_day}}"
+  })
   let timeline_md = export_timeline_markdown(
     sched.timeline(win_start, win_end, limit=15),
   )
@@ -154,9 +182,13 @@ pub fn audit_crontab_json(crontab_text : String, base_iso : String) -> String {
   sb.write_string(",\"job_count\":\{cf.entries.length()}")
   sb.write_string(",\"env_count\":\{cf.env_vars.length()}")
   sb.write_string(",\"errors\":[" + join_strings(err_items, ",") + "]")
+  sb.write_string(",\"caret_errors\":[" + join_strings(caret_errors, ",") + "]")
   sb.write_string(",\"conflicts\":[" + join_strings(conflict_items, ",") + "]")
   sb.write_string(",\"duplicates\":[" + join_strings(dup_items, ",") + "]")
   sb.write_string(",\"ranked\":[" + join_strings(rank_items, ",") + "]")
+  sb.write_string(
+    ",\"swimlane_events\":[" + join_strings(lane_items, ",") + "]",
+  )
   sb.write_string(",\"longest_idle_slot\":\{idle_s}")
   sb.write_string(",\"timeline_markdown\":\{json_escape(timeline_md)}")
   sb.write_string("}")
