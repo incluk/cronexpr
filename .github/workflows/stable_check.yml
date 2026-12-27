@@ -37,6 +37,11 @@ jobs:
           moon fmt
           git diff --exit-code
 
+      - name: moon build (wasm-gc & js)
+        run: |
+          moon build --target wasm-gc --release
+          moon build --target js --release
+
       - name: moon test
         run: |
           moon test --target all
@@ -44,3 +49,12 @@ jobs:
       - name: moon test --release
         run: |
           moon test --target all --release
+
+      - name: run quickstart example & CLI smoke test
+        run: |
+          moon run examples/quickstart
+          moon run cmd/main -- auto "cron(30 9 ? * 2-6 *)"
+
+      - name: validate mooncakes package archive
+        run: |
+          moon package
