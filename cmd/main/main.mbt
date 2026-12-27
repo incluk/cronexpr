@@ -1,7 +1,27 @@
 ///|
-/// Comprehensive 12-scenario showcase demonstrating the full `incluk/cronexpr` toolkit.
-/// Run with: `moon run cmd/main`
+/// Entry point for the `cronexpr` CLI and 44-scenario showcase.
+/// - `moon run cmd/main` (or `moon run cmd/main -- demo`) runs the 44-scenario showcase.
+/// - `moon run cmd/main -- <command> [args...]` runs CLI subcommands (`help`, `parse`,
+///   `auto`, `next`, `prev`, `lint`, `diff`, `natural`, `dialect`, `explain`, `calendar`, `rrule`, `json`).
 fn main {
+  let raw_args = @env.args()
+  if raw_args.length() > 1 && raw_args[1] != "demo" && raw_args[1] != "--demo" {
+    let sub_args : Array[String] = []
+    for i = 1; i < raw_args.length(); i = i + 1 {
+      sub_args.push(raw_args[i])
+    }
+    let (code, out) = @cronexpr.run_cli(sub_args)
+    println(out)
+    if code != 0 {
+      @env.exit(code)
+    }
+    return
+  }
+  run_showcase()
+}
+
+///|
+fn run_showcase() -> Unit {
   let now = match @cronexpr.DateTime::parse_iso8601("2026-12-23T21:30:00") {
     Ok(dt) => dt
     Err(e) => {

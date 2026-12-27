@@ -1,5 +1,6 @@
 import {
   "incluk/cronexpr",
+  "moonbitlang/core/env",
 }
 
 pkgtype(kind: "executable")
