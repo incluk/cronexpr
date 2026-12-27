@@ -3,7 +3,7 @@
 一个纯 [MoonBit](https://www.moonbitlang.com) 编写、零外部依赖的高性能生产级 **Cron 表达式解析、静态检查、跨时区调度、节假日/调休顺延、9 方言双向互转、有状态运行时与可视化分析引擎**，全面支持 **Wasm-GC / Wasm / JS / Native** 编译目标。
 
 - **GitHub 仓库**: [https://github.com/incluk/cronexpr](https://github.com/incluk/cronexpr)
-- **包管理仓库 (mooncakes.io)**: `incluk/cronexpr`
+- **包管理仓库 (mooncakes.io)**: [incluk/cronexpr on mooncakes.io](https://mooncakes.io/docs/incluk/cronexpr) (`v0.1.1`)
 - **在线 Browser Studio**: [https://incluk.github.io/cronexpr/](https://incluk.github.io/cronexpr/)（或直接本地打开 `web/index.html`）
 - **开源许可证**: [Apache-2.0](LICENSE)（OSI 认可开源许可证，100% 原创零第三方依赖实现）
 
