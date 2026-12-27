@@ -52,22 +52,29 @@ moon run examples/quickstart
 ### 2. 命令行工具用法 (`cmd/main`)
 
 ```bash
-# 查看 CLI 帮助菜单
-moon run cmd/main -- help
+# 查看 CLI 帮助菜单与版本（基于官方 @argparse 声明式构建）
+moon run cmd/main -- --help
+moon run cmd/main -- --version
 
-# 自动识别方言（支持 POSIX / Quartz / AWS EventBridge / RRULE / systemd / Jenkins H / 中英文自然语言）
+# 自动识别 9 大方言（POSIX / Quartz / AWS EventBridge / RRULE / systemd / Jenkins H / 中英文自然语言）
 moon run cmd/main -- auto "cron(30 9 ? * 2-6 *)"
 moon run cmd/main -- auto "每工作日 09:00"
 
-# 静态隐患检查（如 DOM+DOW 并集陷阱 W002）与健康度评分
-moon run cmd/main -- lint "0 9 15 * 1"
+# 静态隐患检查与 CI 严格门禁（--strict 发现隐患时返回非零退出码；语法错误输出编译器级 ^~ 列号定位）
+moon run cmd/main -- lint --strict "0 9 15 * 1"
+moon run cmd/main -- parse "0 25 * * *"
 
-# 跨平台方言转换（aws / github / spring / quartz6 / quartz7 / systemd）与 RFC 5545 RRULE
-moon run cmd/main -- dialect systemd "0 9 * * MON-FRI"
-moon run cmd/main -- rrule "0 10 ? * MON#2"
+# 结合中国法定节假日顺延或指定时区预测下次触发时刻
+moon run cmd/main -- next --holiday cn "0 9 1 * *" 2026-12-25T00:00:00 3
+moon run cmd/main -- next --tz "+08:00" "0 9 * * MON-FRI" 2026-12-24T08:00:00 3
 
-# 渲染终端 ASCII 月度触发日历与逐字段诊断表
+# 一键导出标准 .ics 日历文件或 Kubernetes CronJob YAML 清单到磁盘
+moon run cmd/main -- export -f ics --name "Daily Standup" -n 10 "0 9 * * MON-FRI" > standup.ics
+moon run cmd/main -- export -f k8s --name "db-backup" --image "postgres:16" "0 2 * * *" > cronjob.yaml
+
+# 渲染终端 ASCII 月度触发日历、7x24 周热力图与逐字段诊断表
 moon run cmd/main -- calendar "0 9 * * MON-FRI" 2027 1
+moon run cmd/main -- heatmap "*/15 9-11 * * MON-FRI" 2026-12-21
 moon run cmd/main -- explain "0 10 ? * MON#2"
 
 # 运行完整 44 大真实工程场景演示
@@ -105,7 +112,7 @@ assert_true(cal.is_business_day(makeup_sat))
 | **有状态 Tick 运行时** | `runtime.mbt` / `iter.mbt` / `recovery.mbt` | 可嵌入事件循环的 `CronRuntime`（支持 `tick`、`next_wakeup`、退避重试 `report_failure`、宕机漏跑恢复策略与崩溃安全的 `export_snapshot`/`import_snapshot`）；流式 `CronIter` / `FilteredCronIter` |
 | **静态 Linter、优化与风控** | `lint.mbt` / `optimize.mbt` / `dst.mbt` / `quota.mbt` / `overlap.mbt` / `complexity.mbt` | 6 类生产隐患检查与 0–100 `health_score`、表达式自动化简、夏令时 `01:00–03:59` 跳变审计、任务自重入并发预测、配额防刷与多租户风险分级 |
 | **集群治理、DAG 与 FinOps** | `schedule.mbt` / `jitter.mbt` / `stagger.mbt` / `dag.mbt` / `sla.mbt` / `cost.mbt` / `gaps.mbt` / `dedup.mbt` | 同秒惊群冲突检测、确定性 FNV-1a Jitter、微服务零冲突自动错峰、Jenkins `H` 散列展开、ETL `ScheduleDag` 拓扑与倒挂审计、安全维护空闲槽查找、万分比 SLA 模拟、微单位 FinOps 预算估算、重复排期去重 |
-| **交互式 Web Studio 与 CLI** | `cmd/web_bridge/` / `web/index.html` / `playground_api.mbt` / `cli.mbt` | 通过 `foreign_library` 编译真实 MoonBit 引擎至 `web/cronexpr_engine.js`，驱动三标签页浏览器排期工作台；内置纯函数 CLI 分发器、ASCII 月历网格与 7×24 周热力图 |
+| **交互式 `wasm-gc` Studio 与 `@argparse` CLI** | `cmd/web_bridge/` / `web/index.html` / `caret.mbt` / `cli.mbt` | 零宿主导入的 **`wasm-gc` 二进制直驱**（`web/cronexpr.wasm`，兼备本地 `file://` JS 回退）、SVG 24h 泳道冲突图与密度柱状图、一键下载 `.ics`/`k8s.yaml`/`audit.md`；官方 `@argparse` CLI 与 `rustc`/`moonc` 风格行列号 `^~` 错误定位 |
 
 完整 API 速查请见 [docs/API.md](docs/API.md)，贡献流程请见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 

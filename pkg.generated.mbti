@@ -42,6 +42,8 @@ pub fn is_leap_year(Int32) -> Bool
 
 pub fn is_valid(String) -> Bool
 
+pub fn lint_crontab_with_carets(String, source_name? : String) -> Array[DiagnosticSpan]
+
 pub fn migrate_crontab_to_k8s(String, String) -> (Array[String], Array[String])
 
 pub fn month_end_at(Int32, Int32) -> Result[CronExpr, CronError]
@@ -61,6 +63,8 @@ pub fn parse_job_config(String) -> JobConfigFile
 pub fn parse_rrule(String) -> Result[CronExpr, CronError]
 
 pub fn parse_systemd_on_calendar(String) -> Result[CronExpr, CronError]
+
+pub fn parse_with_span(String, source_name? : String, line? : Int32) -> Result[CronExpr, DiagnosticSpan]
 
 pub fn quarterly_start_at(Int32, Int32) -> Result[CronExpr, CronError]
 
@@ -416,6 +420,18 @@ pub(all) enum DetectedFormat {
   NaturalLanguage
 }
 pub impl Show for DetectedFormat
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DiagnosticSpan {
+  source_name : String
+  line : Int32
+  col_start : Int32
+  col_end : Int32
+  source_line : String
+  error : CronError
+}
+pub fn DiagnosticSpan::render_caret(Self) -> String
+pub impl Show for DiagnosticSpan
 
 #derive(Eq, @debug.Debug)
 pub(all) struct DstAuditReport {

@@ -1,7 +1,9 @@
 # API Quick Reference — `incluk/cronexpr`
 
-## 1. Parsing & Auto-Detection
+## 1. Parsing, Caret Diagnostics & Auto-Detection
 - `parse(expr : String) -> Result[CronExpr, CronError]` — 5/6/7-field Cron & `@macros`
+- `parse_with_span(expr : String, source_name?, line?) -> Result[CronExpr, DiagnosticSpan]` — compiler-style column caret diagnostics
+- `lint_crontab_with_carets(content : String, source_name?) -> Array[DiagnosticSpan]` — multi-line crontab caret diagnostics
 - `is_valid(expr : String) -> Bool`
 - `parse_aws_eventbridge(input : String) -> Result[CronExpr, CronError]`
 - `parse_rrule(rrule : String) -> Result[CronExpr, CronError]` — RFC 5545 `RRULE` bidirectional parser
