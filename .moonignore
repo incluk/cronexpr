@@ -1,0 +1,14 @@
+.DS_Store
+_build/
+target/
+target
+.mooncakes/
+.moonagent/
+
+# Exclude GitHub Pages Web Studio bundle, helper scripts, and extra docs from mooncakes.io archive
+web/
+scripts/
+docs/
+examples/*.crontab
+examples/*.toml
+PROPOSAL.md

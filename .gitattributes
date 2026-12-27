@@ -1,0 +1,4 @@
+# Mark compiled MoonBit JS bundle as generated so GitHub Linguist reports MoonBit accurately
+web/cronexpr_engine.js linguist-generated=true
+pkg.generated.mbti linguist-generated=true
+**/pkg.generated.mbti linguist-generated=true
